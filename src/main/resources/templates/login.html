@@ -119,6 +119,10 @@
         <p class="text-center text-muted mb-4" style="font-size:0.9rem;">Sign in to your account</p>
 
         <!-- Error Messages -->
+        <div th:if="${param.blocked}" class="alert alert-danger py-2 small text-center" role="alert">
+            <i class="bi bi-shield-exclamation me-1"></i>
+            Too many failed attempts. Your IP has been temporarily blocked. Please try again in 15 minutes.
+        </div>
         <div th:if="${param.error}" class="alert alert-danger py-2 small text-center" role="alert">
             <i class="bi bi-exclamation-triangle me-1"></i>
             Invalid email or password, or your account has been blocked.
