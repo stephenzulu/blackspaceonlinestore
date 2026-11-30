@@ -80,6 +80,7 @@ public class SecurityConfig {
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
+                        .logoutRequestMatcher(new org.springframework.security.web.util.matcher.AntPathRequestMatcher("/logout", "GET"))
                         .logoutSuccessHandler(customLogoutHandler)
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
