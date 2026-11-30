@@ -10,112 +10,409 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
         body {
             min-height: 100vh;
             margin: 0;
             display: flex;
             font-family: 'Segoe UI', Arial, sans-serif;
+            background: #F6F6F4;
         }
+
+        /* ── Entrance animation ── */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        /* ── Left Panel (desktop) ── */
         .reg-left {
-            flex: 0 0 320px;
-            background: linear-gradient(135deg, rgba(14,14,17,.9), rgba(58,58,64,.85)),
+            flex: 0 0 340px;
+            background: linear-gradient(160deg, rgba(14,14,17,.92), rgba(58,58,64,.88)),
                         url('/store/banner/store_banner.png') center/cover no-repeat;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             color: #fff;
-            padding: 40px 30px;
+            padding: 48px 32px;
             text-align: center;
             position: sticky;
             top: 0;
             height: 100vh;
+            animation: fadeIn 0.6s ease-out;
         }
-        .reg-left h2 { font-weight: 700; letter-spacing: 1px; font-size: 1.5rem; }
-        .reg-left p { color: rgba(255,255,255,.7); font-size: 0.9rem; margin-top: 10px; }
+        .reg-left h2 {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            font-size: clamp(1.2rem, 1.5vw, 1.6rem);
+            margin-bottom: 6px;
+        }
+        .reg-left p {
+            color: rgba(255,255,255,.65);
+            font-size: clamp(0.8rem, 1vw, 0.92rem);
+            margin-top: 4px;
+            max-width: 260px;
+            line-height: 1.5;
+        }
+
+        /* ── Steps on left panel ── */
+        .steps-list {
+            margin-top: 36px;
+            position: relative;
+            padding-left: 0;
+        }
+        .steps-list::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 44px;
+            bottom: 20px;
+            width: 2px;
+            background: rgba(255,255,255,.15);
+            border-radius: 2px;
+        }
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            position: relative;
+            color: rgba(255,255,255,.75);
+            transition: color 0.3s;
+        }
+        .step-item:last-child { margin-bottom: 0; }
+        .step-num {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(232,97,29,.2);
+            border: 2px solid rgba(232,97,29,.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #E8611D;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .step-item:hover .step-num {
+            background: rgba(232,97,29,.35);
+            border-color: #E8611D;
+        }
+        .step-text {
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+        .step-sub {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,.45);
+            margin-top: 2px;
+        }
+
+        /* ── Right Panel ── */
         .reg-right {
             flex: 1;
             display: flex;
             justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, rgba(246,246,244,.95), rgba(251,237,230,.6)),
+            align-items: flex-start;
+            background: linear-gradient(135deg, rgba(246,246,244,.96), rgba(251,237,230,.5)),
                         url('/store/banner/store_banner.png') center/cover no-repeat;
-            padding: 30px 20px;
+            padding: 40px 24px;
             min-height: 100vh;
         }
+
+        /* ── Card ── */
         .reg-card {
             width: 100%;
-            max-width: 640px;
+            max-width: 680px;
             background: #fff;
-            border-radius: 16px;
-            padding: 32px;
-            box-shadow: 0 4px 24px rgba(0,0,0,.08);
+            border-radius: 20px;
+            padding: 36px 36px 32px;
+            box-shadow: 0 4px 32px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04);
             position: relative;
+            animation: fadeSlideUp 0.5s ease-out both;
+            margin: auto 0;
         }
-        .form-control {
+
+        /* ── Mobile branded header ── */
+        .mobile-header {
+            display: none;
+            background: linear-gradient(135deg, #0E0E11, #3A3A40);
+            padding: 16px 20px;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+        .mobile-header img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .mobile-header span {
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* ── Progress indicator ── */
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #E7E7EA;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .progress-dot.active {
+            background: #E8611D;
+            transform: scale(1.2);
+        }
+        .progress-dot.completed {
+            background: #0F7A4E;
+        }
+        .progress-dot-label {
+            font-size: 0.65rem;
+            color: #8A8A93;
+            text-align: center;
+            margin-top: 4px;
+            white-space: nowrap;
+        }
+        .progress-dot-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ── Section headers ── */
+        .section-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #8A8A93;
+            margin-bottom: 12px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #E7E7EA;
+        }
+
+        /* ── Form controls ── */
+        .form-control, .form-select {
             border-radius: 10px;
-            padding: 10px 14px;
-            border: 1px solid #E7E7EA;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            padding: 11px 14px;
+            border: 1.5px solid #E7E7EA;
+            font-size: clamp(0.85rem, 1vw, 0.92rem);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.2s;
+            background: #FAFAFA;
         }
-        .form-control:focus {
+        .form-control:focus, .form-select:focus {
             border-color: #E8611D;
-            box-shadow: 0 0 0 3px rgba(232,97,29,.12);
+            box-shadow: 0 0 0 3.5px rgba(232,97,29,.1);
+            background: #fff;
         }
         .form-label {
             font-weight: 500;
-            font-size: 0.88rem;
-            margin-bottom: 4px;
+            font-size: clamp(0.8rem, 0.9vw, 0.88rem);
+            margin-bottom: 5px;
+            color: #3A3A40;
         }
+
+        /* ── Phone prefix indicator ── */
+        .phone-prefix {
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            background: #F0F0F2;
+            border: 1.5px solid #E7E7EA;
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            font-size: 0.85rem;
+            color: #3A3A40;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* ── Button ── */
         .btn-register {
             background: linear-gradient(135deg, #E8611D, #B8480F);
             color: #fff;
             border: none;
-            border-radius: 10px;
-            padding: 12px;
+            border-radius: 12px;
+            padding: 13px;
             font-weight: 600;
+            font-size: clamp(0.9rem, 1vw, 1rem);
             letter-spacing: 0.5px;
-            transition: opacity 0.2s, transform 0.2s;
+            transition: opacity 0.2s, transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
         }
-        .btn-register:hover { opacity: 0.9; transform: translateY(-1px); color: #fff; }
-        .btn-register:disabled { opacity: 0.5; transform: none; }
-        .step-icon {
-            width: 48px; height: 48px; border-radius: 50%;
-            background: rgba(255,255,255,.1);
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 8px;
+        .btn-register:hover:not(:disabled) {
+            opacity: 0.95;
+            transform: translateY(-2px) scale(1.005);
+            box-shadow: 0 6px 20px rgba(232,97,29,.35);
+            color: #fff;
+        }
+        .btn-register:active:not(:disabled) {
+            transform: translateY(0) scale(0.99);
+        }
+        .btn-register:disabled {
+            opacity: 0.45;
+            transform: none;
+            cursor: not-allowed;
         }
 
-        @media (max-width: 768px) {
+        /* ── Input group for password ── */
+        .input-group .form-control {
+            border-radius: 10px 0 0 10px;
+        }
+        .input-group .btn-toggle-pw {
+            border: 1.5px solid #E7E7EA;
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+            background: #FAFAFA;
+            color: #8A8A93;
+            padding: 0 14px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .input-group .btn-toggle-pw:hover {
+            background: #F0F0F2;
+            color: #3A3A40;
+        }
+
+        /* ── Disclaimer box ── */
+        .disclaimer-box {
+            background: rgba(232,97,29,.03);
+            border: 1.5px solid rgba(232,97,29,.12);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-top: 20px;
+        }
+        .disclaimer-box .btn-disclaimer {
+            font-size: 0.75rem;
+            border-radius: 8px;
+            padding: 4px 14px;
+            border-color: #E7E7EA;
+            color: #3A3A40;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .disclaimer-box .btn-disclaimer:hover {
+            background: rgba(232,97,29,.06);
+            border-color: rgba(232,97,29,.3);
+        }
+
+        /* ── Alerts ── */
+        .alert {
+            border-radius: 10px;
+            font-size: 0.88rem;
+        }
+
+        /* ── Close button ── */
+        .btn-close-custom {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #F6F6F4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8A8A93;
+            transition: background 0.2s, color 0.2s;
+            z-index: 2;
+        }
+        .btn-close-custom:hover {
+            background: #E7E7EA;
+            color: #0E0E11;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 767.98px) {
             body { flex-direction: column; }
-            .reg-left { display: none; }
-            .reg-right { padding: 20px 15px; }
-            .reg-card { padding: 24px 18px; }
+            .reg-left { display: none !important; }
+            .mobile-header { display: flex; }
+            .reg-right {
+                padding: 20px 16px;
+                min-height: auto;
+            }
+            .reg-card {
+                padding: 24px 20px 24px;
+                border-radius: 16px;
+                margin-top: 0;
+            }
+            .col-sm-6 { width: 100% !important; flex: 0 0 100% !important; max-width: 100% !important; }
+            .progress-dot-label { font-size: 0.58rem; }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .reg-left { flex: 0 0 280px; padding: 36px 24px; }
+            .reg-card { padding: 28px 28px 24px; }
         }
     </style>
 </head>
 
 <body>
 
-<!-- Left Panel -->
+<!-- Mobile branded header -->
+<div class="mobile-header">
+    <img loading="lazy" th:src="@{'/uploads/logo/' + ${siteSettings.siteLogo}}" alt="Logo">
+    <span>BlackSpace</span>
+</div>
+
+<!-- Left Panel (desktop) -->
 <div class="reg-left d-none d-md-flex">
     <img loading="lazy" th:src="@{'/uploads/logo/' + ${siteSettings.siteLogo}}" alt="Logo"
-         style="width: 70px; height: 70px; border-radius: 14px; margin-bottom: 16px; object-fit: cover;">
+         style="width: 64px; height: 64px; border-radius: 14px; margin-bottom: 20px; object-fit: cover; box-shadow: 0 4px 16px rgba(0,0,0,.2);">
     <h2>Join BlackSpace</h2>
     <p>Create your free account and start selling or shopping today.</p>
 
-    <div class="mt-4">
-        <div class="d-flex align-items-center mb-3" style="color:rgba(255,255,255,.8);">
-            <div class="step-icon me-3"><i class="bi bi-1-circle fs-5"></i></div>
-            <small>Create your account</small>
+    <div class="steps-list">
+        <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+                <div class="step-text">Create your account</div>
+                <div class="step-sub">Fill in your details</div>
+            </div>
         </div>
-        <div class="d-flex align-items-center mb-3" style="color:rgba(255,255,255,.8);">
-            <div class="step-icon me-3"><i class="bi bi-2-circle fs-5"></i></div>
-            <small>Set up your store</small>
+        <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+                <div class="step-text">Set up your store</div>
+                <div class="step-sub">Customize your profile</div>
+            </div>
         </div>
-        <div class="d-flex align-items-center" style="color:rgba(255,255,255,.8);">
-            <div class="step-icon me-3"><i class="bi bi-3-circle fs-5"></i></div>
-            <small>Start selling instantly</small>
+        <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+                <div class="step-text">Start selling instantly</div>
+                <div class="step-sub">List your first product</div>
+            </div>
         </div>
     </div>
 </div>
@@ -123,16 +420,32 @@
 <!-- Right Panel -->
 <div class="reg-right">
     <div class="reg-card">
-        <a th:href="@{/}" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close"></a>
+        <a th:href="@{/}" class="btn-close-custom" aria-label="Close">
+            <i class="bi bi-x-lg" style="font-size: 0.85rem;"></i>
+        </a>
 
-        <!-- Mobile logo -->
-        <div class="text-center d-md-none mb-3">
-            <img loading="lazy" th:src="@{'/uploads/logo/' + ${siteSettings.siteLogo}}" alt="Logo"
-                 style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover;">
+        <h4 class="text-center fw-bold mb-1" style="font-size: clamp(1.15rem, 2vw, 1.4rem); color: #0E0E11;">Create an Account</h4>
+        <p class="text-center mb-3" style="font-size: clamp(0.8rem, 1vw, 0.88rem); color: #8A8A93;">Join BlackSpace Store today</p>
+
+        <!-- Progress dots -->
+        <div class="progress-dots" id="progressDots">
+            <div class="progress-dot-wrapper">
+                <div class="progress-dot active" data-section="personal"></div>
+                <div class="progress-dot-label">Personal</div>
+            </div>
+            <div class="progress-dot-wrapper">
+                <div class="progress-dot" data-section="contact"></div>
+                <div class="progress-dot-label">Contact</div>
+            </div>
+            <div class="progress-dot-wrapper">
+                <div class="progress-dot" data-section="security"></div>
+                <div class="progress-dot-label">Security</div>
+            </div>
+            <div class="progress-dot-wrapper">
+                <div class="progress-dot" data-section="location"></div>
+                <div class="progress-dot-label">Location</div>
+            </div>
         </div>
-
-        <h4 class="text-center fw-bold mb-1">Create an Account</h4>
-        <p class="text-center text-muted mb-4" style="font-size:0.88rem;">Join BlackSpace Store today</p>
 
         <div th:if="${param.blocked}" class="alert alert-danger py-2 small text-center" role="alert">
             <i class="bi bi-shield-exclamation me-1"></i>
@@ -144,85 +457,132 @@
         <form th:action="@{/register}" th:object="${user}" method="post" id="registerForm" onsubmit="showLoader('Creating your account...')">
             <div class="row g-3">
 
-                <div class="col-6">
+                <!-- Personal Info -->
+                <div class="col-12">
+                    <div class="section-label">Personal Info</div>
+                </div>
+                <div class="col-sm-6">
                     <label class="form-label"><i class="bi bi-person me-1"></i>First Name</label>
-                    <input type="text" th:field="*{firstName}" class="form-control" placeholder="John" required>
+                    <input type="text" th:field="*{firstName}" class="form-control" placeholder="John" required data-section="personal">
                 </div>
-                <div class="col-6">
+                <div class="col-sm-6">
                     <label class="form-label"><i class="bi bi-person me-1"></i>Last Name</label>
-                    <input type="text" th:field="*{lastName}" class="form-control" placeholder="Doe" required>
+                    <input type="text" th:field="*{lastName}" class="form-control" placeholder="Doe" required data-section="personal">
                 </div>
 
-                <div class="col-6">
+                <!-- Contact -->
+                <div class="col-12 mt-4">
+                    <div class="section-label">Contact</div>
+                </div>
+                <div class="col-sm-6">
                     <label class="form-label"><i class="bi bi-telephone me-1"></i>Phone Number</label>
-                    <input type="text" th:field="*{phoneNumber}" class="form-control" placeholder="+260..." required>
+                    <div class="d-flex">
+                        <div class="phone-prefix" id="phonePrefix">+260</div>
+                        <input type="text" th:field="*{phoneNumber}" class="form-control" placeholder="97XXXXXXX" required data-section="contact"
+                               style="border-radius: 0 10px 10px 0;">
+                    </div>
                 </div>
-                <div class="col-6">
+                <div class="col-sm-6">
                     <label class="form-label"><i class="bi bi-envelope me-1"></i>Email</label>
-                    <input type="email" th:field="*{email}" class="form-control" placeholder="you@example.com" required>
+                    <input type="email" th:field="*{email}" class="form-control" placeholder="you@example.com" required data-section="contact">
                 </div>
 
-                <div class="col-6">
+                <!-- Security -->
+                <div class="col-12 mt-4">
+                    <div class="section-label">Security</div>
+                </div>
+                <div class="col-sm-6">
                     <label class="form-label"><i class="bi bi-lock me-1"></i>Password</label>
                     <div class="input-group">
-                        <input type="password" th:field="*{password}" class="form-control" id="password" placeholder="Create password" required
-                               style="border-radius:10px 0 0 10px;">
-                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password', this)"
-                                style="border-radius:0 10px 10px 0; border-color:#E7E7EA;">
+                        <input type="password" th:field="*{password}" class="form-control" id="password" placeholder="Create password" required data-section="security">
+                        <button class="btn btn-toggle-pw" type="button" onclick="togglePassword('password', this)">
                             <i class="bi bi-eye"></i>
                         </button>
                     </div>
                 </div>
-                <div class="col-6">
+                <div class="col-sm-6">
                     <label class="form-label"><i class="bi bi-lock-fill me-1"></i>Confirm Password</label>
                     <div class="input-group">
-                        <input type="password" name="confirmPassword" class="form-control" id="confirmPassword" placeholder="Repeat password" required
-                               style="border-radius:10px 0 0 10px;">
-                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('confirmPassword', this)"
-                                style="border-radius:0 10px 10px 0; border-color:#E7E7EA;">
+                        <input type="password" name="confirmPassword" class="form-control" id="confirmPassword" placeholder="Repeat password" required data-section="security">
+                        <button class="btn btn-toggle-pw" type="button" onclick="togglePassword('confirmPassword', this)">
                             <i class="bi bi-eye"></i>
                         </button>
                     </div>
                 </div>
-
-                <div class="col-6">
-                    <label class="form-label"><i class="bi bi-geo-alt me-1"></i>Address</label>
-                    <input type="text" th:field="*{address}" class="form-control" placeholder="Street address">
-                </div>
-                <div class="col-6">
+                <div class="col-sm-6">
                     <label class="form-label"><i class="bi bi-card-text me-1"></i>ID Number</label>
-                    <input type="text" th:field="*{docidnumber}" class="form-control" placeholder="National ID">
+                    <input type="text" th:field="*{docidnumber}" class="form-control" placeholder="National ID" data-section="security">
                 </div>
 
-                <div class="col-6">
-                    <label class="form-label"><i class="bi bi-building me-1"></i>Town</label>
-                    <input type="text" th:field="*{town}" class="form-control" placeholder="Lusaka">
+                <!-- Location -->
+                <div class="col-12 mt-4">
+                    <div class="section-label">Location</div>
                 </div>
-                <div class="col-6">
+                <div class="col-sm-6">
+                    <label class="form-label"><i class="bi bi-geo-alt me-1"></i>Address</label>
+                    <input type="text" th:field="*{address}" class="form-control" placeholder="Street address" data-section="location">
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label"><i class="bi bi-building me-1"></i>Town</label>
+                    <input type="text" th:field="*{town}" class="form-control" placeholder="Lusaka" data-section="location">
+                </div>
+                <div class="col-sm-6">
                     <label class="form-label"><i class="bi bi-globe me-1"></i>Country</label>
-                    <input type="text" th:field="*{country}" class="form-control" placeholder="Zambia">
+                    <select th:field="*{country}" class="form-select" data-section="location" id="countrySelect">
+                        <option value="" disabled>Select your country</option>
+                        <option value="Zambia" selected>Zambia</option>
+                        <optgroup label="African Countries">
+                            <option value="Angola">Angola</option>
+                            <option value="Botswana">Botswana</option>
+                            <option value="Cameroon">Cameroon</option>
+                            <option value="Democratic Republic of Congo">Democratic Republic of Congo</option>
+                            <option value="Egypt">Egypt</option>
+                            <option value="Ethiopia">Ethiopia</option>
+                            <option value="Ghana">Ghana</option>
+                            <option value="Kenya">Kenya</option>
+                            <option value="Malawi">Malawi</option>
+                            <option value="Mozambique">Mozambique</option>
+                            <option value="Namibia">Namibia</option>
+                            <option value="Nigeria">Nigeria</option>
+                            <option value="Rwanda">Rwanda</option>
+                            <option value="South Africa">South Africa</option>
+                            <option value="Tanzania">Tanzania</option>
+                            <option value="Uganda">Uganda</option>
+                            <option value="Zimbabwe">Zimbabwe</option>
+                        </optgroup>
+                        <optgroup label="International">
+                            <option value="Australia">Australia</option>
+                            <option value="Canada">Canada</option>
+                            <option value="China">China</option>
+                            <option value="Germany">Germany</option>
+                            <option value="India">India</option>
+                            <option value="United Arab Emirates">United Arab Emirates</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                            <option value="United States">United States</option>
+                        </optgroup>
+                    </select>
                 </div>
 
                 <!-- reCAPTCHA -->
-                <div class="col-12 d-flex justify-content-center">
+                <div class="col-12 d-flex justify-content-center mt-3">
                     <div class="g-recaptcha" th:attr="data-sitekey=${recaptchaSiteKey}"></div>
                 </div>
             </div>
 
             <!-- Disclaimer -->
-            <div class="mt-3 p-3" style="background:rgba(232,97,29,.04); border:1px solid rgba(232,97,29,.15); border-radius:12px;">
+            <div class="disclaimer-box">
                 <div class="d-flex align-items-start gap-2 mb-2">
-                    <i class="bi bi-shield-exclamation" style="color:#E8611D; font-size:1.1rem; margin-top:1px;"></i>
+                    <i class="bi bi-shield-exclamation" style="color:#E8611D; font-size:1.1rem; margin-top:2px; flex-shrink:0;"></i>
                     <div>
-                        <p class="mb-1" style="font-size:0.82rem; color:#3A3A40; line-height:1.5;">
+                        <p class="mb-2" style="font-size:0.82rem; color:#3A3A40; line-height:1.55;">
                             Black Space Store is a listing platform only. We are <strong>not responsible or liable</strong> for any transactions between buyers and sellers.
                         </p>
-                        <button type="button" class="btn btn-sm btn-outline-secondary" id="viewDisclaimerBtn" style="font-size:0.75rem; border-radius:8px; padding:3px 12px;">
+                        <button type="button" class="btn btn-sm btn-disclaimer" id="viewDisclaimerBtn">
                             <i class="bi bi-file-text me-1"></i>Read Full Disclaimer
                         </button>
                     </div>
                 </div>
-                <div class="form-check">
+                <div class="form-check mt-2">
                     <input class="form-check-input" type="checkbox" id="agreeDisclaimer">
                     <label class="form-check-label" for="agreeDisclaimer" style="font-size:0.8rem; color:#3A3A40;">
                         I have read and agree to the <strong>disclaimer and terms of use</strong>
@@ -236,8 +596,9 @@
         </form>
 
         <div class="text-center mt-3">
-            <small class="text-muted">Already have an account?
-                <a href="/login" class="fw-semibold text-decoration-none" style="color:#B8480F;">Login here</a>
+            <small style="color: #8A8A93;">Already have an account?
+                <a href="/login" class="fw-semibold text-decoration-none" style="color:#B8480F; transition: color 0.2s;"
+                   onmouseover="this.style.color='#E8611D'" onmouseout="this.style.color='#B8480F'">Login here</a>
             </small>
         </div>
     </div>
@@ -327,6 +688,51 @@
 
         agreeCheckbox.addEventListener('change', function() {
             registerBtn.disabled = !agreeCheckbox.checked;
+        });
+
+        // Progress dots - track which section user is filling
+        var sectionOrder = ['personal', 'contact', 'security', 'location'];
+        var dots = document.querySelectorAll('.progress-dot');
+        var inputs = document.querySelectorAll('input[data-section], select[data-section]');
+
+        inputs.forEach(function(input) {
+            input.addEventListener('focus', function() {
+                var currentSection = this.getAttribute('data-section');
+                var currentIdx = sectionOrder.indexOf(currentSection);
+                dots.forEach(function(dot, i) {
+                    dot.classList.remove('active', 'completed');
+                    var dotSection = dot.getAttribute('data-section');
+                    var dotIdx = sectionOrder.indexOf(dotSection);
+                    if (dotIdx < currentIdx) {
+                        dot.classList.add('completed');
+                    } else if (dotIdx === currentIdx) {
+                        dot.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Update phone prefix based on country selection
+        var countrySelect = document.getElementById('countrySelect');
+        var phonePrefix = document.getElementById('phonePrefix');
+        var countryCodes = {
+            'Zambia': '+260', 'Angola': '+244', 'Botswana': '+267',
+            'Cameroon': '+237', 'Democratic Republic of Congo': '+243',
+            'Egypt': '+20', 'Ethiopia': '+251', 'Ghana': '+233',
+            'Kenya': '+254', 'Malawi': '+265', 'Mozambique': '+258',
+            'Namibia': '+264', 'Nigeria': '+234', 'Rwanda': '+250',
+            'South Africa': '+27', 'Tanzania': '+255', 'Uganda': '+256',
+            'Zimbabwe': '+263', 'Australia': '+61', 'Canada': '+1',
+            'China': '+86', 'Germany': '+49', 'India': '+91',
+            'United Arab Emirates': '+971', 'United Kingdom': '+44',
+            'United States': '+1'
+        };
+
+        countrySelect.addEventListener('change', function() {
+            var code = countryCodes[this.value];
+            if (code) {
+                phonePrefix.textContent = code;
+            }
         });
     });
 </script>
