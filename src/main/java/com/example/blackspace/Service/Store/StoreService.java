@@ -28,6 +28,8 @@ public interface StoreService {
 
     List<Store> getActiveStores();
 
+    List<Store> searchActiveStores(String query);
+
 
     Store getStoreById(Long id);
     void saveStore(Store store);

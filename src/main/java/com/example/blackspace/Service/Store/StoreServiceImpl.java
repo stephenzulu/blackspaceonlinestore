@@ -68,6 +68,14 @@ public class StoreServiceImpl implements StoreService {
         return storeRepository.findByActiveTrue();
     }
 
+    @Override
+    public List<Store> searchActiveStores(String query) {
+        if (query == null || query.isBlank()) {
+            return storeRepository.findByActiveTrueOrderByCreatedAtDesc();
+        }
+        return storeRepository.findByActiveTrueAndNameContainingIgnoreCaseOrderByCreatedAtDesc(query);
+    }
+
 
     @Override
     public Store getStoreByStoreid(String storeid) {

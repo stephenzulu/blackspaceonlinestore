@@ -18,4 +18,8 @@ public interface StoreRepository extends JpaRepository<Store, Long> {
 
     List<Store> findByNameContainingIgnoreCaseOrderByCreatedAtDesc(String name);
 
+    List<Store> findByActiveTrueOrderByCreatedAtDesc();
+
+    List<Store> findByActiveTrueAndNameContainingIgnoreCaseOrderByCreatedAtDesc(String name);
+
 }

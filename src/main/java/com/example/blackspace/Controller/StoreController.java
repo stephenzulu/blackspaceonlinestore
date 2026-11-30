@@ -53,7 +53,7 @@ public class StoreController {
     @GetMapping("/store")
     public String userviewStores(Model model) {
 
-        List<Store> stores = storeService.getAllStores();
+        List<Store> stores = storeService.getActiveStores();
 
         // Optional fallback if no stores exist
         if (stores == null || stores.isEmpty()) {
@@ -77,12 +77,8 @@ public class StoreController {
 
         Store store = storeService.getStoreByid(Long.valueOf(id));
 
-        if (store == null) {
-            store = new Store();
-            store.setName("Black Space Store");
-            store.setDescription("Welcome to our store");
-            store.setStorebanner("/store/banner/banner.jpeg");
-            store.setStorelogo("/store/logo/logo.jpeg");
+        if (store == null || (store.getActive() != null && !store.getActive())) {
+            return "redirect:/stores";
         }
 
         List<Productstock> products = storeService.getProductsByStore(id);
@@ -102,8 +98,8 @@ public class StoreController {
 
         int pageSize = 12;
 
-        // 1️⃣ Get stores (searched or all, descending by created date)
-        List<Store> allStores = storeService.searchStores(q);
+        // 1️⃣ Get active stores only (searched or all, descending by created date)
+        List<Store> allStores = storeService.searchActiveStores(q);
 
         // 3️⃣ Pagination logic
         int totalStores = allStores.size();
@@ -142,7 +138,7 @@ public class StoreController {
         if (query == null || query.isBlank()) {
             return List.of();
         }
-        List<Store> results = storeService.searchStores(query);
+        List<Store> results = storeService.searchActiveStores(query);
         return results.stream().limit(8).map(s -> {
             java.util.Map<String, Object> item = new java.util.LinkedHashMap<>();
             item.put("id", s.getId());
