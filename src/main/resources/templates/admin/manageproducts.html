@@ -224,6 +224,7 @@
                                     <div class="upload-area p-3 text-center" style="border:2px dashed #E7E7EA; border-radius:12px; background:#FAFAFA; cursor:pointer;" onclick="this.querySelector('input[type=file]').click()">
                                         <i class="bi bi-cloud-arrow-up" style="font-size:1.5rem; color:#8A8A93;"></i>
                                         <p class="mb-0 mt-1" style="font-size:0.82rem; color:#8A8A93;">Click to upload images</p>
+                                        <small class="text-warning d-block mt-1" style="font-size:0.75rem;"><i class="bi bi-exclamation-triangle me-1"></i>Each file must be less than 2 MB</small>
                                         <input type="file"
                                                class="d-none"
                                                name="imageurl"
@@ -347,6 +348,7 @@
                                     <div class="upload-area p-3 text-center" style="border:2px dashed #E7E7EA; border-radius:12px; background:#FAFAFA; cursor:pointer;" onclick="this.querySelector('input[type=file]').click()">
                                         <i class="bi bi-cloud-arrow-up" style="font-size:1.5rem; color:#8A8A93;"></i>
                                         <p class="mb-0 mt-1" style="font-size:0.82rem; color:#8A8A93;">Click to upload images</p>
+                                        <small class="text-warning d-block mt-1" style="font-size:0.75rem;"><i class="bi bi-exclamation-triangle me-1"></i>Each file must be less than 2 MB</small>
                                         <input type="file"
                                                class="d-none"
                                                id="addimageurl"
@@ -501,8 +503,15 @@
     const files = event.target.files;
     const container = document.getElementById("addImagePreviewContainer");
     container.innerHTML = ""; // clear previous previews
+    const maxSize = 2 * 1024 * 1024; // 2 MB
 
     if (files.length > 0) {
+        const oversized = Array.from(files).filter(f => f.size > maxSize);
+        if (oversized.length > 0) {
+            alert('The following file(s) exceed 2 MB and cannot be uploaded:\n\n' + oversized.map(f => f.name + ' (' + (f.size / 1024 / 1024).toFixed(1) + ' MB)').join('\n') + '\n\nPlease upload smaller files.');
+            event.target.value = '';
+            return;
+        }
         Array.from(files).forEach((file, index) => {
             const reader = new FileReader();
             reader.onload = function(e) {
@@ -658,6 +667,14 @@ function removeFile(index) {
     function previewEditImages(event) {
         const files = event.target.files;
         const container = document.getElementById("editImagePreviewContainer");
+        const maxSize = 2 * 1024 * 1024; // 2 MB
+
+        const oversized = Array.from(files).filter(f => f.size > maxSize);
+        if (oversized.length > 0) {
+            alert('The following file(s) exceed 2 MB and cannot be uploaded:\n\n' + oversized.map(f => f.name + ' (' + (f.size / 1024 / 1024).toFixed(1) + ' MB)').join('\n') + '\n\nPlease upload smaller files.');
+            event.target.value = '';
+            return;
+        }
 
         Array.from(files).forEach(file => {
             const reader = new FileReader();
