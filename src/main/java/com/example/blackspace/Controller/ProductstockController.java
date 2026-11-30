@@ -84,7 +84,7 @@ public class ProductstockController {
 
         model.addAttribute("user", user);
 
-        return "/admin/manageproducts";
+        return "admin/manageproducts";
     }
 
 

@@ -56,7 +56,7 @@ public class PayController {
         model.addAttribute("user", user);
 
 
-        return "/admin/managepayments";
+        return "admin/managepayments";
     }
 
     @PostMapping("/admin/payments/add")
@@ -100,7 +100,7 @@ public class PayController {
         // Fetch payments only for this username
         model.addAttribute("payments", paymentService.getPaymentsByUsername(username));
 
-        return "/users/payments"; // Thymeleaf template
+        return "users/payments"; // Thymeleaf template
     }
 
 

@@ -52,7 +52,7 @@ public class AllCategoriesController {
         model.addAttribute("user", user);
 
 
-        return "/admin/categories";
+        return "admin/categories";
     }
 
 
