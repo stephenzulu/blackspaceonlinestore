@@ -616,10 +616,10 @@
                     <div class="card-body text-start mt-4 ps-3">
                         <h6 class="mb-1">
                             <span th:text="${store.name}">Store Name</span>
-                            <i th:if="${store.verified or (store.numberofproducts != null and store.numberofproducts != '0' and store.numberofproducts != '')}" class="bi bi-patch-check-fill text-primary ms-1" style="font-size:0.75rem;" title="Verified Seller"></i>
+                            <i th:if="${(store.verified != null and store.verified) or (store.numberofproducts != null and store.numberofproducts != '0' and store.numberofproducts != '')}" class="bi bi-patch-check-fill text-primary ms-1" style="font-size:0.75rem;" title="Verified Seller"></i>
                         </h6>
 
-                        <small class="text-muted d-block mb-2" th:text="${store.verified or (store.numberofproducts != null and store.numberofproducts != '0' and store.numberofproducts != '')} ? 'Verified seller' : 'New seller'">
+                        <small class="text-muted d-block mb-2" th:text="${(store.verified != null and store.verified) or (store.numberofproducts != null and store.numberofproducts != '0' and store.numberofproducts != '')} ? 'Verified seller' : 'New seller'">
                             New seller
                         </small>
 

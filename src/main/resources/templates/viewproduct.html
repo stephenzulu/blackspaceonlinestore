@@ -144,7 +144,7 @@
         <div class="flex-grow-1">
             <h2 class="mb-0">
                 <span th:text="${store != null} ? ${store.name} : 'Store'">Store</span>
-                <i th:if="${store != null and (store.verified or (store.numberofproducts != null and store.numberofproducts != '0' and store.numberofproducts != ''))}" class="bi bi-patch-check-fill text-primary ms-1" style="font-size:0.7rem;" title="Verified Seller"></i>
+                <i th:if="${store != null and ((store.verified != null and store.verified) or (store.numberofproducts != null and store.numberofproducts != '0' and store.numberofproducts != ''))}" class="bi bi-patch-check-fill text-primary ms-1" style="font-size:0.7rem;" title="Verified Seller"></i>
             </h2>
         </div>
     </div>
