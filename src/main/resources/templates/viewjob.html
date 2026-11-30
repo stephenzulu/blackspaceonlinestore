@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" th:href="@{'/uploads/favicon/' + ${siteSettings.siteFavicon}}">
+    <title th:text="${job.title + ' | Career Opportunities'}">View Job</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #F6F6F4;
+            color: #3A3A40;
+        }
+
+        .breadcrumb-section {
+            background-color: #0E0E11;
+            padding: 1rem 0;
+        }
+
+        .breadcrumb-section .breadcrumb {
+            margin-bottom: 0;
+            background: transparent;
+            padding: 0;
+        }
+
+        .breadcrumb-section .breadcrumb-item a {
+            color: #8A8A93;
+            text-decoration: none;
+        }
+
+        .breadcrumb-section .breadcrumb-item a:hover {
+            color: #E8611D;
+        }
+
+        .breadcrumb-section .breadcrumb-item.active {
+            color: #fff;
+        }
+
+        .breadcrumb-section .breadcrumb-item + .breadcrumb-item::before {
+            color: #8A8A93;
+        }
+
+        .job-detail-card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: #0E0E11;
+        }
+
+        .company-name {
+            color: #E8611D;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .meta-item {
+            color: #8A8A93;
+            font-size: 0.95rem;
+        }
+
+        .meta-item i {
+            color: #E8611D;
+            margin-right: 0.4rem;
+        }
+
+        .badge-job-type {
+            background-color: rgba(232, 97, 29, 0.1);
+            color: #E8611D;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4em 0.85em;
+            border-radius: 50px;
+        }
+
+        .badge-status-open {
+            background-color: rgba(25, 135, 84, 0.1);
+            color: #198754;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4em 0.85em;
+            border-radius: 50px;
+        }
+
+        .badge-status-closed {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4em 0.85em;
+            border-radius: 50px;
+        }
+
+        .salary-display {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #0E0E11;
+        }
+
+        .section-heading {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #0E0E11;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #E8611D;
+            display: inline-block;
+        }
+
+        .description-content,
+        .requirements-content {
+            line-height: 1.8;
+            color: #3A3A40;
+        }
+
+        .apply-card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .apply-card .card-header {
+            background-color: #0E0E11;
+            color: #fff;
+            border-radius: 12px 12px 0 0;
+            padding: 1.25rem 1.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .btn-submit-application {
+            background-color: #E8611D;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+        }
+
+        .btn-submit-application:hover {
+            background-color: #d4550f;
+            color: #fff;
+        }
+
+        .closed-notice {
+            background-color: rgba(220, 53, 69, 0.05);
+            border: 1px solid rgba(220, 53, 69, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .closed-notice i {
+            font-size: 2.5rem;
+            color: #dc3545;
+        }
+
+        .closed-notice h5 {
+            color: #dc3545;
+            font-weight: 700;
+            margin-top: 0.75rem;
+        }
+
+        .closed-notice p {
+            color: #8A8A93;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #0E0E11;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus,
+        .form-control:active {
+            border-color: #E8611D;
+            box-shadow: 0 0 0 0.2rem rgba(232, 97, 29, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div th:replace="fragments/navbar :: topbar"></div>
+
+<!-- Breadcrumb -->
+<section class="breadcrumb-section">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a th:href="@{/jobs}">Jobs</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page" th:text="${job.title}">Job Title</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- Main Content -->
+<div class="container my-5">
+    <div class="row g-4">
+
+        <!-- Job Details Column -->
+        <div class="col-lg-8">
+
+            <!-- Job Detail Card -->
+            <div class="card job-detail-card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h1 class="job-title" th:text="${job.title}">Job Title</h1>
+                    <p class="company-name mb-3" th:text="${job.companyName}">Company Name</p>
+
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        <span class="meta-item">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span th:text="${job.location}">Location</span>
+                        </span>
+                        <span class="badge badge-job-type" th:text="${job.jobType}">Full-time</span>
+                        <span class="badge badge-status-open"
+                              th:if="${job.status.name() == 'OPEN'}"
+                              th:text="${job.status}">Open</span>
+                        <span class="badge badge-status-closed"
+                              th:if="${job.status.name() != 'OPEN'}"
+                              th:text="${job.status}">Closed</span>
+                    </div>
+
+                    <p class="salary-display mb-3"
+                       th:if="${job.salaryRange != null and !job.salaryRange.isEmpty()}"
+                       th:text="${job.salaryRange}">Salary Range</p>
+
+                    <div class="d-flex flex-wrap gap-4 text-muted" style="font-size: 0.9rem;">
+                        <span th:if="${job.createdAt != null}">
+                            <i class="bi bi-calendar-plus me-1" style="color: #E8611D;"></i>
+                            Posted: <span th:text="${#temporals.format(job.createdAt, 'dd MMM yyyy')}">01 Jan 2026</span>
+                        </span>
+                        <span th:if="${job.deadline != null}">
+                            <i class="bi bi-calendar-event me-1" style="color: #E8611D;"></i>
+                            Deadline: <span th:text="${#temporals.format(job.deadline, 'dd MMM yyyy')}">01 Feb 2026</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description Section -->
+            <div class="card job-detail-card shadow-sm mb-4" th:if="${job.description != null and !job.description.isEmpty()}">
+                <div class="card-body p-4">
+                    <h4 class="section-heading">Job Description</h4>
+                    <div class="description-content" th:utext="${job.description}">
+                        Job description goes here...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requirements Section -->
+            <div class="card job-detail-card shadow-sm mb-4" th:if="${job.requirements != null and !job.requirements.isEmpty()}">
+                <div class="card-body p-4">
+                    <h4 class="section-heading">Requirements</h4>
+                    <div class="requirements-content" th:utext="${job.requirements}">
+                        Job requirements go here...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Apply Column -->
+        <div class="col-lg-4">
+
+            <!-- Flash Messages -->
+            <div th:if="${success != null and !success.isEmpty()}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <span th:text="${success}">Application submitted successfully.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div th:if="${error != null and !error.isEmpty()}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <span th:text="${error}">An error occurred.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Apply Form (if job is OPEN) -->
+            <div th:if="${job.status.name() == 'OPEN'}">
+                <div class="card apply-card shadow-sm">
+                    <div class="card-header">
+                        <i class="bi bi-send me-2"></i> Submit Application
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="@{'/jobs/' + ${job.id} + '/apply'}" method="post" enctype="multipart/form-data">
+
+                            <div class="mb-3">
+                                <label for="applicantName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="applicantName" name="applicantName"
+                                       th:value="${application != null ? application.applicantName : ''}"
+                                       placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="applicantEmail" class="form-label">Email Address <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="applicantEmail" name="applicantEmail"
+                                       th:value="${application != null ? application.applicantEmail : ''}"
+                                       placeholder="Enter your email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="applicantPhone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="applicantPhone" name="applicantPhone"
+                                       th:value="${application != null ? application.applicantPhone : ''}"
+                                       placeholder="Enter your phone number">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="resume" class="form-label">Resume / CV</label>
+                                <input type="file" class="form-control" id="resume" name="resume"
+                                       accept=".pdf,.doc,.docx">
+                                <div class="form-text">Accepted formats: PDF, DOC, DOCX</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="coverLetter" class="form-label">Cover Letter</label>
+                                <textarea class="form-control" id="coverLetter" name="coverLetter" rows="5"
+                                          placeholder="Tell us why you're a great fit for this role..."
+                                          th:text="${application != null ? application.coverLetter : ''}"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-submit-application w-100">
+                                <i class="bi bi-send me-2"></i> Submit Application
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Closed Notice (if job is not OPEN) -->
+            <div th:if="${job.status.name() != 'OPEN'}" class="closed-notice">
+                <i class="bi bi-lock-fill"></i>
+                <h5>Position Closed</h5>
+                <p>This position is no longer accepting applications.</p>
+                <a th:href="@{/jobs}" class="btn btn-submit-application mt-2">
+                    <i class="bi bi-arrow-left me-1"></i> Browse Other Jobs
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

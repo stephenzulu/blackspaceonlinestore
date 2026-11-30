@@ -60,7 +60,8 @@ public class SecurityConfig {
                                 "/pay/**",
                                 "/ipn/**",
                                 "/api/pesapal/pay/**",
-                                "/callback/**"
+                                "/callback/**",
+                                "/jobs/**"
                         ).permitAll()
 
                         .requestMatchers("/admin/**").hasRole("ADMIN")
