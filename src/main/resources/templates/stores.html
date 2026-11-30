@@ -101,7 +101,7 @@
                         <img loading="lazy" th:unless="${store.storelogo != null and store.storelogo != ''}"
                              th:src="@{/store/logo/logo.jpeg}" class="store-logo" alt="Logo">
                         <span class="store-name" th:text="${store.name}">Store Name</span>
-                        <span th:if="${store.verified}" class="badge bg-primary ms-1" style="font-size:0.6rem; padding:2px 6px; border-radius:8px;"><i class="bi bi-patch-check-fill me-1"></i>Verified</span>
+                        <span th:if="${store.verified or (store.numberofproducts != null and store.numberofproducts != '0' and store.numberofproducts != '')}" class="badge bg-primary ms-1" style="font-size:0.6rem; padding:2px 6px; border-radius:8px;"><i class="bi bi-patch-check-fill me-1"></i>Verified</span>
                     </div>
                 </a>
             </div>
