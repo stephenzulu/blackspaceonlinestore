@@ -76,6 +76,9 @@ public class Store {
     @Column(name = "active")
     private Boolean active = true;
 
+    @Column(name = "verified")
+    private Boolean verified = false;
+
     @Column(name = "createdAt")
     private LocalDateTime createdAt = LocalDateTime.now();
 
@@ -148,6 +151,14 @@ public class Store {
 
     public void setActive(Boolean active) {
         this.active = active;
+    }
+
+    public Boolean getVerified() {
+        return verified;
+    }
+
+    public void setVerified(Boolean verified) {
+        this.verified = verified;
     }
 
     public String getUsername() {

@@ -60,6 +60,7 @@
             <th>WhatsApp Number</th>
             <th>Description</th>
             <th>Status</th>
+            <th>Verified</th>
             <th>Created On</th>
             <th>Actions</th>
         </tr>
@@ -80,6 +81,13 @@
         </span>
             </td>
 
+            <td>
+                <span class="badge"
+                      th:classappend="${store.verified} ? 'bg-primary' : 'bg-secondary'"
+                      th:text="${store.verified} ? 'Verified' : 'Not Verified'">
+                </span>
+            </td>
+
             <!-- CREATED DATE -->
             <td th:text="${#temporals.format(store.createdAt, 'dd MMM yyyy')}"></td>
 
@@ -94,6 +102,7 @@
                  data-whatsapp=${store.whatsappNumber},
                  data-description=${store.description},
                  data-active=${store.active},
+                 data-verified=${store.verified},
                  data-logo=${store.storelogo},
                  data-banner=${store.storebanner}"
                         onclick="openEditModal(this)"
@@ -278,6 +287,13 @@
                                         <option value="false">Inactive</option>
                                     </select>
                                 </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" style="font-size:0.85rem;">Verified Seller</label>
+                                    <select class="form-select" id="editStoreVerified" name="verified" style="border-radius:10px;">
+                                        <option value="true">Verified</option>
+                                        <option value="false">Not Verified</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -370,6 +386,7 @@
     document.getElementById("editStoreWhatsapp").value = button.dataset.whatsapp;
     document.getElementById("editStoreDescription").value = button.dataset.description;
     document.getElementById("editStoreActive").value = button.dataset.active;
+    document.getElementById("editStoreVerified").value = button.dataset.verified;
 
     document.getElementById("currentLogo").src =
         "/uploads/stores/" + button.dataset.logo;

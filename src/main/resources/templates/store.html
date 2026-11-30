@@ -144,7 +144,10 @@
              alt="Store Logo">
 
         <div class="flex-grow-1 d-flex justify-content-between align-items-center">
-            <h2 class="mb-0" th:text="${store != null} ? ${store.name} : 'Store'">Store</h2>
+            <h2 class="mb-0">
+                <span th:text="${store != null} ? ${store.name} : 'Store'">Store</span>
+                <span th:if="${store != null and store.verified}" class="badge bg-primary ms-2" style="font-size:0.65rem; padding:4px 10px; border-radius:10px; vertical-align:middle;"><i class="bi bi-patch-check-fill me-1"></i>Verified Seller</span>
+            </h2>
 
 
             <button type="button" class="btn btn-sm ms-3" data-bs-toggle="modal" data-bs-target="#storeDescModal"
