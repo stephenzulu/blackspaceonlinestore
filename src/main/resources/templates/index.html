@@ -272,12 +272,26 @@
                      th:src="@{/store/banner/banner.jpeg}"
                      class="d-block w-100" style="height:300px; object-fit:cover;">
 
-                <div class="carousel-caption d-md-block" style="background: rgba(0,0,0,0.3); color: #fff;">
-                    <h3 style="color: #fff;" th:text="${store.name}">
-                        <i class="bi bi-shop me-2"></i> <!-- Icon before store name -->
-                        Store Name
-                    </h3>
-                    <a th:href="@{'/store/' + ${store.id}}" class="btn btn-modern-light view-details-btn">
+                <div class="carousel-caption d-block" style="background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, transparent 100%); left:0; right:0; bottom:0; padding:2rem 1.5rem 1.5rem; text-align:left;">
+                    <div class="d-flex align-items-center mb-2">
+                        <img loading="lazy" th:if="${store.storelogo != null and store.storelogo != ''}"
+                             th:src="@{'/uploads/stores/' + ${store.storelogo}}"
+                             style="width:44px; height:44px; border-radius:12px; object-fit:cover; border:2px solid rgba(255,255,255,0.3); margin-right:12px;" alt="Logo">
+                        <img loading="lazy" th:unless="${store.storelogo != null and store.storelogo != ''}"
+                             th:src="@{/store/logo/logo.jpeg}"
+                             style="width:44px; height:44px; border-radius:12px; object-fit:cover; border:2px solid rgba(255,255,255,0.3); margin-right:12px;" alt="Logo">
+                        <div>
+                            <h3 style="color:#fff; margin:0; font-size:1.3rem; font-weight:700; text-shadow:0 1px 4px rgba(0,0,0,0.4);">
+                                <span th:text="${store.name}">Store Name</span>
+                                <i th:if="${(store.verified != null and store.verified) or (store.numberofproducts != null and store.numberofproducts != '0' and store.numberofproducts != '')}" class="bi bi-patch-check-fill ms-1" style="color:#3B82F6; font-size:0.85rem;"></i>
+                            </h3>
+                            <small style="color:rgba(255,255,255,0.65); font-size:0.8rem;">
+                                <i class="bi bi-shop me-1"></i>
+                                <span th:text="${(store.verified != null and store.verified) or (store.numberofproducts != null and store.numberofproducts != '0' and store.numberofproducts != '')} ? 'Verified Seller' : 'New Store'">Store</span>
+                            </small>
+                        </div>
+                    </div>
+                    <a th:href="@{'/store/' + ${store.id}}" class="btn btn-sm" style="background:#E8611D; color:#fff; border:none; border-radius:8px; padding:6px 18px; font-weight:600; font-size:0.85rem;">
                         Visit Shop <i class="bi bi-arrow-right ms-1"></i>
                     </a>
                 </div>
