@@ -2,6 +2,9 @@ package com.example.blackspace.Controller;
 
 import com.example.blackspace.Model.Jobs.JobApplication;
 import com.example.blackspace.Model.Jobs.JobPosting;
+import com.example.blackspace.Recaptcha.RecaptchaConfig;
+import com.example.blackspace.Recaptcha.RecaptchaService;
+import com.example.blackspace.Repository.JobApplicationRepository;
 import com.example.blackspace.SMS.EmailService;
 import com.example.blackspace.Service.Jobs.JobApplicationService;
 import com.example.blackspace.Service.Jobs.JobPostingService;
@@ -25,17 +28,26 @@ public class JobsController {
 
     private final JobPostingService jobPostingService;
     private final JobApplicationService jobApplicationService;
+    private final JobApplicationRepository jobApplicationRepository;
     private final EmailService emailService;
     private final JobSubscriberService jobSubscriberService;
+    private final RecaptchaService recaptchaService;
+    private final RecaptchaConfig recaptchaConfig;
 
     public JobsController(JobPostingService jobPostingService,
                           JobApplicationService jobApplicationService,
+                          JobApplicationRepository jobApplicationRepository,
                           EmailService emailService,
-                          JobSubscriberService jobSubscriberService) {
+                          JobSubscriberService jobSubscriberService,
+                          RecaptchaService recaptchaService,
+                          RecaptchaConfig recaptchaConfig) {
         this.jobPostingService = jobPostingService;
         this.jobApplicationService = jobApplicationService;
+        this.jobApplicationRepository = jobApplicationRepository;
         this.emailService = emailService;
         this.jobSubscriberService = jobSubscriberService;
+        this.recaptchaService = recaptchaService;
+        this.recaptchaConfig = recaptchaConfig;
     }
 
     @GetMapping("/jobs")
@@ -87,6 +99,7 @@ public class JobsController {
         }
         model.addAttribute("job", job);
         model.addAttribute("application", new JobApplication());
+        model.addAttribute("recaptchaSiteKey", recaptchaConfig.getSiteKey());
         return "viewjob";
     }
 
@@ -94,12 +107,32 @@ public class JobsController {
     public String applyForJob(@PathVariable Long id,
                               @ModelAttribute JobApplication application,
                               @RequestParam(value = "resume", required = false) MultipartFile resume,
+                              @RequestParam(value = "g-recaptcha-response", required = false) String captchaResponse,
                               RedirectAttributes redirectAttributes) {
         try {
+            // Verify reCAPTCHA
+            if (!recaptchaService.verify(captchaResponse)) {
+                redirectAttributes.addFlashAttribute("error", "Please complete the reCAPTCHA verification.");
+                return "redirect:/jobs/" + id;
+            }
+
             JobPosting job = jobPostingService.findById(id);
             if (job == null || !"OPEN".equals(job.getStatus())) {
                 redirectAttributes.addFlashAttribute("error", "This job is no longer accepting applications.");
                 return "redirect:/jobs";
+            }
+
+            // Check duplicate email
+            if (jobApplicationRepository.existsByJobPostingIdAndApplicantEmail(id, application.getApplicantEmail())) {
+                redirectAttributes.addFlashAttribute("error", "An application with this email has already been submitted for this job.");
+                return "redirect:/jobs/" + id;
+            }
+
+            // Check duplicate phone
+            if (application.getApplicantPhone() != null && !application.getApplicantPhone().isBlank()
+                    && jobApplicationRepository.existsByJobPostingIdAndApplicantPhone(id, application.getApplicantPhone())) {
+                redirectAttributes.addFlashAttribute("error", "An application with this phone number has already been submitted for this job.");
+                return "redirect:/jobs/" + id;
             }
 
             // Handle resume upload

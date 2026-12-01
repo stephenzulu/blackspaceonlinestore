@@ -16,4 +16,8 @@ public interface JobApplicationRepository extends JpaRepository<JobApplication, 
     long countByJobPostingId(Long jobPostingId);
 
     long countByJobPostingIdAndStatus(Long jobPostingId, String status);
+
+    boolean existsByJobPostingIdAndApplicantEmail(Long jobPostingId, String email);
+
+    boolean existsByJobPostingIdAndApplicantPhone(Long jobPostingId, String phone);
 }
