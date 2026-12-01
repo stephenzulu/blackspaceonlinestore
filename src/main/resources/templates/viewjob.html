@@ -225,10 +225,10 @@
                         </span>
                         <span class="badge badge-job-type" th:text="${job.jobType}">Full-time</span>
                         <span class="badge badge-status-open"
-                              th:if="${job.status.name() == 'OPEN'}"
+                              th:if="${job.status == 'OPEN'}"
                               th:text="${job.status}">Open</span>
                         <span class="badge badge-status-closed"
-                              th:if="${job.status.name() != 'OPEN'}"
+                              th:if="${job.status != 'OPEN'}"
                               th:text="${job.status}">Closed</span>
                     </div>
 
@@ -287,7 +287,7 @@
             </div>
 
             <!-- Apply Form (if job is OPEN) -->
-            <div th:if="${job.status.name() == 'OPEN'}">
+            <div th:if="${job.status == 'OPEN'}">
                 <div class="card apply-card shadow-sm">
                     <div class="card-header">
                         <i class="bi bi-send me-2"></i> Submit Application
@@ -339,7 +339,7 @@
             </div>
 
             <!-- Closed Notice (if job is not OPEN) -->
-            <div th:if="${job.status.name() != 'OPEN'}" class="closed-notice">
+            <div th:if="${job.status != 'OPEN'}" class="closed-notice">
                 <i class="bi bi-lock-fill"></i>
                 <h5>Position Closed</h5>
                 <p>This position is no longer accepting applications.</p>
