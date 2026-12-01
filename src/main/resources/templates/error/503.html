@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Unavailable - BlackSpace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0E0E11;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 500px; height: 500px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            z-index: 0;
+        }
+        .bg-glow-1 { top: -150px; right: -100px; background: #E8611D; }
+        .bg-glow-2 { bottom: -200px; left: -100px; background: #3B82F6; }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 560px;
+            padding: 40px 24px;
+        }
+
+        .status-icon {
+            width: 100px; height: 100px;
+            border-radius: 24px;
+            background: rgba(232,97,29,.12);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        .status-icon i {
+            font-size: 2.8rem;
+            color: #E8611D;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232,97,29,.2); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px 10px rgba(232,97,29,.1); }
+        }
+
+        .error-code {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #E8611D, #F2B705);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .message {
+            font-size: clamp(0.9rem, 2vw, 1.05rem);
+            color: rgba(255,255,255,.55);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .status-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 50px;
+            padding: 10px 24px;
+            margin-bottom: 32px;
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #E8611D;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .status-bar span { color: rgba(255,255,255,.6); }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #E8611D, #B8480F);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(232,97,29,.35);
+            color: #fff;
+        }
+
+        .btn-secondary-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,.06);
+            color: rgba(255,255,255,.7);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-secondary-custom:hover {
+            background: rgba(255,255,255,.1);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 36px;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 14px;
+            padding: 18px 12px;
+            text-align: center;
+        }
+        .info-card i {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,.4);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .info-card small {
+            color: rgba(255,255,255,.4);
+            font-size: 0.75rem;
+        }
+
+        .footer-text {
+            margin-top: 36px;
+            font-size: 0.78rem;
+            color: rgba(255,255,255,.25);
+        }
+
+        @media (max-width: 480px) {
+            .info-cards { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; }
+            .btn-primary-custom, .btn-secondary-custom { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<div class="container">
+    <div class="status-icon">
+        <i class="bi bi-wrench-adjustable-circle"></i>
+    </div>
+
+    <div class="error-code">503</div>
+    <h1>Service Temporarily Unavailable</h1>
+    <p class="message">
+        We're currently performing maintenance or experiencing high traffic.
+        Our team is working to get things back up and running as quickly as possible.
+    </p>
+
+    <div class="status-bar">
+        <div class="status-dot"></div>
+        <span>Maintenance in progress</span>
+    </div>
+
+    <div class="actions">
+        <a href="/" class="btn-primary-custom">
+            <i class="bi bi-arrow-clockwise"></i> Try Again
+        </a>
+        <a href="mailto:blackspaceonlinestore9@gmail.com" class="btn-secondary-custom">
+            <i class="bi bi-envelope"></i> Contact Support
+        </a>
+    </div>
+
+    <div class="info-cards">
+        <div class="info-card">
+            <i class="bi bi-clock-history"></i>
+            <small>Usually back<br>within minutes</small>
+        </div>
+        <div class="info-card">
+            <i class="bi bi-shield-check"></i>
+            <small>Your data is<br>safe & secure</small>
+        </div>
+        <div class="info-card">
+            <i class="bi bi-bell"></i>
+            <small>Team has been<br>notified</small>
+        </div>
+    </div>
+
+    <p class="footer-text">
+        BlackSpace Online Store &middot; Lusaka, Zambia &middot; blackspaceonlinestore.com
+    </p>
+</div>
+
+</body>
+</html>
