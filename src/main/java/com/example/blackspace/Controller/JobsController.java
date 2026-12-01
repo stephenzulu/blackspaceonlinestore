@@ -5,6 +5,7 @@ import com.example.blackspace.Model.Jobs.JobPosting;
 import com.example.blackspace.SMS.EmailService;
 import com.example.blackspace.Service.Jobs.JobApplicationService;
 import com.example.blackspace.Service.Jobs.JobPostingService;
+import com.example.blackspace.Service.Jobs.JobSubscriberService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
@@ -25,13 +26,16 @@ public class JobsController {
     private final JobPostingService jobPostingService;
     private final JobApplicationService jobApplicationService;
     private final EmailService emailService;
+    private final JobSubscriberService jobSubscriberService;
 
     public JobsController(JobPostingService jobPostingService,
                           JobApplicationService jobApplicationService,
-                          EmailService emailService) {
+                          EmailService emailService,
+                          JobSubscriberService jobSubscriberService) {
         this.jobPostingService = jobPostingService;
         this.jobApplicationService = jobApplicationService;
         this.emailService = emailService;
+        this.jobSubscriberService = jobSubscriberService;
     }
 
     @GetMapping("/jobs")
@@ -43,6 +47,36 @@ public class JobsController {
             model.addAttribute("jobs", jobPostingService.getOpenJobPostings());
         }
         return "jobs";
+    }
+
+    @PostMapping("/jobs/subscribe")
+    public String subscribe(@RequestParam("email") String email,
+                            RedirectAttributes redirectAttributes) {
+        try {
+            if (jobSubscriberService.isSubscribed(email)) {
+                redirectAttributes.addFlashAttribute("subscribeInfo", "You are already subscribed to job alerts.");
+            } else {
+                jobSubscriberService.subscribe(email);
+                redirectAttributes.addFlashAttribute("subscribeSuccess", "You have been subscribed to job alerts! Check your email for confirmation.");
+            }
+        } catch (Exception e) {
+            log.error("Failed to subscribe email: {}", email, e);
+            redirectAttributes.addFlashAttribute("subscribeError", "Failed to subscribe. Please try again.");
+        }
+        return "redirect:/jobs";
+    }
+
+    @GetMapping("/jobs/unsubscribe")
+    public String unsubscribe(@RequestParam("token") String token,
+                              RedirectAttributes redirectAttributes) {
+        try {
+            jobSubscriberService.unsubscribe(token);
+            redirectAttributes.addFlashAttribute("subscribeSuccess", "You have been unsubscribed from job alerts.");
+        } catch (Exception e) {
+            log.error("Failed to unsubscribe with token: {}", token, e);
+            redirectAttributes.addFlashAttribute("subscribeError", "Failed to unsubscribe. Please try again.");
+        }
+        return "redirect:/jobs";
     }
 
     @GetMapping("/jobs/{id}")

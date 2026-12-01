@@ -5,6 +5,7 @@ import com.example.blackspace.Model.Jobs.JobPosting;
 import com.example.blackspace.Model.User;
 import com.example.blackspace.Service.Jobs.JobApplicationService;
 import com.example.blackspace.Service.Jobs.JobPostingService;
+import com.example.blackspace.Service.Jobs.JobSubscriberService;
 import com.example.blackspace.Service.User.UserService;
 import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
@@ -22,13 +23,16 @@ public class AdminJobsController {
     private final JobPostingService jobPostingService;
     private final JobApplicationService jobApplicationService;
     private final UserService userService;
+    private final JobSubscriberService jobSubscriberService;
 
     public AdminJobsController(JobPostingService jobPostingService,
                                JobApplicationService jobApplicationService,
-                               UserService userService) {
+                               UserService userService,
+                               JobSubscriberService jobSubscriberService) {
         this.jobPostingService = jobPostingService;
         this.jobApplicationService = jobApplicationService;
         this.userService = userService;
+        this.jobSubscriberService = jobSubscriberService;
     }
 
     @GetMapping("/admin/jobs")
@@ -53,7 +57,8 @@ public class AdminJobsController {
             String username = (String) session.getAttribute("LOGGED_IN_USERNAME");
             jobPosting.setPostedBy(username);
             jobPosting.setStatus("OPEN");
-            jobPostingService.saveJobPosting(jobPosting);
+            JobPosting savedJob = jobPostingService.saveJobPosting(jobPosting);
+            jobSubscriberService.notifySubscribers(savedJob);
             redirectAttributes.addFlashAttribute("success", "Job posted successfully!");
         } catch (Exception e) {
             log.error("Failed to add job", e);

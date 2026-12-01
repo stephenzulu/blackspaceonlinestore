@@ -246,6 +246,39 @@
     </div>
 </section>
 
+<!-- Job Alerts Subscription -->
+<div class="container mt-4">
+    <!-- Flash messages -->
+    <div th:if="${subscribeSuccess}" class="alert alert-success alert-dismissible fade show" role="alert" style="border-radius:12px;">
+        <i class="bi bi-check-circle me-1"></i> <span th:text="${subscribeSuccess}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${subscribeError}" class="alert alert-danger alert-dismissible fade show" role="alert" style="border-radius:12px;">
+        <i class="bi bi-exclamation-circle me-1"></i> <span th:text="${subscribeError}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${subscribeInfo}" class="alert alert-info alert-dismissible fade show" role="alert" style="border-radius:12px;">
+        <i class="bi bi-info-circle me-1"></i> <span th:text="${subscribeInfo}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="card shadow-sm" style="border:none;border-radius:16px;overflow:hidden;">
+        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3" style="background:linear-gradient(135deg, #0E0E11 0%, #1a1a2e 100%);">
+            <div class="text-white">
+                <h5 class="mb-1" style="font-size:1rem;font-weight:600;"><i class="bi bi-bell me-2" style="color:#E8611D;"></i>Job Alerts</h5>
+                <p class="mb-0" style="font-size:0.85rem;color:rgba(255,255,255,.6);">Get notified when new jobs are posted. You can unsubscribe anytime.</p>
+            </div>
+            <form th:action="@{/jobs/subscribe}" method="post" class="d-flex gap-2" style="min-width:320px;">
+                <input type="email" name="email" class="form-control" placeholder="Enter your email" required
+                       style="border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:0.9rem;">
+                <button type="submit" class="btn" style="background:#E8611D;color:#fff;border-radius:10px;white-space:nowrap;font-size:0.9rem;font-weight:600;padding:8px 20px;">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
 <!-- Jobs Listing -->
 <div class="container my-5">
 
