@@ -113,6 +113,7 @@ public class JobsController {
                 application.setResumeFile(filename);
             }
 
+            application.setId(null);
             application.setJobPostingId(id);
             application.setStatus("PENDING");
             jobApplicationService.saveApplication(application);
