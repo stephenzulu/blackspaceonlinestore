@@ -6,6 +6,7 @@ import com.example.blackspace.Service.User.UserService;
 import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -20,9 +21,11 @@ public class UserController {
     private static final Logger log = LoggerFactory.getLogger(UserController.class);
 
     private final UserService userService;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, PasswordEncoder passwordEncoder) {
         this.userService = userService;
+        this.passwordEncoder = passwordEncoder;
     }
 
     // View all users
@@ -47,6 +50,34 @@ public class UserController {
 
 
         return "admin/manageusers"; // manageusers.html
+    }
+
+    // Add new user
+    @PostMapping("/add")
+    public String addUser(@RequestParam String username,
+                          @RequestParam String email,
+                          @RequestParam String password,
+                          @RequestParam String role,
+                          RedirectAttributes redirectAttributes) {
+
+        if (userService.emailExists(email)) {
+            log.warn("Failed to add user: email {} already exists", email);
+            redirectAttributes.addFlashAttribute("error", "Email already exists");
+            return "redirect:/admin/users";
+        }
+
+        User user = new User();
+        user.setUsername(username);
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setRole(role);
+        user.setEnabled(true);
+        user.setStatus("1");
+
+        userService.saveUser(user);
+        log.info("Admin added new user: {} (email: {}, role: {})", username, email, role);
+        redirectAttributes.addFlashAttribute("success", "User added successfully!");
+        return "redirect:/admin/users";
     }
 
     // Update user
