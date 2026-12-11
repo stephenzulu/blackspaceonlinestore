@@ -88,23 +88,28 @@ public class LoginController {
 
         session.setAttribute("LOGGED_IN_USERNAME", user.getUsername());
 
-        // Send welcome email
-        String html = buildBrandedEmail(
-            "Welcome Back, " + user.getFirstName() + "!",
-            "<p style='font-size:16px;color:#3A3A40;'>You have successfully logged into your <strong>BlackSpace Online Store</strong> account.</p>"
-            + "<table style='width:100%;border-collapse:collapse;margin:16px 0;'>"
-            + "<tr><td style='padding:8px 12px;background:#F6F6F4;border-radius:6px;color:#8A8A93;'>Account</td>"
-            + "<td style='padding:8px 12px;background:#F6F6F4;border-radius:6px;font-weight:600;'>" + user.getEmail() + "</td></tr>"
-            + "<tr><td style='padding:8px 12px;color:#8A8A93;'>Role</td>"
-            + "<td style='padding:8px 12px;font-weight:600;'>" + user.getRole() + "</td></tr>"
-            + "</table>"
-            + "<p style='color:#8A8A93;font-size:14px;'>If this wasn't you, please change your password immediately or contact support.</p>"
-        );
-        try {
-            emailService.sendHtmlEmail(email, "Welcome Back to BlackSpace!", html);
-        } catch (Exception e) {
-            log.error("Failed to send login email to {}: {}", email, e.getMessage());
-        }
+        // Send welcome email asynchronously to avoid blocking the redirect
+        final String userEmail = email;
+        final String userName = user.getFirstName();
+        final String userRole = user.getRole();
+        new Thread(() -> {
+            try {
+                String html = buildBrandedEmail(
+                    "Welcome Back, " + userName + "!",
+                    "<p style='font-size:16px;color:#3A3A40;'>You have successfully logged into your <strong>BlackSpace Online Store</strong> account.</p>"
+                    + "<table style='width:100%;border-collapse:collapse;margin:16px 0;'>"
+                    + "<tr><td style='padding:8px 12px;background:#F6F6F4;border-radius:6px;color:#8A8A93;'>Account</td>"
+                    + "<td style='padding:8px 12px;background:#F6F6F4;border-radius:6px;font-weight:600;'>" + userEmail + "</td></tr>"
+                    + "<tr><td style='padding:8px 12px;color:#8A8A93;'>Role</td>"
+                    + "<td style='padding:8px 12px;font-weight:600;'>" + userRole + "</td></tr>"
+                    + "</table>"
+                    + "<p style='color:#8A8A93;font-size:14px;'>If this wasn't you, please change your password immediately or contact support.</p>"
+                );
+                emailService.sendHtmlEmail(userEmail, "Welcome Back to BlackSpace!", html);
+            } catch (Exception e) {
+                log.error("Failed to send login email to {}: {}", userEmail, e.getMessage());
+            }
+        }).start();
 
         // Redirect based on role
         boolean isAdmin = authentication.getAuthorities().stream()
