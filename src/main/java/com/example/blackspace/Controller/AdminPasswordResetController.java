@@ -108,6 +108,41 @@ public class AdminPasswordResetController {
         return "redirect:" + redirectUrl;
     }
 
+    @PostMapping("/admin/send-message")
+    public String sendMessage(@RequestParam String email,
+                              @RequestParam String subject,
+                              @RequestParam String message,
+                              @RequestParam(value = "redirectTo", required = false) String redirectTo,
+                              RedirectAttributes redirect) {
+
+        String redirectUrl = (redirectTo != null && !redirectTo.isEmpty()) ? redirectTo : "/admin/password-resets";
+
+        var userOpt = userRepo.findByEmail(email);
+        if (userOpt.isEmpty()) {
+            log.warn("Failed to send message: email {} not found", email);
+            redirect.addFlashAttribute("error", "No account found with email: " + email);
+            return "redirect:" + redirectUrl;
+        }
+
+        try {
+            var user = userOpt.get();
+            String html = buildBrandedEmail(
+                subject,
+                "<p style='font-size:16px;color:#3A3A40;'>Hi <strong>" + user.getFirstName() + "</strong>,</p>"
+                + "<div style='font-size:15px;color:#3A3A40;line-height:1.6;white-space:pre-line;'>" + message + "</div>"
+            );
+
+            emailService.sendHtmlEmail(user.getEmail(), subject, html);
+            log.info("Admin message sent to: {} | Subject: {}", email, subject);
+            redirect.addFlashAttribute("success", "Message sent successfully to " + email);
+        } catch (Exception e) {
+            log.error("Failed to send message to {}: {}", email, e.getMessage());
+            redirect.addFlashAttribute("error", "Failed to send message. Please try again.");
+        }
+
+        return "redirect:" + redirectUrl;
+    }
+
     private String buildBrandedEmail(String heading, String bodyContent) {
         return "<!DOCTYPE html><html><head><meta charset='UTF-8'></head><body style='margin:0;padding:0;background:#F6F6F4;font-family:Arial,sans-serif;'>"
             + "<div style='max-width:500px;margin:30px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1);'>"
