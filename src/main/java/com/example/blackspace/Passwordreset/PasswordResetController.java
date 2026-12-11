@@ -52,13 +52,17 @@ public class PasswordResetController {
             RedirectAttributes redirect,
             HttpServletRequest request) {
 
+        String ipAddress = getClientIp(request);
+
         if (captchaResponse == null || !recaptchaService.verify(captchaResponse)) {
+            log.warn("Failed forgot-password attempt for: {} from IP: {} - Reason: reCAPTCHA verification failed", email, ipAddress);
             redirect.addFlashAttribute("error", "Please complete the reCAPTCHA verification.");
             return "redirect:/forgot-password";
         }
 
         var userOpt = userRepo.findByEmail(email);
         if (userOpt.isEmpty()) {
+            log.warn("Failed forgot-password attempt for: {} from IP: {} - Reason: Email not found", email, ipAddress);
             redirect.addFlashAttribute("error", "No account found with that email address.");
             return "redirect:/forgot-password";
         }
@@ -87,8 +91,9 @@ public class PasswordResetController {
             );
 
             emailService.sendHtmlEmail(user.getEmail(), "BlackSpace - Password Reset", html);
+            log.info("Password reset link sent to: {} from IP: {}", email, ipAddress);
         } catch (Exception e) {
-            log.error("Failed to process forgot-password request for email: {}", email, e);
+            log.error("Failed to process forgot-password request for email: {} from IP: {}", email, ipAddress, e);
             redirect.addFlashAttribute("error", "Something went wrong. Please try again.");
             return "redirect:/forgot-password";
         }
@@ -102,6 +107,7 @@ public class PasswordResetController {
     @GetMapping("/reset-password")
     public String resetPassword(@RequestParam String token, Model model) {
         if (!resetService.isValid(token)) {
+            log.warn("Invalid or expired password reset token used");
             return "redirect:/login?invalid-token";
         }
         model.addAttribute("token", token);
@@ -117,12 +123,22 @@ public class PasswordResetController {
 
         try {
             resetService.resetPassword(token, password);
+            log.info("Password reset successful for token");
             redirect.addFlashAttribute("success", "Password reset successful");
             return "redirect:/login";
         } catch (RuntimeException e) {
+            log.warn("Failed password reset attempt - Reason: {}", e.getMessage());
             redirect.addFlashAttribute("error", "Invalid or expired reset link");
             return "redirect:/forgot-password";
         }
+    }
+
+    private String getClientIp(HttpServletRequest request) {
+        String forwarded = request.getHeader("X-Forwarded-For");
+        if (forwarded != null && !forwarded.isEmpty()) {
+            return forwarded.split(",")[0].trim();
+        }
+        return request.getRemoteAddr();
     }
 
     private String buildBrandedEmail(String heading, String bodyContent) {
