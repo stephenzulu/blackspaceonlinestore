@@ -22,12 +22,20 @@
 
         /* ---- Entrance animation ---- */
         @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(24px); }
+            from { opacity: 0; transform: translateY(20px); }
             to   { opacity: 1; transform: translateY(0); }
         }
         @keyframes fadeIn {
             from { opacity: 0; }
             to   { opacity: 1; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(232,97,29,.15); }
+            50% { box-shadow: 0 0 35px rgba(232,97,29,.25); }
         }
 
         /* ---- Layout ---- */
@@ -61,7 +69,7 @@
         /* ---- Left panel ---- */
         .login-left {
             flex: 1;
-            background: linear-gradient(135deg, rgba(14,14,17,.92), rgba(58,58,64,.88)),
+            background: linear-gradient(160deg, rgba(14,14,17,.95), rgba(30,30,35,.9)),
                         url('/store/banner/store_banner.png') center/cover no-repeat;
             display: flex;
             flex-direction: column;
@@ -78,7 +86,8 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(ellipse at 30% 70%, rgba(232,97,29,.12) 0%, transparent 60%);
+            background: radial-gradient(ellipse at 20% 80%, rgba(232,97,29,.18) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(59,130,246,.08) 0%, transparent 50%);
             pointer-events: none;
         }
         .login-left .left-content {
@@ -87,12 +96,14 @@
             max-width: 380px;
         }
         .login-left .logo-img {
-            width: clamp(60px, 6vw, 80px);
-            height: clamp(60px, 6vw, 80px);
-            border-radius: 16px;
-            margin-bottom: 20px;
+            width: clamp(64px, 6vw, 84px);
+            height: clamp(64px, 6vw, 84px);
+            border-radius: 20px;
+            margin-bottom: 24px;
             object-fit: cover;
-            box-shadow: 0 4px 20px rgba(0,0,0,.3);
+            box-shadow: 0 4px 24px rgba(0,0,0,.3);
+            border: 3px solid rgba(255,255,255,.1);
+            animation: pulseGlow 3s ease-in-out infinite;
         }
         .login-left h2 {
             font-weight: 700;
@@ -110,14 +121,18 @@
 
         /* ---- Glassmorphism trust card ---- */
         .trust-card {
-            background: rgba(255,255,255,.07);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255,255,255,.1);
-            border-radius: 16px;
-            padding: clamp(16px, 2vw, 24px);
+            background: rgba(255,255,255,.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 20px;
+            padding: clamp(20px, 2vw, 28px);
             width: 100%;
-            max-width: 320px;
+            max-width: 340px;
+            transition: border-color 0.3s;
+        }
+        .trust-card:hover {
+            border-color: rgba(232,97,29,.2);
         }
         .trust-icons {
             display: flex;
@@ -171,14 +186,15 @@
         /* ---- Login card ---- */
         .login-card {
             width: 100%;
-            max-width: 420px;
+            max-width: 430px;
             background: #fff;
-            border-radius: 20px;
-            padding: clamp(24px, 4vw, 40px) clamp(20px, 3.5vw, 36px);
-            box-shadow: 0 8px 40px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+            border-radius: 24px;
+            padding: clamp(28px, 4vw, 44px) clamp(24px, 3.5vw, 40px);
+            box-shadow: 0 12px 48px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
             position: relative;
-            animation: fadeSlideUp 0.6s ease-out both;
-            animation-delay: 0.15s;
+            animation: fadeSlideUp 0.5s ease-out both;
+            animation-delay: 0.1s;
+            border: 1px solid rgba(0,0,0,.04);
         }
 
         /* ---- Close button ---- */
@@ -243,21 +259,22 @@
             color: #E8611D;
         }
         .field-group .form-control {
-            border-radius: 12px;
-            padding: 12px 16px;
+            border-radius: 14px;
+            padding: 13px 18px;
             border: 1.5px solid #E7E7EA;
             font-size: clamp(0.88rem, 1.2vw, 0.95rem);
             background: #FAFAFA;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, transform 0.2s ease;
         }
         .field-group .form-control:focus {
             border-color: #E8611D;
-            box-shadow: 0 0 0 3.5px rgba(232,97,29,.1);
+            box-shadow: 0 0 0 4px rgba(232,97,29,.08);
             background: #fff;
             outline: none;
+            transform: translateY(-1px);
         }
         .field-group .form-control::placeholder {
-            color: #B0B0B8;
+            color: #B8B8C0;
         }
 
         /* ---- Password field ---- */
@@ -318,36 +335,33 @@
 
         /* ---- Submit button ---- */
         .btn-login {
-            background: linear-gradient(135deg, #E8611D, #B8480F);
+            background: linear-gradient(135deg, #E8611D, #C94B0F);
             color: #fff;
             border: none;
-            border-radius: 12px;
-            padding: 13px 20px;
-            font-weight: 600;
+            border-radius: 14px;
+            padding: 14px 20px;
+            font-weight: 700;
             font-size: clamp(0.9rem, 1.2vw, 0.95rem);
-            letter-spacing: 0.3px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s;
+            letter-spacing: 0.5px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
             position: relative;
             overflow: hidden;
         }
-        .btn-login::after {
+        .btn-login::before {
             content: '';
             position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,.1), transparent);
-            opacity: 0;
-            transition: opacity 0.25s;
+            top: 0; left: -100%;
+            width: 200%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+            animation: shimmer 3s ease-in-out infinite;
         }
         .btn-login:hover {
-            transform: translateY(-2px) scale(1.01);
-            box-shadow: 0 6px 24px rgba(232,97,29,.35);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(232,97,29,.4);
             color: #fff;
         }
-        .btn-login:hover::after {
-            opacity: 1;
-        }
         .btn-login:active {
-            transform: translateY(0) scale(0.99);
+            transform: translateY(0) scale(0.98);
             box-shadow: 0 2px 8px rgba(232,97,29,.25);
         }
 
@@ -540,7 +554,14 @@
 
             <div class="card-heading text-center mb-4">
                 <h4>Welcome Back</h4>
-                <p>Sign in to your account</p>
+                <p>Sign in to continue to your dashboard</p>
+            </div>
+
+            <!-- Success message for registered users -->
+            <div th:if="${param.registered}" class="alert py-2 small text-center mb-3" role="alert"
+                 style="border-radius:12px;border:none;background:rgba(15,122,78,.06);color:#0F7A4E;animation:fadeSlideUp 0.4s ease-out;">
+                <i class="bi bi-check-circle-fill me-1"></i>
+                Registration successful! Please sign in.
             </div>
 
             <!-- Error Messages -->

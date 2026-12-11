@@ -121,21 +121,32 @@ public class AdminEmailController {
     }
 
     private String buildBrandedEmail(String heading, String bodyContent) {
-        return "<!DOCTYPE html><html><head><meta charset='UTF-8'></head><body style='margin:0;padding:0;background:#F6F6F4;font-family:Arial,sans-serif;'>"
-                + "<div style='max-width:500px;margin:30px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1);'>"
-                + "<div style='background:linear-gradient(135deg,#0E0E11,#3A3A40);padding:30px;text-align:center;'>"
-                + "<h1 style='color:#fff;margin:12px 0 4px;font-size:20px;letter-spacing:1px;'>BlackSpace Online Store</h1>"
-                + "<p style='color:rgba(255,255,255,.6);margin:0;font-size:13px;'>Your AI-Powered Marketplace</p>"
+        return "<!DOCTYPE html><html><head><meta charset='UTF-8'></head>"
+                + "<body style='margin:0;padding:0;background:#F6F6F4;font-family:Arial,Helvetica,sans-serif;'>"
+                + "<div style='max-width:560px;margin:30px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);'>"
+                // Header with accent bar
+                + "<div style='background:linear-gradient(135deg,#0E0E11,#1a1a1e);padding:0;'>"
+                + "<div style='height:4px;background:linear-gradient(90deg,#E8611D,#F59E0B,#E8611D);'></div>"
+                + "<div style='padding:28px 32px;text-align:center;'>"
+                + "<h1 style='color:#fff;margin:0 0 4px;font-size:22px;font-weight:700;letter-spacing:1.5px;'>BLACK<span style='color:#E8611D;'>SPACE</span></h1>"
+                + "<p style='color:rgba(255,255,255,.5);margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;'>Online Store</p>"
+                + "</div></div>"
+                // Body
+                + "<div style='padding:32px;'>"
+                + "<h2 style='color:#0E0E11;margin:0 0 20px;font-size:20px;font-weight:700;border-bottom:2px solid #E8611D;padding-bottom:12px;display:inline-block;'>" + heading + "</h2>"
+                + "<div style='margin-top:8px;'>" + bodyContent + "</div>"
                 + "</div>"
-                + "<div style='padding:28px;'>"
-                + "<h2 style='color:#3A3A40;margin:0 0 16px;font-size:18px;'>" + heading + "</h2>"
-                + bodyContent
+                // Footer
+                + "<div style='background:#0E0E11;padding:24px 32px;text-align:center;'>"
+                + "<p style='margin:0 0 6px;color:#fff;font-weight:700;font-size:14px;letter-spacing:0.5px;'>BlackSpace Online Store</p>"
+                + "<p style='margin:0 0 4px;color:rgba(255,255,255,.5);font-size:12px;'>Lusaka, Zambia | +260 960 847 099</p>"
+                + "<p style='margin:0 0 12px;color:rgba(255,255,255,.4);font-size:11px;'>www.blackspaceonline.com</p>"
+                + "<div style='border-top:1px solid rgba(255,255,255,.1);padding-top:12px;'>"
+                + "<a href='mailto:blackspaceonlinestore9@gmail.com' style='color:#E8611D;text-decoration:none;font-size:12px;font-weight:600;'>blackspaceonlinestore9@gmail.com</a>"
                 + "</div>"
-                + "<div style='background:#F6F6F4;padding:20px;text-align:center;border-top:1px solid #E7E7EA;'>"
-                + "<p style='margin:0 0 4px;color:#3A3A40;font-weight:600;font-size:13px;'>BlackSpace Online Store</p>"
-                + "<p style='margin:0;color:#8A8A93;font-size:12px;'>Lusaka, Zambia | +260 960 847 099</p>"
-                + "<p style='margin:4px 0 0;color:#8A8A93;font-size:11px;'>www.blackspaceonline.com</p>"
                 + "</div>"
-                + "</div></body></html>";
+                + "</div>"
+                + "<p style='text-align:center;color:#8A8A93;font-size:11px;margin:16px 0;'>You received this email from BlackSpace Online Store.</p>"
+                + "</body></html>";
     }
 }
