@@ -293,11 +293,12 @@
     }
 
     $(document).ready(function() {
+        var sortOrder = [[5, 'desc']];
         var table = $('#emailHistoryTable').DataTable({
             responsive: true,
             pageLength: 10,
             lengthChange: false,
-            order: [[5, 'desc']],
+            order: sortOrder,
             dom: '<"d-flex justify-content-between mb-2"f><"table-responsive"t><"d-flex justify-content-between mt-2"ip>',
             language: { search: "", searchPlaceholder: "Search emails..." }
         });
