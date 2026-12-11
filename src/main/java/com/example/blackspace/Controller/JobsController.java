@@ -169,9 +169,17 @@ public class JobsController {
                         + "<p style='margin:0;color:#8A8A93;font-size:12px;'>Lusaka, Zambia | +260 960 847 099</p>"
                         + "</div>"
                         + "</div></body></html>";
-                emailService.sendHtmlEmail(application.getApplicantEmail(), "Application Received - " + job.getTitle(), html);
+                final String applicantEmail = application.getApplicantEmail();
+                final String jobTitle = job.getTitle();
+                new Thread(() -> {
+                    try {
+                        emailService.sendHtmlEmail(applicantEmail, "Application Received - " + jobTitle, html);
+                    } catch (Exception ex) {
+                        log.error("Failed to send application confirmation email to {}", applicantEmail, ex);
+                    }
+                }).start();
             } catch (Exception e) {
-                log.error("Failed to send application confirmation email", e);
+                log.error("Failed to build application confirmation email", e);
             }
 
             redirectAttributes.addFlashAttribute("success", "Your application has been submitted successfully! Check your email for confirmation.");

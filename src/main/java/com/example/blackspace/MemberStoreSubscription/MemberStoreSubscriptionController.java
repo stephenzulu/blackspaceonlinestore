@@ -41,12 +41,15 @@ public class MemberStoreSubscriptionController {
             String html = "<h2> Successfully subscribed to  " + store.getName() + "!</h2>"
                     + "<p>You will be the first to know when new products are uploaded, special offers are added, or prices change.</p>";
 
-            try {
-                emailService.sendHtmlEmail(email, "Successfully subscribed to " + store.getName() +"", html);
-            } catch (MessagingException e) {
-                log.error("Failed to send store subscription email to {}: {}", email, e.getMessage());
-                throw new RuntimeException(e);
-            }
+            final String recipientEmail = email;
+            final String storeName = store.getName();
+            new Thread(() -> {
+                try {
+                    emailService.sendHtmlEmail(recipientEmail, "Successfully subscribed to " + storeName, html);
+                } catch (Exception e) {
+                    log.error("Failed to send store subscription email to {}: {}", recipientEmail, e.getMessage());
+                }
+            }).start();
 
 
             model.addAttribute("message", "Successfully subscribed to " + store.getName());

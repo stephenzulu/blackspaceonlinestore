@@ -154,18 +154,21 @@ public class PayController {
     }
 
     private void sendPaymentReceipt(User user, Subscription subscription, Payment payment) {
-        try {
-            LocalDateTime now = payment.getCreatedtime() != null ? payment.getCreatedtime() : LocalDateTime.now();
-            String date = now.format(DateTimeFormatter.ofPattern("dd MMM yyyy, hh:mm a"));
-            int durationDays = Integer.parseInt(subscription.getDurationtime());
-            String expiryDate = now.plusDays(durationDays).format(DateTimeFormatter.ofPattern("dd MMM yyyy"));
+        final String userEmail = user.getEmail();
+        new Thread(() -> {
+            try {
+                LocalDateTime now = payment.getCreatedtime() != null ? payment.getCreatedtime() : LocalDateTime.now();
+                String date = now.format(DateTimeFormatter.ofPattern("dd MMM yyyy, hh:mm a"));
+                int durationDays = Integer.parseInt(subscription.getDurationtime());
+                String expiryDate = now.plusDays(durationDays).format(DateTimeFormatter.ofPattern("dd MMM yyyy"));
 
-            String html = buildReceiptEmail(user, subscription, payment, date, expiryDate, durationDays);
-            emailService.sendHtmlEmail(user.getEmail(), "BlackSpace - Payment Receipt", html);
-            log.info("Payment receipt sent to {}", user.getEmail());
-        } catch (Exception e) {
-            log.error("Failed to send payment receipt email", e);
-        }
+                String html = buildReceiptEmail(user, subscription, payment, date, expiryDate, durationDays);
+                emailService.sendHtmlEmail(userEmail, "BlackSpace - Payment Receipt", html);
+                log.info("Payment receipt sent to {}", userEmail);
+            } catch (Exception e) {
+                log.error("Failed to send payment receipt email", e);
+            }
+        }).start();
     }
 
     private String buildReceiptEmail(User user, Subscription subscription, Payment payment,

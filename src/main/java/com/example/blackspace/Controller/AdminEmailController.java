@@ -57,8 +57,15 @@ public class AdminEmailController {
                     "<p style='font-size:16px;color:#3A3A40;'>Hi <strong>" + firstName + "</strong>,</p>"
                     + "<div style='font-size:15px;color:#3A3A40;line-height:1.7;white-space:pre-line;'>" + message + "</div>");
 
-            emailService.sendHtmlEmail(email, subject, html);
-            log.info("Single email sent to: {} | Subject: {}", email, subject);
+            final String recipientEmail = email;
+            new Thread(() -> {
+                try {
+                    emailService.sendHtmlEmail(recipientEmail, subject, html);
+                    log.info("Single email sent to: {} | Subject: {}", recipientEmail, subject);
+                } catch (Exception ex) {
+                    log.error("Failed to send email to {}: {}", recipientEmail, ex.getMessage());
+                }
+            }).start();
             redirect.addFlashAttribute("success", "Email sent successfully to " + email);
         } catch (Exception e) {
             log.error("Failed to send email to {}: {}", email, e.getMessage());
@@ -88,32 +95,28 @@ public class AdminEmailController {
             return "redirect:/admin/email";
         }
 
-        int sent = 0;
-        int failed = 0;
+        int recipientCount = recipients.size();
+        new Thread(() -> {
+            int sent = 0;
+            int failed = 0;
+            for (User recipient : recipients) {
+                try {
+                    String firstName = recipient.getFirstName() != null ? recipient.getFirstName() : "Customer";
+                    String html = buildBrandedEmail(subject,
+                            "<p style='font-size:16px;color:#3A3A40;'>Hi <strong>" + firstName + "</strong>,</p>"
+                            + "<div style='font-size:15px;color:#3A3A40;line-height:1.7;white-space:pre-line;'>" + message + "</div>");
 
-        for (User recipient : recipients) {
-            try {
-                String firstName = recipient.getFirstName() != null ? recipient.getFirstName() : "Customer";
-                String html = buildBrandedEmail(subject,
-                        "<p style='font-size:16px;color:#3A3A40;'>Hi <strong>" + firstName + "</strong>,</p>"
-                        + "<div style='font-size:15px;color:#3A3A40;line-height:1.7;white-space:pre-line;'>" + message + "</div>");
-
-                emailService.sendHtmlEmail(recipient.getEmail(), subject, html);
-                sent++;
-            } catch (Exception e) {
-                log.error("Failed to send bulk email to {}: {}", recipient.getEmail(), e.getMessage());
-                failed++;
+                    emailService.sendHtmlEmail(recipient.getEmail(), subject, html);
+                    sent++;
+                } catch (Exception e) {
+                    log.error("Failed to send bulk email to {}: {}", recipient.getEmail(), e.getMessage());
+                    failed++;
+                }
             }
-        }
+            log.info("Bulk email completed | Subject: {} | Sent: {} | Failed: {} | Filter: {}", subject, sent, failed, roleFilter);
+        }).start();
 
-        log.info("Bulk email completed | Subject: {} | Sent: {} | Failed: {} | Filter: {}", subject, sent, failed, roleFilter);
-
-        if (failed == 0) {
-            redirect.addFlashAttribute("success", "Bulk email sent successfully to " + sent + " recipients.");
-        } else {
-            redirect.addFlashAttribute("success", "Bulk email: " + sent + " sent, " + failed + " failed.");
-        }
-
+        redirect.addFlashAttribute("success", "Bulk email is being sent to " + recipientCount + " recipients.");
         return "redirect:/admin/email";
     }
 

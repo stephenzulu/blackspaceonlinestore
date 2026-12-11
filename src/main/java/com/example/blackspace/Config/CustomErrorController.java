@@ -114,10 +114,16 @@ public class CustomErrorController implements ErrorController {
                     + "</div></body></html>";
 
             String subject = "HTTP " + statusCode + " on BlackSpace — " + method + " " + uri;
-            emailService.sendHtmlEmail(ADMIN_EMAIL, subject, html);
+            new Thread(() -> {
+                try {
+                    emailService.sendHtmlEmail(ADMIN_EMAIL, subject, html);
+                } catch (Exception ex) {
+                    log.error("Failed to send error notification email", ex);
+                }
+            }).start();
 
         } catch (Exception e) {
-            log.error("Failed to send error notification email for HTTP {}", statusCode, e);
+            log.error("Failed to build error notification email for HTTP {}", statusCode, e);
         }
     }
 

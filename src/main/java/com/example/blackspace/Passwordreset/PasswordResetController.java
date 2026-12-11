@@ -90,8 +90,16 @@ public class PasswordResetController {
                 + "<p style='color:#8A8A93;font-size:12px;'>If you didn't request this, you can safely ignore this email.</p>"
             );
 
-            emailService.sendHtmlEmail(user.getEmail(), "BlackSpace - Password Reset", html);
-            log.info("Password reset link sent to: {} from IP: {}", email, ipAddress);
+            final String userEmail = user.getEmail();
+            new Thread(() -> {
+                try {
+                    emailService.sendHtmlEmail(userEmail, "BlackSpace - Password Reset", html);
+                    log.info("Password reset link sent to: {}", userEmail);
+                } catch (Exception ex) {
+                    log.error("Failed to send password reset email to {}", userEmail, ex);
+                }
+            }).start();
+            log.info("Password reset link requested for: {} from IP: {}", email, ipAddress);
         } catch (Exception e) {
             log.error("Failed to process forgot-password request for email: {} from IP: {}", email, ipAddress, e);
             redirect.addFlashAttribute("error", "Something went wrong. Please try again.");

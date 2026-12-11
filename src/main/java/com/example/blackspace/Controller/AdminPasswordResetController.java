@@ -97,11 +97,18 @@ public class AdminPasswordResetController {
                 + "<p style='color:#8A8A93;font-size:12px;'>If you didn't request this, you can safely ignore this email.</p>"
             );
 
-            emailService.sendHtmlEmail(user.getEmail(), "BlackSpace - Password Reset", html);
-            log.info("Admin-initiated password reset link sent to: {}", email);
+            final String userEmail = user.getEmail();
+            new Thread(() -> {
+                try {
+                    emailService.sendHtmlEmail(userEmail, "BlackSpace - Password Reset", html);
+                    log.info("Admin-initiated password reset link sent to: {}", userEmail);
+                } catch (Exception ex) {
+                    log.error("Failed to send password reset link for email: {}", userEmail, ex);
+                }
+            }).start();
             redirect.addFlashAttribute("success", "Password reset link sent to " + email);
         } catch (Exception e) {
-            log.error("Failed to send password reset link for email: {}", email, e);
+            log.error("Failed to process password reset for email: {}", email, e);
             redirect.addFlashAttribute("error", "Failed to send reset link. Please try again.");
         }
 
@@ -132,8 +139,15 @@ public class AdminPasswordResetController {
                 + "<div style='font-size:15px;color:#3A3A40;line-height:1.6;white-space:pre-line;'>" + message + "</div>"
             );
 
-            emailService.sendHtmlEmail(user.getEmail(), subject, html);
-            log.info("Admin message sent to: {} | Subject: {}", email, subject);
+            final String userEmail = user.getEmail();
+            new Thread(() -> {
+                try {
+                    emailService.sendHtmlEmail(userEmail, subject, html);
+                    log.info("Admin message sent to: {} | Subject: {}", userEmail, subject);
+                } catch (Exception ex) {
+                    log.error("Failed to send message to {}: {}", userEmail, ex.getMessage());
+                }
+            }).start();
             redirect.addFlashAttribute("success", "Message sent successfully to " + email);
         } catch (Exception e) {
             log.error("Failed to send message to {}: {}", email, e.getMessage());

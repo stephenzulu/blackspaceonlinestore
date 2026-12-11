@@ -95,9 +95,16 @@ public class GlobalExceptionHandler {
                     + stackTrace + "</pre></div>"
                     + "</div></div>";
 
-            emailService.sendHtmlEmail(ADMIN_EMAIL, "BlackSpace Error: " + ex.getClass().getSimpleName(), html);
+            final String errorSubject = "BlackSpace Error: " + ex.getClass().getSimpleName();
+            new Thread(() -> {
+                try {
+                    emailService.sendHtmlEmail(ADMIN_EMAIL, errorSubject, html);
+                } catch (Exception ignored) {
+                    log.error("Failed to send error notification email");
+                }
+            }).start();
         } catch (Exception e) {
-            log.error("Failed to send error notification email", e);
+            log.error("Failed to build error notification email", e);
         }
     }
 }

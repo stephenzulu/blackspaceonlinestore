@@ -64,13 +64,14 @@ public class AuthenticationFailureListener {
                         + "<p style='color:#8A8A93;font-size:14px;'>IPs are automatically blocked for 15 minutes after 5 failed attempts.</p>"
         );
 
-        try {
-            emailService.sendHtmlEmail(ADMIN_EMAIL,
-                    (blocked ? "🚫 IP Blocked" : "⚠ Failed Login Attempt") + " - BlackSpace",
-                    html);
-        } catch (Exception e) {
-            log.error("Failed to send login failure notification email", e);
-        }
+        final String subject = (blocked ? "🚫 IP Blocked" : "⚠ Failed Login Attempt") + " - BlackSpace";
+        new Thread(() -> {
+            try {
+                emailService.sendHtmlEmail(ADMIN_EMAIL, subject, html);
+            } catch (Exception e) {
+                log.error("Failed to send login failure notification email", e);
+            }
+        }).start();
     }
 
     @EventListener

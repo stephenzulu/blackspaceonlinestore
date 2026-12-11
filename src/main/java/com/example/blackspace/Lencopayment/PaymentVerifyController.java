@@ -122,8 +122,15 @@ public class PaymentVerifyController {
             String expiryDate = now.plusDays(durationDays).format(DateTimeFormatter.ofPattern("dd MMM yyyy"));
 
             String html = buildReceiptEmail(user, subscription, reference, date, expiryDate, durationDays);
-            emailService.sendHtmlEmail(user.getEmail(), "BlackSpace - Payment Receipt", html);
-            log.info("Payment receipt sent to {}", user.getEmail());
+            final String userEmail = user.getEmail();
+            new Thread(() -> {
+                try {
+                    emailService.sendHtmlEmail(userEmail, "BlackSpace - Payment Receipt", html);
+                    log.info("Payment receipt sent to {}", userEmail);
+                } catch (Exception ex) {
+                    log.error("Failed to send payment receipt email to {}", userEmail, ex);
+                }
+            }).start();
         } catch (Exception e) {
             log.error("Failed to send payment receipt email", e);
         }
