@@ -69,6 +69,7 @@ public class AdminPasswordResetController {
 
         var userOpt = userRepo.findByEmail(email);
         if (userOpt.isEmpty()) {
+            log.warn("Admin password reset failed: email {} not found", email);
             redirect.addFlashAttribute("error", "No account found with email: " + email);
             return "redirect:" + redirectUrl;
         }
@@ -97,6 +98,7 @@ public class AdminPasswordResetController {
             );
 
             emailService.sendHtmlEmail(user.getEmail(), "BlackSpace - Password Reset", html);
+            log.info("Admin-initiated password reset link sent to: {}", email);
             redirect.addFlashAttribute("success", "Password reset link sent to " + email);
         } catch (Exception e) {
             log.error("Failed to send password reset link for email: {}", email, e);

@@ -9,6 +9,8 @@ import com.example.blackspace.Service.Store.StoreService;
 import com.example.blackspace.Service.Subscription.SubscriptionService;
 import com.example.blackspace.Service.User.UserService;
 import jakarta.servlet.http.HttpSession;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +18,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class SubscriptionController {
+    private static final Logger log = LoggerFactory.getLogger(SubscriptionController.class);
+
     private final UserService userService;
 
     private final PaymentService paymentService;
@@ -64,8 +68,10 @@ public class SubscriptionController {
     public String addmembership(@ModelAttribute Subscription subscription, RedirectAttributes redirectAttributes) {
         try {
             subscriptionService.saveSubscription(subscription);
+            log.info("Subscription added: {}", subscription.getId());
             redirectAttributes.addFlashAttribute("success", "subscription added successfully!");
         } catch (RuntimeException e) {
+            log.error("Failed to add subscription: {}", e.getMessage());
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/admin/subscription";
@@ -75,8 +81,10 @@ public class SubscriptionController {
     public String updatesubscription(@ModelAttribute Subscription subscription,  RedirectAttributes redirectAttributes) {
         try {
             subscriptionService.updateSubscription(subscription);
+            log.info("Subscription updated: {}", subscription.getId());
             redirectAttributes.addFlashAttribute("success", "subscription updated successfully!");
         } catch (RuntimeException e) {
+            log.error("Failed to update subscription {}: {}", subscription.getId(), e.getMessage());
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/admin/subscription";
@@ -86,6 +94,7 @@ public class SubscriptionController {
     // Delete membership
     @GetMapping("/admin/subscription/delete/{id}")
     public String deletesubscription(@PathVariable Long id) {
+        log.info("Subscription deleted: {}", id);
         subscriptionService.deleteSubscription(id);
         return "redirect:/admin/subscription";
     }

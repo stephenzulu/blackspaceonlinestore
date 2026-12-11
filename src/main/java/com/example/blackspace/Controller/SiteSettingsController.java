@@ -98,6 +98,7 @@ public class SiteSettingsController {
         }
 
         settingsRepo.save(settings);
+        log.info("Site settings updated successfully");
         redirect.addFlashAttribute("success", "Settings saved successfully!");
         return "redirect:/admin/settings";
     }

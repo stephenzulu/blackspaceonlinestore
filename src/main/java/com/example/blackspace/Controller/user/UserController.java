@@ -4,6 +4,8 @@ package com.example.blackspace.Controller.user;
 import com.example.blackspace.Model.User;
 import com.example.blackspace.Service.User.UserService;
 import jakarta.servlet.http.HttpSession;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +16,8 @@ import java.security.Principal;
 @Controller
 @RequestMapping("/admin/users")
 public class UserController {
+
+    private static final Logger log = LoggerFactory.getLogger(UserController.class);
 
     private final UserService userService;
 
@@ -62,6 +66,7 @@ public class UserController {
         existing.setStatus(status);
         existing.setEnabled(enabled);
         userService.saveUser(existing);
+        log.info("User updated: {} (id: {}, role: {})", email, id, role);
         redirectAttributes.addFlashAttribute("success", "User saved successfully!");
         return "redirect:/admin/users";
     }
@@ -69,6 +74,7 @@ public class UserController {
     // Delete user
     @GetMapping("/delete/{id}")
     public String deleteUser(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        log.info("User deleted: id {}", id);
         userService.deleteUser(id);
         redirectAttributes.addFlashAttribute("success", "User deleted successfully!");
         return "redirect:/admin/users";
@@ -92,6 +98,7 @@ public class UserController {
                 .orElseThrow(() -> new IllegalArgumentException("Invalid user Id: " + id));
         user.setEnabled(false);
         userService.saveUser(user);
+        log.info("User blocked: {} (id: {})", user.getEmail(), id);
         redirectAttributes.addFlashAttribute("success", "User blocked successfully!");
         return "redirect:/admin/users";
     }
@@ -103,6 +110,7 @@ public class UserController {
                 .orElseThrow(() -> new IllegalArgumentException("Invalid user Id: " + id));
         user.setEnabled(true);
         userService.saveUser(user);
+        log.info("User unblocked: {} (id: {})", user.getEmail(), id);
         redirectAttributes.addFlashAttribute("success", "User unblocked successfully!");
         return "redirect:/admin/users";
     }

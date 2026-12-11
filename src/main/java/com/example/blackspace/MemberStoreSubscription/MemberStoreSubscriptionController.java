@@ -4,6 +4,8 @@ import com.example.blackspace.Model.Stores.Store;
 import com.example.blackspace.SMS.EmailService;
 import com.example.blackspace.Service.Store.StoreService;
 import jakarta.mail.MessagingException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +13,8 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 @RequestMapping("/subscription")
 public class MemberStoreSubscriptionController {
+
+    private static final Logger log = LoggerFactory.getLogger(MemberStoreSubscriptionController.class);
 
     private final MemberStoreSubscriptionService subscriptionService;
     private final StoreService storeService;
@@ -33,18 +37,21 @@ public class MemberStoreSubscriptionController {
 
         if (store != null) {
             subscriptionService.subscribe(email, store);
+            log.info("Store subscription: {} subscribed to store {} (id: {})", email, store.getName(), store.getId());
             String html = "<h2> Successfully subscribed to  " + store.getName() + "!</h2>"
                     + "<p>You will be the first to know when new products are uploaded, special offers are added, or prices change.</p>";
 
             try {
                 emailService.sendHtmlEmail(email, "Successfully subscribed to " + store.getName() +"", html);
             } catch (MessagingException e) {
+                log.error("Failed to send store subscription email to {}: {}", email, e.getMessage());
                 throw new RuntimeException(e);
             }
 
 
             model.addAttribute("message", "Successfully subscribed to " + store.getName());
         } else {
+            log.warn("Store subscription failed: store id {} not found", id);
             model.addAttribute("error", "Store not found");
         }
 
