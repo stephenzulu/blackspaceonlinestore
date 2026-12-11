@@ -591,6 +591,9 @@ public String users(Model model, Principal principal,HttpSession session) {
     public String viewProduct(@PathVariable Long id, Model model, HttpSession session, HttpServletRequest request) {
 
         Productstock product = productstockService.findById(id);
+        if (product == null) {
+            return "redirect:/";
+        }
 
         // storeid is STRING (e.g. BC_02) → NO parsing
         Store store = storeService.getStoreByid(Long.valueOf((product.getStoreid())));
@@ -652,6 +655,9 @@ public String users(Model model, Principal principal,HttpSession session) {
         }
 
         Productstock product = productstockService.findById(id);
+        if (product == null) {
+            return ResponseEntity.badRequest().body("Product not found");
+        }
 
         // ✅ NULL SAFE INITIALIZATION
         int total = product.getRatingTotal() != null ? product.getRatingTotal() : 0;

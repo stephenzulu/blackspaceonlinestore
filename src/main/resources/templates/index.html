@@ -1130,6 +1130,7 @@
     // Voice Navigation
     let navRecognition = null;
     let isNavListening = false;
+    const navBtn = document.getElementById('navVoiceBtn');
 
     if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1145,14 +1146,12 @@
 
         navRecognition.onend = function() {
             isNavListening = false;
-            navBtn.classList.remove('listening');
-            navBtn.innerHTML = '<i class="bi bi-mic-fill"></i>';
+            if (navBtn) { navBtn.classList.remove('listening'); navBtn.innerHTML = '<i class="bi bi-mic-fill"></i>'; }
         };
 
         navRecognition.onerror = function(event) {
             isNavListening = false;
-            navBtn.classList.remove('listening');
-            navBtn.innerHTML = '<i class="bi bi-mic-fill"></i>';
+            if (navBtn) { navBtn.classList.remove('listening'); navBtn.innerHTML = '<i class="bi bi-mic-fill"></i>'; }
             if (event.error === 'not-allowed') {
                 Swal.fire('Mic Blocked', 'Please allow microphone access in your browser settings.', 'warning');
             } else if (event.error !== 'aborted' && event.error !== 'no-speech') {
@@ -1242,8 +1241,7 @@
             return;
         }
         isNavListening = true;
-        navBtn.classList.add('listening');
-        navBtn.innerHTML = '<i class="bi bi-stop-fill"></i>';
+        if (navBtn) { navBtn.classList.add('listening'); navBtn.innerHTML = '<i class="bi bi-stop-fill"></i>'; }
 
         Swal.fire({
             toast: true,
@@ -1259,8 +1257,7 @@
             navRecognition.start();
         } catch(e) {
             isNavListening = false;
-            navBtn.classList.remove('listening');
-            navBtn.innerHTML = '<i class="bi bi-mic-fill"></i>';
+            if (navBtn) { navBtn.classList.remove('listening'); navBtn.innerHTML = '<i class="bi bi-mic-fill"></i>'; }
         }
     }
 

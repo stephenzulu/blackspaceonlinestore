@@ -3,7 +3,7 @@ package com.example.blackspace.Service;
 import com.example.blackspace.Model.LoginOtp;
 import com.example.blackspace.Repository.LoginOtpRepository;
 import com.example.blackspace.SMS.EmailService;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;

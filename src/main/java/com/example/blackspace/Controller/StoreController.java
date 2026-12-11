@@ -320,10 +320,12 @@ public class StoreController {
             @RequestParam("whatsappNumber") String whatsapp,
             @RequestParam("description") String description,
             @RequestParam(value = "storelogo", required = false) MultipartFile logoFile,
-            @RequestParam(value = "storebanner", required = false) MultipartFile bannerFile
+            @RequestParam(value = "storebanner", required = false) MultipartFile bannerFile,
+            HttpSession session
     ) {
         Store existing = storeService.getStoreById(id);
-        if (existing != null) {
+        String username = (String) session.getAttribute("LOGGED_IN_USERNAME");
+        if (existing != null && existing.getUsername() != null && existing.getUsername().equals(username)) {
             existing.setEmail(email);
             existing.setContactNumber(contact);
             existing.setWhatsappNumber(whatsapp);

@@ -102,8 +102,7 @@ public class SubscriptionController {
     @GetMapping("/admin/subscription/all")
     public String gettAllsubscription(Model model) {
         model.addAttribute("subscriptions", subscriptionService.getAllSubscription());
-       // model.addAttribute("subscription", new Membership());
-        return "productstock"; // this matches your Thymeleaf template
+        return "admin/managesubscription";
     }
 
 
