@@ -7,6 +7,8 @@ import com.example.blackspace.SMS.EmailService;
 import com.example.blackspace.Service.OtpService;
 import com.example.blackspace.Service.User.UserService;
 import jakarta.servlet.http.HttpSession;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,6 +19,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class LoginController {
+
+    private static final Logger log = LoggerFactory.getLogger(LoginController.class);
 
     private final UserRepository userRepository;
     private final EmailService emailService;
@@ -44,7 +48,7 @@ public class LoginController {
         try {
             otpService.generateAndSendOtp(userEmail);
         } catch (Exception e) {
-            System.err.println("Failed to send OTP: " + e.getMessage());
+            log.error("Failed to send OTP to {}: {}", userEmail, e.getMessage());
         }
 
         return "redirect:/verify-otp";
@@ -97,7 +101,7 @@ public class LoginController {
         try {
             emailService.sendHtmlEmail(email, "Welcome Back to BlackSpace!", html);
         } catch (Exception e) {
-            System.err.println("Failed to send login email: " + e.getMessage());
+            log.error("Failed to send login email to {}: {}", email, e.getMessage());
         }
 
         // Redirect based on role

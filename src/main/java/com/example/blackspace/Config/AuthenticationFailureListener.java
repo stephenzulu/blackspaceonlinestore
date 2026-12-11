@@ -75,8 +75,10 @@ public class AuthenticationFailureListener {
 
     @EventListener
     public void onAuthenticationSuccess(AuthenticationSuccessEvent event) {
+        String email = event.getAuthentication().getName();
         String ipAddress = getClientIp();
         loginAttemptService.resetAttempts(ipAddress);
+        log.info("Successful login for: {} from IP: {}", email, ipAddress);
     }
 
     private String getClientIp() {
