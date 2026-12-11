@@ -146,11 +146,13 @@ public class RegistrationController {
                 + "</div>"
                 + "</div></body></html>";
 
-        try {
-            emailService.sendHtmlEmail(ADMIN_EMAIL, "⚠ Failed Registration Attempt - BlackSpace", html);
-        } catch (Exception e) {
-            log.error("Failed to send registration failure notification email", e);
-        }
+        new Thread(() -> {
+            try {
+                emailService.sendHtmlEmail(ADMIN_EMAIL, "⚠ Failed Registration Attempt - BlackSpace", html);
+            } catch (Exception e) {
+                log.error("Failed to send registration failure notification email", e);
+            }
+        }).start();
     }
 
     private String getClientIp(HttpServletRequest request) {
