@@ -30,15 +30,17 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public String handleIllegalArgument(IllegalArgumentException ex, RedirectAttributes redirectAttributes) {
+    public String handleIllegalArgument(IllegalArgumentException ex, HttpServletRequest request, RedirectAttributes redirectAttributes) {
         log.warn("Validation error: {}", ex.getMessage());
+        sendErrorEmail(ex, request);
         redirectAttributes.addFlashAttribute("error", ex.getMessage());
         return "redirect:/";
     }
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
-    public String handleMaxUploadSize(MaxUploadSizeExceededException ex, RedirectAttributes redirectAttributes) {
+    public String handleMaxUploadSize(MaxUploadSizeExceededException ex, HttpServletRequest request, RedirectAttributes redirectAttributes) {
         log.warn("File upload too large: {}", ex.getMessage());
+        sendErrorEmail(ex, request);
         redirectAttributes.addFlashAttribute("error", "File size exceeds the maximum allowed size (10MB).");
         return "redirect:/";
     }
