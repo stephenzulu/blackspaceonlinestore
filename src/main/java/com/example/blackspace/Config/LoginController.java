@@ -73,10 +73,12 @@ public class LoginController {
         if (email == null) return "redirect:/login";
 
         if (!otpService.verifyOtp(email, otp)) {
+            log.warn("Failed OTP verification for: {}", email);
             redirectAttributes.addFlashAttribute("error", "Invalid or expired OTP. Please try again.");
             return "redirect:/verify-otp";
         }
 
+        log.info("Successful OTP verification for: {}", email);
         // OTP verified — complete login
         session.removeAttribute("OTP_PENDING");
         session.removeAttribute("OTP_EMAIL");
@@ -122,8 +124,10 @@ public class LoginController {
 
         try {
             otpService.generateAndSendOtp(email);
+            log.info("OTP resent to: {}", email);
             redirectAttributes.addFlashAttribute("success", "A new OTP has been sent to your email.");
         } catch (Exception e) {
+            log.error("Failed to resend OTP to {}: {}", email, e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Failed to resend OTP. Please try again.");
         }
         return "redirect:/verify-otp";
