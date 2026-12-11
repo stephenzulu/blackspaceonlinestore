@@ -30,63 +30,139 @@
             border: 4px solid #fff;
         }
 
-        /* Products grid */
-        .products-wrapper {
+        /* Products section */
+        .products-section {
+            background: #F6F6F4;
+            padding: 32px 0 48px;
+        }
+        .products-header {
             display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
             justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .products-header h5 {
+            font-weight: 700;
+            color: #0E0E11;
+            font-size: 1.15rem;
+            margin: 0;
+        }
+        .products-header .product-count {
+            background: #0E0E11;
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        #productSearch {
+            max-width: 320px;
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #E7E7EA;
+            padding: 8px 16px;
+            font-size: 0.88rem;
+            background: #fff;
+        }
+        #productSearch:focus {
+            border-color: #E8611D;
+            box-shadow: 0 0 0 3px rgba(232,97,29,.1);
+            outline: none;
         }
 
+        /* Product cards */
         .product-card {
-            flex: 1 1 200px;
-            max-width: 220px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            border: none;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: transform 0.2s;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
-
         .product-card.hide {
             display: none;
         }
-
         .product-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,.1);
         }
-
-        .product-card img {
+        .product-card .card-img-top {
             width: 100%;
-            height: 180px;
+            height: 200px;
             object-fit: cover;
+            background: #F6F6F4;
         }
-
-        .card-body h6 {
-            font-size: 1rem;
+        .product-card .card-body {
+            padding: 14px 16px 10px;
+        }
+        .product-card .card-body .product-name {
+            font-size: 0.9rem;
             font-weight: 600;
-            margin-bottom: 5px;
+            color: #0E0E11;
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.3;
         }
-
-        .card-body p {
+        .product-card .card-body .product-price {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #E8611D;
             margin-bottom: 0;
-            color: #555;
+        }
+        .product-card .card-metrics {
+            padding: 8px 16px 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.78rem;
+            color: #8A8A93;
+        }
+        .product-card .card-metrics i {
+            font-size: 0.82rem;
         }
 
-        @media (max-width: 768px) {
-            .product-card { flex: 1 1 45%; }
+        /* Load more button */
+        .load-more-btn {
+            background: #0E0E11;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 32px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+        .load-more-btn:hover {
+            background: #3A3A40;
+            color: #fff;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+        }
+        .empty-state i {
+            font-size: 3rem;
+            color: #E7E7EA;
+            margin-bottom: 12px;
+        }
+        .empty-state p {
+            color: #8A8A93;
+            font-size: 0.95rem;
         }
 
         @media (max-width: 576px) {
-            .product-card { flex: 1 1 100%; }
-        }
-
-        /* Search input */
-        #productSearch {
-            max-width: 400px;
-            width: 100%;
-            margin: 20px auto;
-            display: block;
+            .products-header { flex-direction: column; align-items: flex-start; }
+            #productSearch { max-width: 100%; }
+            .product-card .card-img-top { height: 160px; }
         }
     </style>
 </head>
@@ -179,67 +255,56 @@
 
 
 
-<!-- ================= SEARCH INPUT ================= -->
-<input type="text" id="productSearch" placeholder="Search products by name..." class="form-control">
+<!-- ================= PRODUCTS SECTION ================= -->
+<div class="products-section">
+    <div class="container">
+        <div class="products-header">
+            <div class="d-flex align-items-center">
+                <h5><i class="bi bi-grid-fill me-2" style="color:#E8611D;"></i>Products</h5>
+                <span class="product-count" th:text="${products != null} ? ${#lists.size(products)} : '0'">0</span>
+            </div>
+            <input type="text" id="productSearch" placeholder="Search products..." class="form-control">
+        </div>
 
-<!-- ================= PRODUCTS GRID ================= -->
-<div class="container mt-3">
-    <div class="row g-3" id="productsWrapper">
-
+        <div class="row g-3" id="productsWrapper">
             <div th:each="product : ${products}" class="col-6 col-sm-6 col-md-3">
-            <div class="card h-100 product-card shadow-sm">
-            <a th:href="@{'/product/' + ${product.id}}" class="text-decoration-none text-dark">
-                <img loading="lazy" th:if="${product.imageurls != null and product.imageurls != ''}"
-                     th:src="@{'/uploads/products/images/' + ${#strings.arraySplit(product.imageurls, ',')[0]}}"
-                     class="card-img-top"
-                     alt="Product Image"
-                     style="height:180px; object-fit:contain;">
+                <div class="card h-100 product-card">
+                    <a th:href="@{'/product/' + ${product.id}}" class="text-decoration-none">
+                        <img loading="lazy" th:if="${product.imageurls != null and product.imageurls != ''}"
+                             th:src="@{'/uploads/products/images/' + ${#strings.arraySplit(product.imageurls, ',')[0]}}"
+                             class="card-img-top"
+                             alt="Product Image">
 
+                        <img loading="lazy" th:unless="${product.imageurls != null and product.imageurls != ''}"
+                             th:src="@{/product/images/default-product.jpeg}"
+                             class="card-img-top"
+                             alt="Product Image">
 
-                <img loading="lazy" th:unless="${product.imageurls != null and product.imageurls != ''}"
-                     th:src="@{/product/images/default-product.jpeg}"
-                     class="card-img-top"
-                     alt="Product Image"
-                     style="height:180px; object-fit:contain;">
+                        <div class="card-body">
+                            <h6 class="product-name" th:text="${product.name}">Product Name</h6>
+                            <p class="product-price" th:text="${product.currency + ' ' + #numbers.formatDecimal(product.price, 1, 'COMMA', 0, 'POINT')}">0.00</p>
+                        </div>
 
-
-                <div class="card-body text-center mx-2">
-                    <h6 th:text="${product.name}">Product Name</h6>
-                    <p th:text="${product.currency + ' ' + #numbers.formatDecimal(product.price, 1, 'COMMA', 0, 'POINT')}">0.00</p>
+                        <div class="card-metrics">
+                            <span><i class="bi bi-eye-fill me-1"></i><span th:text="${product.views}">0</span></span>
+                            <span><i class="bi bi-hand-thumbs-up-fill text-success me-1"></i><span th:text="${product.likes}">0</span></span>
+                            <span><i class="bi bi-hand-thumbs-down-fill text-danger me-1"></i><span th:text="${product.dislikes}">0</span></span>
+                        </div>
+                    </a>
                 </div>
-
-
-                <div class="d-flex justify-content-center align-items-center gap-3">
-                    <p class="text-muted mb-0">
-                        <i class="bi bi-eye-fill me-1"></i> <span th:text="${product.views}">0</span>
-                    </p>
-
-                    <div class="vr"></div> <!-- Vertical line -->
-
-                    <p class="text-muted mb-0">
-                        <i class="bi bi-hand-thumbs-up-fill text-success me-1"></i> <span th:text="${product.likes}">0</span>
-                    </p>
-
-                    <div class="vr"></div> <!-- Vertical line -->
-
-                    <p class="text-muted mb-0">
-                        <i class="bi bi-hand-thumbs-down-fill text-danger me-1"></i> <span th:text="${product.dislikes}">0</span>
-                    </p>
-                </div>
-
-            </a>
             </div>
         </div>
-    </div>
 
-    <!-- Load More Button -->
-    <div class="d-flex justify-content-center mt-4 mb-4">
-        <button id="loadMoreBtn" class="btn btn-primary">More</button>
-    </div>
+        <!-- Load More Button -->
+        <div class="d-flex justify-content-center mt-4 mb-4">
+            <button id="loadMoreBtn" class="load-more-btn">Load More</button>
+        </div>
 
-    <!-- NO PRODUCTS -->
-    <div class="text-center mt-4" th:if="${products == null or #lists.isEmpty(products)}">
-        <p class="text-muted">No products available.</p>
+        <!-- NO PRODUCTS -->
+        <div class="empty-state" th:if="${products == null or #lists.isEmpty(products)}">
+            <i class="bi bi-box-seam d-block"></i>
+            <p>No products available yet.</p>
+        </div>
     </div>
 </div>
 
@@ -380,50 +445,45 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- Search & Load More JS -->
+<!-- Search & Pagination JS -->
 <script>
     const searchInput = document.getElementById('productSearch');
-    const productCards = document.querySelectorAll('.product-card');
+    const allCards = Array.from(document.querySelectorAll('#productsWrapper .product-card')).map(c => c.closest('.col-6'));
     const loadMoreBtn = document.getElementById('loadMoreBtn');
-    let visibleCount = 10; // show first 8 products initially
+    const perPage = 12;
+    let currentPage = 1;
 
-    function updateVisibility() {
+    function getFiltered() {
         const filter = searchInput.value.toLowerCase();
-        let shown = 0;
-
-        productCards.forEach(card => {
-            const productName = card.querySelector('h6').textContent.toLowerCase();
-            if (productName.includes(filter)) {
-                if (shown < visibleCount) {
-                    card.classList.remove('hide');
-                    shown++;
-                } else {
-                    card.classList.add('hide');
-                }
-            } else {
-                card.classList.add('hide');
-            }
+        return allCards.filter(col => {
+            const name = col.querySelector('.product-name').textContent.toLowerCase();
+            return name.includes(filter);
         });
-
-        const filteredCount = Array.from(productCards).filter(card =>
-            card.querySelector('h6').textContent.toLowerCase().includes(filter)
-        ).length;
-
-        loadMoreBtn.style.display = visibleCount >= filteredCount ? 'none' : 'block';
     }
 
-    searchInput.addEventListener('keyup', function() {
-        visibleCount = 8; // reset
-        updateVisibility();
+    function render() {
+        const filtered = getFiltered();
+        const totalVisible = currentPage * perPage;
+
+        allCards.forEach(col => col.style.display = 'none');
+        filtered.forEach((col, i) => {
+            col.style.display = i < totalVisible ? '' : 'none';
+        });
+
+        loadMoreBtn.style.display = totalVisible >= filtered.length ? 'none' : 'block';
+    }
+
+    searchInput.addEventListener('input', function() {
+        currentPage = 1;
+        render();
     });
 
     loadMoreBtn.addEventListener('click', function() {
-        visibleCount += 8;
-        updateVisibility();
+        currentPage++;
+        render();
     });
 
-    // Initial display
-    updateVisibility();
+    render();
 </script>
 
 
