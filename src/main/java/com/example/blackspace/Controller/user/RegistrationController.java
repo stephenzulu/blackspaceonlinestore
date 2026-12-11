@@ -104,6 +104,8 @@ public class RegistrationController {
 
         userService.saveUser(user);
 
+        log.info("Successful registration for: {} (username: {}) from IP: {}", user.getEmail(), user.getUsername(), getClientIp(request));
+
         redirectAttributes.addFlashAttribute("registered", true);
         redirectAttributes.addFlashAttribute("registeredName", user.getFirstName());
 

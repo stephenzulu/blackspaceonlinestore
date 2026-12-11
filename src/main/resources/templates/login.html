@@ -411,6 +411,8 @@
             z-index: 9999;
             justify-content: center;
             align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
         .loader-card {
             background: #fff;
@@ -619,6 +621,11 @@
         var bar = document.getElementById('progressBar');
         document.getElementById('loaderText').textContent = text;
         overlay.style.display = 'flex';
+        requestAnimationFrame(function() {
+            requestAnimationFrame(function() {
+                overlay.style.opacity = '1';
+            });
+        });
         var width = 0;
         var interval = setInterval(function() {
             width += Math.random() * 15;
