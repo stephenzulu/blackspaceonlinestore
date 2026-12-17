@@ -260,19 +260,20 @@ public class ProductstockController {
             redirectAttributes.addFlashAttribute("success", "Product added successfully!");
 
             String username = (String) session.getAttribute("LOGGED_IN_USERNAME");
-            // ✅ Get store
             Store store = storeService.getStoreByUsername(username);
-            // ✅ SEND EMAIL TO SUBSCRIBERS
-            Long storeId = store.getId();
 
-            String subject = "New Product Added!";
-            String html = """
-                <p>The store <strong>%s</strong> has added a new product.</p>
-                <p><strong>%s</strong></p>
-                <p>Visit BlackSpace to view it.</p>
-                """.formatted(store.getName(), name);
-
-            emailService.sendEmailToStoreSubscribers(storeId, subject, html);
+            if (store != null) {
+                Long storeId = store.getId();
+                String subject = "New Product Added!";
+                String html = """
+                    <p>The store <strong>%s</strong> has added a new product.</p>
+                    <p><strong>%s</strong></p>
+                    <p>Visit BlackSpace to view it.</p>
+                    """.formatted(store.getName(), name);
+                emailService.sendEmailToStoreSubscribers(storeId, subject, html);
+            } else {
+                log.warn("No store found for username '{}'; skipping subscriber notification.", username);
+            }
 
 
         } catch (IOException e) {

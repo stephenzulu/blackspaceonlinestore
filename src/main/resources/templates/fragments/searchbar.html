@@ -102,7 +102,7 @@ body.dark-mode .bs-search-hint { color: #666; }
     </div>
 </section>
 
-<script>
+<script th:inline="none">
 (function() {
     var inp = document.getElementById('bsSearchInput');
     var box = document.getElementById('bsSuggestions');
@@ -232,7 +232,7 @@ body.dark-mode .bs-suggestions a:hover { background: #333; }
     </div>
 </section>
 
-<script>
+<script th:inline="none">
 (function() {
     var inp = document.getElementById('storeSearchInput');
     var box = document.getElementById('storeSuggestions');

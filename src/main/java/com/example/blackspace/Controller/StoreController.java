@@ -97,6 +97,7 @@ public class StoreController {
             Model model) {
 
         int pageSize = 12;
+        page = Math.max(0, page);
 
         // 1️⃣ Get active stores only (searched or all, descending by created date)
         List<Store> allStores = storeService.searchActiveStores(q);
