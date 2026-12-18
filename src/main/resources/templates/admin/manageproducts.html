@@ -301,7 +301,7 @@
                                     <select class="form-select" id="addcategory" name="category" required style="border-radius:10px;">
                                         <option value="">-- Select Category --</option>
                                         <option th:each="cat : ${categories}"
-                                                th:value="${cat.id}"
+                                                th:value="${cat.name}"
                                                 th:text="${cat.name}">
                                         </option>
                                     </select>
