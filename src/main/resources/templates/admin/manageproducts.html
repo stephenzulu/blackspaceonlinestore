@@ -110,6 +110,19 @@
                     <i class="bi bi-pencil-square"></i>
                 </button>
 
+                <!-- Stock toggle button (hidden for Media) -->
+                <form th:if="${productstock.category == null or !#strings.toLowerCase(productstock.category).equals('media')}"
+                      th:action="@{'/admin/product/toggle-stock/' + ${productstock.id}}" method="post" style="display:inline;">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button type="submit" class="btn btn-sm"
+                            th:title="${productstock.inStock == null or productstock.inStock} ? 'Mark Out of Stock' : 'Mark In Stock'"
+                            th:classappend="${productstock.inStock == null or productstock.inStock} ? 'btn-outline-warning' : 'btn-outline-success'"
+                            style="border-radius:8px; width:34px; height:34px; padding:0; display:inline-flex; align-items:center; justify-content:center;"
+                            data-bs-toggle="tooltip" data-bs-placement="top">
+                        <i th:classappend="${productstock.inStock == null or productstock.inStock} ? 'bi-pause-circle' : 'bi-check-circle'" class="bi"></i>
+                    </button>
+                </form>
+
                 <!-- Delete button as an icon -->
                 <button class="btn btn-outline-danger btn-sm" style="border-radius:8px; width:34px; height:34px; padding:0; display:inline-flex; align-items:center; justify-content:center;"
                         type="button"
