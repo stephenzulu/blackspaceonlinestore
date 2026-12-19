@@ -564,6 +564,11 @@
 
             <h3 th:text="${product.name}">Product Name</h3>
 
+            <span th:if="${product.inStock != null and !product.inStock}"
+                  class="badge mb-2" style="background:#C33636; color:#fff; font-size:0.82rem; padding:6px 14px; border-radius:8px;">
+                <i class="bi bi-exclamation-circle me-1"></i> Out of Stock
+            </span>
+
             <div class="d-flex gap-2 mb-2 flex-wrap">
                 <button class="btn btn-sm"
                         style="background:#00B4D8; color:#fff; border:none; border-radius:8px; font-weight:500;"
@@ -598,27 +603,31 @@
             <h6>Description</h6>
             <p th:text="${product.description}" style="white-space: pre-wrap;"></p>
 
-            <h6 class="d-flex justify-content-center mt-2" >Share</h6>
-            <div class="d-flex justify-content-center mb-5">
+            <h6 class="d-flex justify-content-center mt-2">Share</h6>
+            <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
 
             <!-- Facebook -->
-            <a th:href="'https://www.facebook.com/sharer/sharer.php?u=' + ${currentUrl}" target="_blank" class="btn btn-primary btn-sm mx-1">
-                <i class="bi bi-facebook me-1  "></i> Facebook
+            <a th:href="'https://www.facebook.com/sharer/sharer.php?u=' + ${currentUrl}" target="_blank"
+               class="btn btn-sm d-flex align-items-center gap-1" style="background:#1877F2; color:#fff; border:none; border-radius:8px; font-size:0.82rem;">
+                <i class="bi bi-facebook"></i> Facebook
             </a>
 
-            <!-- Twitter -->
-            <a th:href="'https://twitter.com/intent/tweet?url=' + ${currentUrl} + '&text=' + ${product.name}" target="_blank" class="btn btn-info btn-sm text-white">
-                <i class="bi bi-twitter me-1"></i> Twitter
+            <!-- Twitter/X -->
+            <a th:href="'https://twitter.com/intent/tweet?url=' + ${currentUrl} + '&text=' + ${product.name}" target="_blank"
+               class="btn btn-sm d-flex align-items-center gap-1" style="background:#000000; color:#fff; border:none; border-radius:8px; font-size:0.82rem;">
+                <i class="bi bi-twitter-x"></i> X
             </a>
 
             <!-- WhatsApp -->
-            <a th:href="'https://wa.me/?text=' + ${product.name + ' ' + currentUrl}" target="_blank" class="btn btn-success btn-sm mx-1">
-                <i class="bi bi-whatsapp me-1"></i> WhatsApp
+            <a th:href="'https://wa.me/?text=' + ${product.name + ' ' + currentUrl}" target="_blank"
+               class="btn btn-sm d-flex align-items-center gap-1" style="background:#25D366; color:#fff; border:none; border-radius:8px; font-size:0.82rem;">
+                <i class="bi bi-whatsapp"></i> WhatsApp
             </a>
 
             <!-- LinkedIn -->
-            <a th:href="'https://www.linkedin.com/sharing/share-offsite/?url=' + ${currentUrl}" target="_blank" class="btn btn-secondary btn-sm">
-                <i class="bi bi-linkedin me-1"></i> LinkedIn
+            <a th:href="'https://www.linkedin.com/sharing/share-offsite/?url=' + ${currentUrl}" target="_blank"
+               class="btn btn-sm d-flex align-items-center gap-1" style="background:#0A66C2; color:#fff; border:none; border-radius:8px; font-size:0.82rem;">
+                <i class="bi bi-linkedin"></i> LinkedIn
             </a>
             </div>
 

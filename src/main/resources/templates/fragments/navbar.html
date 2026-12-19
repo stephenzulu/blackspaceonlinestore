@@ -154,18 +154,12 @@
             <!-- Right actions -->
             <div class="d-flex gap-2 align-items-center" id="mainNavbar2">
 
-                <!-- Dark Mode Toggle -->
-                <button class="btn btn-icon" id="darkModeToggleNav" onclick="toggleDarkMode()" title="Toggle Dark Mode">
-                    <i class="bi bi-moon-fill"></i>
-                </button>
-
                 <!-- Notification Bell -->
-                <a th:if="${isLoggedIn}" th:href="@{/account/friends}" class="btn btn-icon position-relative" title="Friend Requests"
-                   style="font-size:1.1rem;">
+                <a th:if="${isLoggedIn}" th:href="@{/account/friends}" class="btn btn-icon position-relative" title="Friend Requests">
                     <i class="bi bi-bell"></i>
                     <span th:if="${pendingFriendRequests > 0}"
-                          class="position-absolute top-0 start-100 translate-middle badge rounded-pill"
-                          style="background:#C33636; font-size:0.6rem; padding:3px 6px;"
+                          class="position-absolute badge rounded-pill"
+                          style="background:#C33636; font-size:0.55rem; padding:2px 5px; top:-2px; right:-2px;"
                           th:text="${pendingFriendRequests}">0</span>
                 </a>
 
@@ -173,8 +167,8 @@
                 <a th:if="${isSeller}"
                    th:href="@{/account/dashboard}"
                    class="btn btn-nav-action view-details-btn">
-                    <i class="bi bi-person-circle"></i>
-                    <span class="d-none d-xl-inline ms-1">Account</span>
+                    <i class="bi bi-grid-1x2"></i>
+                    <span class="d-none d-lg-inline">Dashboard</span>
                 </a>
 
                 <!-- ADMIN -->
@@ -182,14 +176,14 @@
                    th:href="@{/admin/dashboard}"
                    class="btn btn-nav-action view-details-btn">
                     <i class="bi bi-shield-lock"></i>
-                    <span class="d-none d-xl-inline ms-1">Admin</span>
+                    <span class="d-none d-lg-inline">Admin</span>
                 </a>
 
                 <!-- LOGIN -->
                 <a th:if="${!isLoggedIn}"
                    th:href="@{/login}"
                    class="btn btn-nav-login view-details-btn">
-                    <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                    <i class="bi bi-person"></i> Login
                 </a>
 
                 <!-- LOGOUT -->
@@ -197,7 +191,8 @@
                    href="#"
                    onclick="confirmLogout(event)"
                    class="btn btn-nav-logout">
-                    <i class="bi bi-box-arrow-right me-1"></i> Logout
+                    <i class="bi bi-power"></i>
+                    <span class="d-none d-lg-inline">Logout</span>
                 </a>
 
             </div>
@@ -251,77 +246,38 @@
             box-shadow: 0 2px 8px rgba(0,0,0,.1);
         }
 
-        /* Icon button (dark mode) */
+        /* Icon button */
         .btn-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255,255,255,.1);
-            border: 1px solid rgba(255,255,255,.15);
-            color: rgba(255,255,255,.85);
-            transition: all 0.25s ease;
-            padding: 0;
+            width: 34px; height: 34px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+            color: rgba(255,255,255,.8); transition: all 0.2s; padding: 0; font-size: 0.95rem;
         }
-        .btn-icon:hover {
-            background: rgba(255,255,255,.2);
-            color: #fff;
-            transform: translateY(-1px);
-        }
+        .btn-icon:hover { background: #00B4D8; color: #fff; border-color: #00B4D8; }
 
-        /* Action buttons */
+        /* Profile / Account button */
         .btn-nav-action {
-            font-size: 15px;
-            font-weight: 500;
-            padding: 6px 14px;
-            border-radius: 10px;
-            background: rgba(255,255,255,.1);
-            border: 1px solid rgba(255,255,255,.18);
-            color: rgba(255,255,255,.9);
-            transition: all 0.25s ease;
+            font-size: 0.82rem; font-weight: 600; padding: 6px 14px; border-radius: 20px;
+            background: rgba(0,180,216,.15); border: 1px solid rgba(0,180,216,.25);
+            color: #90E0EF; transition: all 0.2s; display: flex; align-items: center; gap: 5px;
         }
-        .btn-nav-action:hover {
-            background: rgba(255,255,255,.2);
-            color: #fff;
-            transform: translateY(-1px);
-        }
+        .btn-nav-action:hover { background: #00B4D8; color: #fff; border-color: #00B4D8; }
 
         /* Login button */
         .btn-nav-login {
-            font-size: 15px;
-            font-weight: 500;
-            padding: 6px 18px;
-            border-radius: 10px;
-            background: rgba(255,255,255,.95);
-            color: #0E0E11;
-            border: none;
-            transition: all 0.25s ease;
+            font-size: 0.82rem; font-weight: 600; padding: 7px 20px; border-radius: 20px;
+            background: #00B4D8; color: #fff; border: none; transition: all 0.2s;
+            display: flex; align-items: center; gap: 5px;
         }
-        .btn-nav-login:hover {
-            background: #fff;
-            color: #0E0E11;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0,0,0,.15);
-        }
+        .btn-nav-login:hover { background: #0096C7; color: #fff; box-shadow: 0 4px 14px rgba(0,180,216,.35); }
 
         /* Logout button */
         .btn-nav-logout {
-            font-size: 15px;
-            font-weight: 500;
-            padding: 6px 14px;
-            border-radius: 10px;
-            background: rgba(195,54,54,.15);
-            border: 1px solid rgba(195,54,54,.3);
-            color: #C33636;
-            transition: all 0.25s ease;
+            font-size: 0.82rem; font-weight: 600; padding: 6px 14px; border-radius: 20px;
+            background: rgba(195,54,54,.1); border: 1px solid rgba(195,54,54,.2);
+            color: #e06060; transition: all 0.2s; display: flex; align-items: center; gap: 5px;
         }
-        .btn-nav-logout:hover {
-            background: rgba(195,54,54,.25);
-            color: #a82d2d;
-            transform: translateY(-1px);
-        }
+        .btn-nav-logout:hover { background: #C33636; color: #fff; border-color: #C33636; }
 
         /* Bottom mobile nav active */
         .bottom-button2 .btn.active-page {
@@ -967,30 +923,86 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script th:inline="javascript">
         var siteLogo = /*[[@{'/uploads/logo/' + ${siteSettings.siteLogo}}]]*/ '/store/logo/logo.jpeg';
-        document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('.view-details-btn').forEach(button => {
-                button.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const url = this.getAttribute('href');
+        (function() {
+            // === Top Progress Bar (slim, YouTube-style) ===
+            var topBar = document.createElement('div');
+            topBar.id = 'topProgressBar';
+            topBar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#00B4D8,#90E0EF,#00B4D8);background-size:200% 100%;z-index:99999;transition:width .4s ease;animation:loaderBarShimmer 1s linear infinite;display:none;';
+            document.body.appendChild(topBar);
 
-                    // Show the page loader overlay for navigation
-                    var loader = document.getElementById('pageLoader');
-                    if (loader) {
-                        var bar = document.getElementById('pageLoaderBar');
-                        loader.style.display = 'flex';
-                        loader.style.opacity = '1';
-                        bar.style.transition = 'none';
-                        bar.style.width = '0%';
-                        bar.offsetHeight;
-                        bar.style.animation = 'loaderBarGrow 1.8s ease-in-out forwards, loaderBarShimmer 1s linear infinite';
-                    }
+            function showTopBar() {
+                topBar.style.display = 'block';
+                topBar.style.width = '0%';
+                topBar.offsetHeight;
+                topBar.style.width = '30%';
+                setTimeout(function() { topBar.style.width = '60%'; }, 300);
+                setTimeout(function() { topBar.style.width = '85%'; }, 800);
+            }
+            function completeTopBar() {
+                topBar.style.width = '100%';
+                setTimeout(function() { topBar.style.display = 'none'; topBar.style.width = '0%'; }, 500);
+            }
 
-                    setTimeout(() => {
-                        window.location.href = url;
-                    }, 400);
-                });
+            function showPageLoader() {
+                var loader = document.getElementById('pageLoader');
+                if (loader) {
+                    var bar = document.getElementById('pageLoaderBar');
+                    loader.style.display = 'flex';
+                    loader.style.opacity = '1';
+                    bar.style.transition = 'none';
+                    bar.style.width = '0%';
+                    bar.offsetHeight;
+                    bar.style.animation = 'loaderBarGrow 1.8s ease-in-out forwards, loaderBarShimmer 1s linear infinite';
+                }
+            }
+
+            // Show page loader on all internal link clicks
+            document.addEventListener('click', function(e) {
+                var link = e.target.closest('a[href]');
+                if (!link) return;
+                var href = link.getAttribute('href');
+                // Skip: external links, anchors, javascript:, mailto:, tel:, download, new tab
+                if (!href || href.startsWith('#') || href.startsWith('javascript:') ||
+                    href.startsWith('mailto:') || href.startsWith('tel:') ||
+                    href.startsWith('https://wa.me') || href.startsWith('https://api.whatsapp') ||
+                    link.getAttribute('target') === '_blank' ||
+                    link.hasAttribute('download') ||
+                    link.getAttribute('data-bs-toggle')) return;
+
+                e.preventDefault();
+                showTopBar();
+                showPageLoader();
+                setTimeout(function() { window.location.href = href; }, 200);
             });
-        });
+
+            // Show progress bar on all form submissions
+            document.addEventListener('submit', function(e) {
+                var form = e.target;
+                if (!form || form.getAttribute('data-no-loader') === 'true') return;
+                showTopBar();
+                // Add loading state to submit button
+                var btn = form.querySelector('button[type="submit"], input[type="submit"]');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.7';
+                    btn.style.pointerEvents = 'none';
+                }
+            });
+
+            // Show progress bar on button clicks that trigger actions
+            document.addEventListener('click', function(e) {
+                var btn = e.target.closest('button:not([type="submit"]):not([data-bs-toggle]):not([data-bs-dismiss]):not(.btn-close)');
+                if (!btn) return;
+                // Skip cart/compare/modal buttons
+                if (btn.onclick || btn.closest('.cart-panel') || btn.closest('.modal') ||
+                    btn.id === 'cartBadgeBtn' || btn.id === 'darkModeToggleNav') return;
+                showTopBar();
+                setTimeout(completeTopBar, 1500);
+            });
+
+            // Complete bar when page finishes loading (for back/forward nav)
+            window.addEventListener('pageshow', function() { completeTopBar(); });
+        })();
     </script>
 
 

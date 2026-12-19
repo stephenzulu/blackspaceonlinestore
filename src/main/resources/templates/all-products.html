@@ -105,8 +105,11 @@
         <!-- Products Grid -->
         <div class="row g-3">
             <div th:each="product : ${products}" class="col-6 col-sm-4 col-md-3">
-                <div class="product-card h-100">
-                    <a th:href="@{'/product/' + ${@profileUrlBean.encode('' + product.id)}}" class="d-flex justify-content-center align-items-center" style="background:#FAFAFA;">
+                <div class="product-card h-100 position-relative">
+                    <span th:if="${product.inStock != null and !product.inStock}"
+                          class="badge position-absolute top-0 start-0 m-2" style="background:#C33636; z-index:2; font-size:0.7rem; border-radius:6px;">Out of Stock</span>
+                    <a th:href="@{'/product/' + ${@profileUrlBean.encode('' + product.id)}}" class="d-flex justify-content-center align-items-center" style="background:#FAFAFA;"
+                       th:style="${product.inStock != null and !product.inStock} ? 'background:#FAFAFA; opacity:0.6;' : 'background:#FAFAFA;'">
                         <img loading="lazy" th:src="@{'/uploads/products/images/' + ${#strings.arraySplit(product.imageurls, ',')[0]}}"
                              class="product-img" alt="Product">
                     </a>

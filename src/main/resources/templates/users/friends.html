@@ -10,12 +10,6 @@
     <style>
         body { background: #F6F6F4; }
 
-        .page-header {
-            background: linear-gradient(135deg, #0E0E11, #3A3A40);
-            border-radius: 14px; padding: 24px 28px; color: #fff; margin-bottom: 24px;
-        }
-        .page-header h4 { margin: 0; font-weight: 700; color: #fff !important; }
-        .page-header p { margin: 4px 0 0; color: rgba(255,255,255,.6); font-size: 0.85rem; }
 
         .dash-card {
             border: none; border-radius: 14px;
@@ -78,21 +72,17 @@
 <body>
 <div th:replace="~{fragments/navbar :: topbar}"></div>
 
+<div th:replace="~{fragments/pagebanner :: banner(pageName='Friends', pageSubtitle='Manage your friend requests and connections', pageIcon='bi-people')}"></div>
+
 <div class="container py-4">
-        <div class="page-header">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <h4><i class="bi bi-people me-2"></i>My Friends</h4>
-                    <p>Manage your friend requests and connections</p>
-                </div>
-                <div class="d-flex gap-2">
-                    <span class="badge" style="background:rgba(255,255,255,.15); font-size:0.82rem; padding:6px 12px;">
-                        <i class="bi bi-people-fill me-1"></i> <span th:text="${friendCount}">0</span> Friends
-                    </span>
-                    <span th:if="${pendingCount > 0}" class="badge" style="background:#00B4D8; font-size:0.82rem; padding:6px 12px;">
-                        <i class="bi bi-bell me-1"></i> <span th:text="${pendingCount}">0</span> Pending
-                    </span>
-                </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex gap-2">
+                <span class="badge" style="background:#0E0E11; color:#fff; font-size:0.82rem; padding:6px 12px; border-radius:8px;">
+                    <i class="bi bi-people-fill me-1"></i> <span th:text="${friendCount}">0</span> Friends
+                </span>
+                <span th:if="${pendingCount > 0}" class="badge" style="background:#00B4D8; color:#fff; font-size:0.82rem; padding:6px 12px; border-radius:8px;">
+                    <i class="bi bi-bell me-1"></i> <span th:text="${pendingCount}">0</span> Pending
+                </span>
             </div>
         </div>
 

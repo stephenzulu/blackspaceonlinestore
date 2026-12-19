@@ -132,6 +132,9 @@
                         <div class="product-img-wrapper">
                             <span class="badge bg-dark product-badge position-absolute top-0 end-0 m-2 px-2 py-1"
                                   th:text="${productstock.category}">Category</span>
+                            <span th:if="${productstock.inStock != null and !productstock.inStock}"
+                                  class="badge position-absolute top-0 start-0 m-2 px-2 py-1"
+                                  style="background:#C33636; font-size:0.7rem; border-radius:6px;">Out of Stock</span>
                             <img loading="lazy" th:if="${productstock.imageurls != null}"
                                  th:src="@{'/uploads/products/images/' + ${#strings.arraySplit(productstock.imageurls, ',')[0]}}"
                                  alt="Product Image">
@@ -143,7 +146,6 @@
                         <!-- BODY -->
                         <div class="card-body d-flex flex-column p-3">
                             <p class="product-name mb-1" th:text="${productstock.name}"></p>
-                            <p class="product-desc mb-2" th:text="${productstock.shortdescription}"></p>
 
                             <div class="mt-auto d-flex justify-content-between align-items-center">
                                 <span class="product-price"
@@ -165,6 +167,15 @@
                                             data-audiourl=${productstock.audiourl}">
                                         <i class="bi bi-pencil-square" style="font-size:0.85rem;"></i>
                                     </button>
+                                    <form th:if="${productstock.category == null or !#strings.toLowerCase(productstock.category).equals('media')}"
+                                          th:action="@{'/account/product/toggle-stock/' + ${productstock.id}}" method="post" style="display:inline;">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                        <button type="submit" class="btn action-btn"
+                                                th:title="${productstock.inStock == null or productstock.inStock} ? 'Mark Out of Stock' : 'Mark In Stock'"
+                                                th:classappend="${productstock.inStock == null or productstock.inStock} ? 'btn-outline-warning' : 'btn-outline-success'">
+                                            <i th:classappend="${productstock.inStock == null or productstock.inStock} ? 'bi-pause-circle' : 'bi-check-circle'" class="bi" style="font-size:0.85rem;"></i>
+                                        </button>
+                                    </form>
                                     <button class="btn btn-outline-danger action-btn"
                                             onclick="confirmDelete(this)"
                                             title="Delete"

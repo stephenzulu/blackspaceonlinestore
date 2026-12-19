@@ -84,6 +84,9 @@ public class Productstock {
     @Column(name = "rating_count")
     private Integer ratingCount = 0;
 
+    @Column(name = "in_stock")
+    private Boolean inStock = true;
+
     @Transient
     public int getAverageRating() {
         if (ratingCount == null || ratingCount == 0) return 0;
@@ -258,5 +261,13 @@ public class Productstock {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public Boolean getInStock() {
+        return inStock;
+    }
+
+    public void setInStock(Boolean inStock) {
+        this.inStock = inStock;
     }
 }

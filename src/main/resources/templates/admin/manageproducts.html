@@ -58,9 +58,9 @@
             <th>ID</th>
             <th>Image</th>
             <th>Title</th>
-            <th>Short Description</th>
             <th>Price</th>
             <th>Category</th>
+            <th>Stock</th>
             <th>Actions</th>
         </tr>
         </thead>
@@ -81,9 +81,14 @@
 
 
             <td th:text="${productstock.name}"></td>
-            <td th:text="${productstock.shortdescription}"></td>
             <td th:text="${productstock.currency + ' ' + #numbers.formatDecimal(productstock.price, 1, 'COMMA', 0, 'POINT')}"></td>
             <td th:text="${productstock.category}"></td>
+            <td>
+                <span th:if="${productstock.inStock == null or productstock.inStock}"
+                      class="badge" style="background:#0096C7; color:#fff; font-size:0.7rem; border-radius:6px;">In Stock</span>
+                <span th:unless="${productstock.inStock == null or productstock.inStock}"
+                      class="badge" style="background:#C33636; color:#fff; font-size:0.7rem; border-radius:6px;">Out of Stock</span>
+            </td>
 
             <td>
                 <!-- Amend button as an icon -->

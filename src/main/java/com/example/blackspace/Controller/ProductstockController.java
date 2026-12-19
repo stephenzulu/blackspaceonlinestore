@@ -587,6 +587,27 @@ public String users(Model model, Principal principal,HttpSession session) {
     }
 
 
+    // TOGGLE STOCK STATUS
+    @PostMapping("/account/product/toggle-stock/{id}")
+    public String toggleStock(@PathVariable Long id, HttpSession session, RedirectAttributes redirectAttributes) {
+        String username = (String) session.getAttribute("LOGGED_IN_USERNAME");
+        Productstock product = productstockService.findById(id);
+        if (product == null || !product.getUsername().equals(username)) {
+            redirectAttributes.addFlashAttribute("error", "Product not found.");
+            return "redirect:/account/products";
+        }
+        // Don't allow toggling for Media category
+        if (product.getCategory() != null && product.getCategory().equalsIgnoreCase("media")) {
+            redirectAttributes.addFlashAttribute("error", "Media products cannot be marked out of stock.");
+            return "redirect:/account/products";
+        }
+        product.setInStock(product.getInStock() == null || !product.getInStock());
+        productstockService.saveProduct(product);
+        String status = Boolean.TRUE.equals(product.getInStock()) ? "in stock" : "out of stock";
+        redirectAttributes.addFlashAttribute("success", product.getName() + " marked as " + status + ".");
+        return "redirect:/account/products";
+    }
+
     // VIEW SINGLE PRODUCT
     // =========================
     @GetMapping("/product/{encodedId}")
