@@ -1,0 +1,346 @@
+<!-- Cart Fragment -->
+<div th:fragment="cart">
+<style>
+    .cart-badge-btn {
+        position: fixed; bottom: 160px; right: 20px; z-index: 10002;
+        width: 52px; height: 52px; border-radius: 50%;
+        background: #00B4D8; color: #fff; border: none;
+        box-shadow: 0 4px 16px rgba(0,180,216,.4);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.3rem; cursor: pointer; transition: all 0.3s;
+    }
+    .cart-badge-btn:hover { transform: scale(1.1); box-shadow: 0 6px 24px rgba(0,180,216,.5); }
+    .cart-badge-btn .cart-count {
+        position: absolute; top: -4px; right: -4px;
+        background: #C33636; color: #fff; font-size: 0.65rem; font-weight: 700;
+        width: 20px; height: 20px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        border: 2px solid #fff;
+    }
+    .cart-panel {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 10005;
+        background: #fff; border-radius: 20px 20px 0 0;
+        box-shadow: 0 -4px 32px rgba(0,0,0,.15);
+        transform: translateY(100%); transition: transform 0.35s ease;
+        max-height: 80vh; display: flex; flex-direction: column;
+    }
+    .cart-panel.open { transform: translateY(0); }
+    .cart-panel-header {
+        padding: 16px 20px; border-bottom: 1px solid #E7E7EA;
+        display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+    }
+    .cart-panel-header h6 { margin: 0; font-weight: 700; font-size: 1rem; }
+    .cart-store-tag { font-size: 0.72rem; color: #8A8A93; margin-top: 2px; }
+    .cart-store-tag i { color: #00B4D8; }
+    .cart-panel-body { padding: 12px 20px; overflow-y: auto; flex: 1; }
+    .cart-item {
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 0; border-bottom: 1px solid #F0F0F0;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #f9f9f9; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-info .item-name { font-weight: 600; font-size: 0.85rem; color: #0E0E11; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-item-info .item-price { font-size: 0.82rem; color: #00B4D8; font-weight: 600; }
+    .cart-item-qty { display: flex; align-items: center; gap: 6px; }
+    .cart-item-qty button {
+        width: 26px; height: 26px; border-radius: 6px; border: 1px solid #E7E7EA;
+        background: #fff; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        transition: all 0.15s;
+    }
+    .cart-item-qty button:hover { background: #00B4D8; color: #fff; border-color: #00B4D8; }
+    .cart-item-qty span { font-size: 0.85rem; font-weight: 600; min-width: 20px; text-align: center; }
+    .cart-item .btn-remove { background: none; border: none; color: #C33636; font-size: 1rem; cursor: pointer; padding: 4px; }
+    .cart-panel-footer { padding: 14px 20px; border-top: 1px solid #E7E7EA; flex-shrink: 0; }
+    .cart-total { font-weight: 700; font-size: 1.1rem; color: #0E0E11; }
+    .btn-whatsapp-send {
+        width: 100%; background: #25D366; color: #fff; border: none; border-radius: 10px;
+        padding: 12px; font-size: 0.92rem; font-weight: 600;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        transition: all 0.2s; cursor: pointer;
+    }
+    .btn-whatsapp-send:hover { background: #1da851; }
+    .btn-whatsapp-send:disabled { background: #ccc; cursor: not-allowed; }
+    .cart-empty { text-align: center; padding: 32px 0; color: #8A8A93; }
+    .cart-empty i { font-size: 2.5rem; }
+    .cart-overlay {
+        position: fixed; inset: 0; background: rgba(0,0,0,.3); z-index: 10003;
+        display: none; opacity: 0; transition: opacity 0.3s;
+    }
+    .cart-overlay.show { display: block; opacity: 1; }
+    @media (max-width: 576px) {
+        .cart-badge-btn { bottom: 150px; right: 14px; width: 46px; height: 46px; font-size: 1.1rem; }
+        .cart-panel { max-height: 85vh; }
+    }
+</style>
+
+<!-- Floating Cart Button -->
+<button class="cart-badge-btn" id="cartBadgeBtn" onclick="toggleCart()" style="display:none;">
+    <i class="bi bi-cart3"></i>
+    <span class="cart-count" id="cartBadgeCount">0</span>
+</button>
+
+<!-- Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- Cart Panel -->
+<div class="cart-panel" id="cartPanel">
+    <div class="cart-panel-header">
+        <div>
+            <h6><i class="bi bi-cart3 me-2" style="color:#00B4D8;"></i>My Cart</h6>
+            <div class="cart-store-tag" id="cartStoreTag"></div>
+        </div>
+        <div class="d-flex gap-2">
+            <button onclick="clearCart()" class="btn btn-sm" style="font-size:0.75rem; color:#C33636; border:1px solid #E7E7EA; border-radius:6px; padding:3px 10px;">Clear</button>
+            <button onclick="toggleCart()" class="btn-close" style="font-size:0.7rem;"></button>
+        </div>
+    </div>
+    <div class="cart-panel-body" id="cartPanelBody"></div>
+    <div class="cart-panel-footer" id="cartPanelFooter" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span style="font-size:0.85rem; color:#8A8A93;">Total</span>
+            <span class="cart-total" id="cartTotal">ZMW 0</span>
+        </div>
+        <button class="btn-whatsapp-send" id="btnWhatsappSend" onclick="sendCartToWhatsApp()">
+            <i class="bi bi-whatsapp" style="font-size:1.1rem;"></i> Send Order via WhatsApp
+        </button>
+    </div>
+</div>
+
+<script>
+var CART_KEY = 'bsCart';
+
+function getCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+    catch(e) { return []; }
+}
+function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartUI();
+}
+
+function addToCart(btn) {
+    var id = btn.getAttribute('data-id');
+    var name = btn.getAttribute('data-name');
+    var price = btn.getAttribute('data-price');
+    var rawPrice = parseFloat(btn.getAttribute('data-raw-price')) || 0;
+    var image = btn.getAttribute('data-image');
+    var storeName = btn.getAttribute('data-store-name') || '';
+    var storeWhatsapp = btn.getAttribute('data-store-whatsapp') || '';
+    var currency = btn.getAttribute('data-currency') || 'ZMW';
+
+    var cart = getCart();
+
+    // Single-store restriction: check if cart already has items from a different store
+    if (cart.length > 0 && cart[0].storeName !== storeName) {
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Different Store',
+                html: 'Your cart has items from <b>' + cart[0].storeName + '</b>.<br>You can only order from one store at a time.<br><br>Clear your cart first to add items from <b>' + storeName + '</b>.',
+                showCancelButton: true,
+                confirmButtonText: 'Clear Cart & Add',
+                cancelButtonText: 'Keep Current Cart',
+                confirmButtonColor: '#00B4D8',
+                cancelButtonColor: '#8A8A93',
+                customClass: { popup: 'rounded-4' }
+            }).then(function(result) {
+                if (result.isConfirmed) {
+                    localStorage.removeItem(CART_KEY);
+                    var newCart = [{ id: id, name: name, price: price, rawPrice: rawPrice, image: image,
+                                    storeName: storeName, storeWhatsapp: storeWhatsapp, currency: currency, qty: 1 }];
+                    saveCart(newCart);
+                    showAddedFeedback(name);
+                }
+            });
+        } else {
+            alert('You can only add items from one store at a time. Clear your cart first.');
+        }
+        return;
+    }
+
+    var existing = cart.find(function(item) { return item.id === id; });
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ id: id, name: name, price: price, rawPrice: rawPrice, image: image,
+                    storeName: storeName, storeWhatsapp: storeWhatsapp, currency: currency, qty: 1 });
+    }
+    saveCart(cart);
+    showAddedFeedback(name);
+}
+
+function showAddedFeedback(name) {
+    if (typeof Swal !== 'undefined') {
+        Swal.fire({ icon:'success', title:'Added to Cart', text: name, timer:1200, showConfirmButton:false,
+                    customClass:{popup:'rounded-4'}, position:'top-end', toast:true });
+    }
+}
+
+function removeFromCart(id) {
+    var cart = getCart().filter(function(item) { return item.id !== id; });
+    saveCart(cart);
+}
+function updateQty(id, delta) {
+    var cart = getCart();
+    var item = cart.find(function(i) { return i.id === id; });
+    if (item) {
+        item.qty += delta;
+        if (item.qty < 1) cart = cart.filter(function(i) { return i.id !== id; });
+    }
+    saveCart(cart);
+}
+function clearCart() {
+    localStorage.removeItem(CART_KEY);
+    updateCartUI();
+}
+function toggleCart() {
+    var panel = document.getElementById('cartPanel');
+    var overlay = document.getElementById('cartOverlay');
+    if (panel.classList.contains('open')) {
+        panel.classList.remove('open'); overlay.classList.remove('show');
+    } else {
+        panel.classList.add('open'); overlay.classList.add('show');
+    }
+}
+
+function updateCartUI() {
+    var cart = getCart();
+    var badge = document.getElementById('cartBadgeBtn');
+    var countEl = document.getElementById('cartBadgeCount');
+    var body = document.getElementById('cartPanelBody');
+    var footer = document.getElementById('cartPanelFooter');
+    var totalEl = document.getElementById('cartTotal');
+    var storeTag = document.getElementById('cartStoreTag');
+
+    var totalItems = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+
+    if (totalItems > 0) {
+        badge.style.display = 'flex';
+        countEl.textContent = totalItems;
+        storeTag.textContent = '';
+        var icon = document.createElement('i');
+        icon.className = 'bi bi-shop me-1';
+        storeTag.appendChild(icon);
+        storeTag.appendChild(document.createTextNode(cart[0].storeName));
+    } else {
+        badge.style.display = 'none';
+        storeTag.textContent = '';
+    }
+
+    if (cart.length === 0) {
+        body.textContent = '';
+        var emptyDiv = document.createElement('div');
+        emptyDiv.className = 'cart-empty';
+        emptyDiv.innerHTML = '<i class="bi bi-cart-x"></i><p class="mt-2" style="font-size:0.88rem;">Your cart is empty</p>';
+        body.appendChild(emptyDiv);
+        footer.style.display = 'none';
+        return;
+    }
+
+    footer.style.display = 'block';
+    body.textContent = '';
+    var total = 0;
+    var currency = cart[0].currency || 'ZMW';
+
+    cart.forEach(function(item) {
+        var subtotal = item.rawPrice * item.qty;
+        total += subtotal;
+        var safeId = String(item.id).replace(/[^a-zA-Z0-9_-]/g, '');
+
+        var row = document.createElement('div');
+        row.className = 'cart-item';
+
+        var img = document.createElement('img');
+        img.src = item.image;
+        img.alt = '';
+        img.onerror = function() { this.style.display='none'; };
+        row.appendChild(img);
+
+        var info = document.createElement('div');
+        info.className = 'cart-item-info';
+        var nameDiv = document.createElement('div');
+        nameDiv.className = 'item-name';
+        nameDiv.textContent = item.name;
+        info.appendChild(nameDiv);
+        var priceDiv = document.createElement('div');
+        priceDiv.className = 'item-price';
+        priceDiv.textContent = item.price + ' x ' + item.qty;
+        info.appendChild(priceDiv);
+        row.appendChild(info);
+
+        var qtyDiv = document.createElement('div');
+        qtyDiv.className = 'cart-item-qty';
+        var minusBtn = document.createElement('button');
+        minusBtn.textContent = '-';
+        minusBtn.onclick = (function(id) { return function() { updateQty(id, -1); }; })(safeId);
+        qtyDiv.appendChild(minusBtn);
+        var qtySpan = document.createElement('span');
+        qtySpan.textContent = item.qty;
+        qtyDiv.appendChild(qtySpan);
+        var plusBtn = document.createElement('button');
+        plusBtn.textContent = '+';
+        plusBtn.onclick = (function(id) { return function() { updateQty(id, 1); }; })(safeId);
+        qtyDiv.appendChild(plusBtn);
+        row.appendChild(qtyDiv);
+
+        var removeBtn = document.createElement('button');
+        removeBtn.className = 'btn-remove';
+        removeBtn.title = 'Remove';
+        removeBtn.innerHTML = '<i class="bi bi-trash"></i>';
+        removeBtn.onclick = (function(id) { return function() { removeFromCart(id); }; })(safeId);
+        row.appendChild(removeBtn);
+
+        body.appendChild(row);
+    });
+    totalEl.textContent = currency + ' ' + total.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+
+    var btn = document.getElementById('btnWhatsappSend');
+    var hasWhatsapp = cart[0].storeWhatsapp && cart[0].storeWhatsapp.length > 0;
+    btn.disabled = !hasWhatsapp;
+    btn.title = hasWhatsapp ? '' : 'Store has no WhatsApp number';
+}
+
+function sendCartToWhatsApp() {
+    var cart = getCart();
+    if (cart.length === 0) return;
+
+    var store = cart[0];
+    if (!store.storeWhatsapp) return;
+
+    var currency = store.currency || 'ZMW';
+    var total = 0;
+    var msg = '*New Order from Black Space Store*\n\n';
+    msg += '*Store: ' + store.storeName + '*\n';
+    msg += '-----------------------------------\n';
+    cart.forEach(function(item, idx) {
+        var subtotal = item.rawPrice * item.qty;
+        total += subtotal;
+        msg += (idx + 1) + '. *' + item.name + '*\n';
+        msg += '   Price: ' + item.price + '\n';
+        msg += '   Qty: ' + item.qty + '\n';
+        msg += '   Subtotal: ' + currency + ' ' + subtotal.toFixed(2) + '\n\n';
+    });
+    msg += '-----------------------------------\n';
+    msg += '*Total: ' + currency + ' ' + total.toFixed(2) + '*\n\n';
+    msg += 'Sent via Black Space Store';
+
+    var phone = store.storeWhatsapp.replace(/[^0-9]/g, '');
+    // Remove leading zero if country code is present (e.g. 0960... -> 260960...)
+    if (phone.startsWith('0') && phone.length <= 10) {
+        phone = '260' + phone.substring(1);
+    }
+    var waUrl = 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + encodeURIComponent(msg);
+    window.open(waUrl, '_blank');
+
+    clearCart();
+    toggleCart();
+    if (typeof Swal !== 'undefined') {
+        Swal.fire({ icon:'success', title:'Order Sent!', text:'Your order has been sent via WhatsApp.',
+                    timer:2500, showConfirmButton:false, customClass:{popup:'rounded-4'} });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() { updateCartUI(); });
+</script>
+</div>

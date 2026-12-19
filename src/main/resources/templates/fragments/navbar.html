@@ -44,11 +44,11 @@
         .card-title { font-size: 15px; font-weight: 500; }
         .small, small { font-size: 13px; font-weight: 400; }
         .text-muted { color: #8A8A93 !important; }
-        a { color: #B8480F; }
-        a:hover { color: #E8611D; }
-        .btn-primary { background-color: #E8611D; border-color: #E8611D; color: #fff; }
-        .btn-primary:hover { background-color: #B8480F; border-color: #B8480F; color: #fff; }
-        .btn-success { background-color: #0F7A4E; border-color: #0F7A4E; color: #fff; }
+        a { color: #0096C7; }
+        a:hover { color: #00B4D8; }
+        .btn-primary { background-color: #00B4D8; border-color: #00B4D8; color: #fff; }
+        .btn-primary:hover { background-color: #0096C7; border-color: #0096C7; color: #fff; }
+        .btn-success { background-color: #0096C7; border-color: #0096C7; color: #fff; }
         .btn-success:hover { background-color: #0a6340; border-color: #0a6340; color: #fff; }
         .btn-danger { background-color: #C33636; border-color: #C33636; color: #fff; }
         .btn-danger:hover { background-color: #a82d2d; border-color: #a82d2d; color: #fff; }
@@ -56,34 +56,34 @@
         .btn-warning:hover { background-color: #d9a504; border-color: #d9a504; color: #0E0E11; }
         .btn-info { background-color: #2B6CB0; border-color: #2B6CB0; color: #fff; }
         .btn-info:hover { background-color: #245a94; border-color: #245a94; color: #fff; }
-        .btn-outline-primary { color: #E8611D; border-color: #E8611D; }
-        .btn-outline-primary:hover { background-color: #E8611D; border-color: #E8611D; color: #fff; }
-        .btn-outline-success { color: #0F7A4E; border-color: #0F7A4E; }
-        .btn-outline-success:hover { background-color: #0F7A4E; border-color: #0F7A4E; color: #fff; }
+        .btn-outline-primary { color: #00B4D8; border-color: #00B4D8; }
+        .btn-outline-primary:hover { background-color: #00B4D8; border-color: #00B4D8; color: #fff; }
+        .btn-outline-success { color: #0096C7; border-color: #0096C7; }
+        .btn-outline-success:hover { background-color: #0096C7; border-color: #0096C7; color: #fff; }
         .btn-outline-danger { color: #C33636; border-color: #C33636; }
         .btn-outline-danger:hover { background-color: #C33636; border-color: #C33636; color: #fff; }
         .btn-secondary { background-color: #8A8A93; border-color: #8A8A93; color: #fff; }
         .btn-secondary:hover { background-color: #6e6e76; border-color: #6e6e76; color: #fff; }
-        .text-primary { color: #E8611D !important; }
-        .text-success { color: #0F7A4E !important; }
+        .text-primary { color: #00B4D8 !important; }
+        .text-success { color: #0096C7 !important; }
         .text-danger { color: #C33636 !important; }
         .text-warning { color: #C98A0B !important; }
         .text-info { color: #2B6CB0 !important; }
-        .bg-primary { background-color: #E8611D !important; }
-        .bg-success { background-color: #0F7A4E !important; }
+        .bg-primary { background-color: #00B4D8 !important; }
+        .bg-success { background-color: #0096C7 !important; }
         .bg-danger { background-color: #C33636 !important; }
         .bg-warning { background-color: #F2B705 !important; }
         .bg-info { background-color: #2B6CB0 !important; }
         .bg-light { background-color: #F6F6F4 !important; }
-        .badge.bg-success { background-color: #1D9E63 !important; }
+        .badge.bg-success { background-color: #00B4D8 !important; }
         .badge.bg-danger { background-color: #C33636 !important; }
         .badge.bg-warning { background-color: #F2B705 !important; color: #0E0E11 !important; }
-        .badge.bg-primary { background-color: #E8611D !important; }
+        .badge.bg-primary { background-color: #00B4D8 !important; }
         .badge.bg-info { background-color: #2B6CB0 !important; }
         .card { background-color: #FFFFFF; border-color: #E7E7EA; }
         .border-bottom { border-color: #E7E7EA !important; }
         .form-control { border-color: #E7E7EA; }
-        .form-control:focus { border-color: #E8611D; box-shadow: 0 0 0 3px rgba(232,97,29,.12); }
+        .form-control:focus { border-color: #00B4D8; box-shadow: 0 0 0 3px rgba(0,180,216,.12); }
         .table { color: #3A3A40; }
         .list-group-item { border-color: #E7E7EA; }
     </style>
@@ -98,7 +98,7 @@
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" th:href="@{/}">
                 <img th:src="@{'/uploads/logo/' + ${siteSettings.siteLogo}}" alt="Logo"
                      style="height:36px; width:36px; object-fit:cover; border-radius:10px; border:2px solid rgba(255,255,255,.2);">
-                <span class="brand-text" th:text="${siteSettings.siteName}">Black Space</span>
+                <span class="brand-text">BlackSpace</span>
             </a>
 
             <!-- Mobile toggle (hidden, bottom nav used instead) -->
@@ -143,13 +143,8 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link view-details-btn" th:href="@{/help}">
-                            <i class="bi bi-question-circle me-1"></i> Help
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link view-details-btn" th:href="@{/users}">
-                            <i class="bi bi-people me-1"></i> Users
+                        <a class="nav-link view-details-btn" th:href="@{/community}">
+                            <i class="bi bi-people me-1"></i> Community
                         </a>
                     </li>
                 </ul>
@@ -159,15 +154,20 @@
             <!-- Right actions -->
             <div class="d-flex gap-2 align-items-center" id="mainNavbar2">
 
-                <!-- Language Selector -->
-                <button class="btn btn-icon" id="langToggleBtn" title="Change Language" style="font-size:1.1rem;">
-                    <i class="bi bi-translate"></i>
-                </button>
-
                 <!-- Dark Mode Toggle -->
                 <button class="btn btn-icon" id="darkModeToggleNav" onclick="toggleDarkMode()" title="Toggle Dark Mode">
                     <i class="bi bi-moon-fill"></i>
                 </button>
+
+                <!-- Notification Bell -->
+                <a th:if="${isLoggedIn}" th:href="@{/account/friends}" class="btn btn-icon position-relative" title="Friend Requests"
+                   style="font-size:1.1rem;">
+                    <i class="bi bi-bell"></i>
+                    <span th:if="${pendingFriendRequests > 0}"
+                          class="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+                          style="background:#C33636; font-size:0.6rem; padding:3px 6px;"
+                          th:text="${pendingFriendRequests}">0</span>
+                </a>
 
                 <!-- MY ACCOUNT -->
                 <a th:if="${isSeller}"
@@ -211,15 +211,19 @@
     <style>
         /* Brand */
         .brand-text {
-            font-size: 20px;
-            letter-spacing: 0.5px;
-            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+            font-weight: 700;
+            max-width: 120px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         @media (max-width: 576px) {
-            .brand-text { font-size: 13px; letter-spacing: 0; }
+            .brand-text { font-size: 12px; letter-spacing: 0; max-width: 90px; }
         }
         @media (min-width: 577px) and (max-width: 768px) {
-            .brand-text { font-size: 15px; }
+            .brand-text { font-size: 13px; max-width: 110px; }
         }
 
         /* Nav links */
@@ -321,11 +325,11 @@
 
         /* Bottom mobile nav active */
         .bottom-button2 .btn.active-page {
-            color: #E8611D !important;
+            color: #00B4D8 !important;
             font-weight: 700;
         }
         .bottom-button2 .btn.active-page i {
-            color: #E8611D;
+            color: #00B4D8;
         }
 
         @media (max-width: 576px) {
@@ -351,11 +355,11 @@
     <div id="pageLoader" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,.95); z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity .4s ease;">
         <!-- Top progress bar -->
         <div style="position:absolute; top:0; left:0; width:100%; height:3px; background:rgba(0,0,0,.06);">
-            <div id="pageLoaderBar" style="height:100%; width:0%; background:linear-gradient(90deg, #E8611D, #F2B705, #E8611D); background-size:200% 100%; animation:loaderBarGrow 1.8s ease-in-out forwards, loaderBarShimmer 1s linear infinite; border-radius:0 2px 2px 0;"></div>
+            <div id="pageLoaderBar" style="height:100%; width:0%; background:linear-gradient(90deg, #00B4D8, #F2B705, #00B4D8); background-size:200% 100%; animation:loaderBarGrow 1.8s ease-in-out forwards, loaderBarShimmer 1s linear infinite; border-radius:0 2px 2px 0;"></div>
         </div>
         <!-- Logo -->
         <img th:src="@{'/uploads/logo/' + ${siteSettings.siteLogo}}" alt="Loading..."
-             style="width:56px; height:56px; object-fit:cover; border-radius:14px; animation:loaderPulse 1.2s ease-in-out infinite; box-shadow:0 4px 20px rgba(232,97,29,.2);">
+             style="width:56px; height:56px; object-fit:cover; border-radius:14px; animation:loaderPulse 1.2s ease-in-out infinite; box-shadow:0 4px 20px rgba(0,180,216,.2);">
         <p style="margin-top:14px; font-size:0.8rem; font-weight:500; color:#8A8A93; letter-spacing:0.5px;">Loading...</p>
     </div>
 
@@ -399,11 +403,11 @@
     <!-- Bottom Mobile Nav -->
     <div class="bottom-button2 d-flex">
         <a th:href="@{/}" class="btn flex-fill d-flex flex-column align-items-center justify-content-center view-details-btn">
-            <i class="bi bi-house-door mb-1" style="color:#E8611D;"></i>
+            <i class="bi bi-house-door mb-1" style="color:#00B4D8;"></i>
             Home
         </a>
         <a th:href="@{/stores}" class="btn flex-fill d-flex flex-column align-items-center justify-content-center view-details-btn">
-            <i class="bi bi-shop-window mb-1" style="color:#1D9E63;"></i>
+            <i class="bi bi-shop-window mb-1" style="color:#00B4D8;"></i>
             Stores
         </a>
         <a th:href="@{/categories}" class="btn flex-fill d-flex flex-column align-items-center justify-content-center view-details-btn">
@@ -422,13 +426,9 @@
             <i class="bi bi-info-circle mb-1" style="color:#A855F7;"></i>
             About
         </a>
-        <a th:href="@{/help}" class="btn flex-fill d-flex flex-column align-items-center justify-content-center view-details-btn">
-            <i class="bi bi-question-circle mb-1" style="color:#06B6D4;"></i>
-            Help
-        </a>
-        <a th:href="@{/users}" class="btn flex-fill d-flex flex-column align-items-center justify-content-center view-details-btn">
+        <a th:href="@{/community}" class="btn flex-fill d-flex flex-column align-items-center justify-content-center view-details-btn">
             <i class="bi bi-people mb-1" style="color:#EC4899;"></i>
-            Users
+            Community
         </a>
     </div>
 
@@ -452,13 +452,13 @@
         }
     </script>
 
-    <!-- Language Translation Script -->
     <script>
     (function() {
+        // Removed: language translations
         const translations = {
             en: {
                 home: 'Home', stores: 'Stores', categories: 'Categories', products: 'Products',
-                about: 'About', help: 'Help', users: 'Users', login: 'Login', logout: 'Logout', account: 'Account',
+                about: 'About', community: 'Community', login: 'Login', logout: 'Logout', account: 'Account',
                 admin: 'Admin', search: 'Search products, stores...', trending: 'Trending',
                 latest_stores: 'Latest Stores', why_sell: 'Why Sell With Black Space',
                 create_account: 'Create Account', any_product: 'Any Product or Service',
@@ -473,7 +473,7 @@
             },
             bem: {
                 home: 'Kuciila', stores: 'Amasitolo', categories: 'Amashifi', products: 'Ifipe',
-                about: 'Pa Ifwe', help: 'Ubwafwilisho', users: 'Abantu', login: 'Injila', logout: 'Fuma', account: 'Akaunti',
+                about: 'Pa Ifwe', community: 'Abantu', login: 'Injila', logout: 'Fuma', account: 'Akaunti',
                 admin: 'Umukalamba', search: 'Fwaya ifipe, amasitolo...', trending: 'Ifishishimisha',
                 latest_stores: 'Amasitolo Ayapya', why_sell: 'Cinshi Mukashitisha ku Black Space',
                 create_account: 'Pangeni Akaunti', any_product: 'Icipe Conse Nangu Amenso',
@@ -488,7 +488,7 @@
             },
             nya: {
                 home: 'Kunyumba', stores: 'Masitolo', categories: 'Magulu', products: 'Katundu',
-                about: 'Za Ife', help: 'Thandizo', users: 'Anthu', login: 'Lowani', logout: 'Tulukani', account: 'Akaunti',
+                about: 'Za Ife', community: 'Anthu', login: 'Lowani', logout: 'Tulukani', account: 'Akaunti',
                 admin: 'Woyang\'anira', search: 'Funani katundu, masitolo...', trending: 'Zokondedwa',
                 latest_stores: 'Masitolo Atsopano', why_sell: 'Chifukwa Chogulitsira ku Black Space',
                 create_account: 'Pangani Akaunti', any_product: 'Katundu Aliyense Kapena Ntchito',
@@ -503,7 +503,7 @@
             },
             toi: {
                 home: 'Ku Ng\'anda', stores: 'Zitoolo', categories: 'Zibunga', products: 'Zintu',
-                about: 'Atala Andiswe', help: 'Lugwasyo', users: 'Bantu', login: 'Injila', logout: 'Zwa', account: 'Akaunti',
+                about: 'Atala Andiswe', community: 'Bantu', login: 'Injila', logout: 'Zwa', account: 'Akaunti',
                 admin: 'Sikuliida', search: 'Yanduula zintu, zitoolo...', trending: 'Ziyandika',
                 latest_stores: 'Zitoolo Zipya', why_sell: 'Nkaambo Nzi Kuzuzikizya ku Black Space',
                 create_account: 'Panga Akaunti', any_product: 'Cintu Cili Coonse',
@@ -518,7 +518,7 @@
             },
             loz: {
                 home: 'Kwa Ndu', stores: 'Masitoло', categories: 'Likalulo', products: 'Lika',
-                about: 'Ka Luna', help: 'Tuso', users: 'Batu', login: 'Kena', logout: 'Zwa', account: 'Akaunti',
+                about: 'Ka Luna', community: 'Batu', login: 'Kena', logout: 'Zwa', account: 'Akaunti',
                 admin: 'Muzamaisі', search: 'Bata lika, masitolo...', trending: 'Zeratwa',
                 latest_stores: 'Masitolo Amanca', why_sell: 'Ki Kabakalani Kulekisa ku Black Space',
                 create_account: 'Panga Akaunti', any_product: 'Nto Ifi Kamba',
@@ -533,7 +533,7 @@
             },
             kqn: {
                 home: 'Kunyumba', stores: 'Bitulo', categories: 'Bishiiko', products: 'Bintu',
-                about: 'Bya Betu', help: 'Bwikwashi', users: 'Bantu', login: 'Injila', logout: 'Puma', account: 'Akaunti',
+                about: 'Bya Betu', community: 'Bantu', login: 'Injila', logout: 'Puma', account: 'Akaunti',
                 admin: 'Mfumu', search: 'Keba bintu, bitulo...', trending: 'Bikondwa',
                 latest_stores: 'Bitulo Bipya', why_sell: 'Kinshi Kushitisha ku Black Space',
                 create_account: 'Panga Akaunti', any_product: 'Kintu Kyonse',
@@ -548,7 +548,7 @@
             },
             lun: {
                 home: 'Kushiku', stores: 'Atullu', categories: 'Ahela', products: 'Yuma',
-                about: 'Hatu', help: 'Kwasha', users: 'Antu', login: 'Injila', logout: 'Humuka', account: 'Akaunti',
+                about: 'Hatu', community: 'Antu', login: 'Injila', logout: 'Humuka', account: 'Akaunti',
                 admin: 'Mwanta', search: 'Tonda yuma, atullu...', trending: 'Yakondama',
                 latest_stores: 'Atullu Apya', why_sell: 'Mwaku Nshi Kutunda ku Black Space',
                 create_account: 'Panga Akaunti', any_product: 'Chuma Chonse',
@@ -563,7 +563,7 @@
             },
             lue: {
                 home: 'Kushimba', stores: 'Vitulo', categories: 'Vishiko', products: 'Vintu',
-                about: 'Vyetu', help: 'Kwasha', users: 'Vantu', login: 'Injila', logout: 'Humuka', account: 'Akaunti',
+                about: 'Vyetu', community: 'Vantu', login: 'Injila', logout: 'Humuka', account: 'Akaunti',
                 admin: 'Mwane', search: 'Sakula vintu, vitulo...', trending: 'Vikondwa',
                 latest_stores: 'Vitulo Vipya', why_sell: 'Mwaku Nshi Kushitisha ku Black Space',
                 create_account: 'Panga Akaunti', any_product: 'Chintu Chose',
@@ -601,7 +601,7 @@
                 opt.style.background = '';
                 if (opt.dataset.lang === lang) {
                     opt.classList.add('active');
-                    opt.style.background = 'rgba(232,97,29,0.1)';
+                    opt.style.background = 'rgba(0,180,216,0.1)';
                     opt.style.fontWeight = '600';
                 } else {
                     opt.style.fontWeight = '';
@@ -614,7 +614,7 @@
             // Navbar links
             const navMap = {
                 'Home': 'home', 'Stores': 'stores', 'Categories': 'categories',
-                'Products': 'products', 'About': 'about', 'Help': 'help', 'Users': 'users',
+                'Products': 'products', 'About': 'about', 'Community': 'community',
                 'Login': 'login', 'Logout': 'logout', 'Account': 'account', 'Admin': 'admin'
             };
             document.querySelectorAll('a, button, span').forEach(el => {
@@ -714,7 +714,7 @@
             } else {
                 document.querySelectorAll('.lang-option').forEach(opt => {
                     if (opt.dataset.lang === 'en') {
-                        opt.style.background = 'rgba(232,97,29,0.1)';
+                        opt.style.background = 'rgba(0,180,216,0.1)';
                         opt.style.fontWeight = '600';
                     }
                 });
@@ -723,54 +723,6 @@
     })();
     </script>
 
-    <style>
-        .lang-option:hover {
-            background: rgba(232,97,29,0.08) !important;
-            color: #E8611D !important;
-        }
-
-        /* Language menu — dropdown */
-        .lang-menu-dropdown {
-            display: none;
-            position: fixed;
-            right: 8px;
-            top: 56px;
-            min-width: 200px;
-            max-height: 70vh;
-            overflow-y: auto;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-            border: 1px solid #eee;
-            padding: 8px;
-            z-index: 1060;
-        }
-
-        /* Mobile — larger tap targets and full width */
-        @media (max-width: 768px) {
-            .lang-menu-dropdown {
-                right: 8px;
-                left: 8px;
-                top: auto;
-                bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-                width: auto;
-                min-width: auto;
-                padding: 12px;
-                border-radius: 16px;
-                box-shadow: 0 8px 30px rgba(0,0,0,0.18);
-                -webkit-overflow-scrolling: touch;
-            }
-            .lang-menu-dropdown .lang-option {
-                padding: 14px 16px !important;
-                font-size: 15px !important;
-                border-radius: 12px !important;
-                min-height: 48px;
-            }
-        }
-
-        body.dark-mode .lang-menu-dropdown { background: #1e1e22; border-color: #3a3a40; }
-        body.dark-mode .lang-menu-dropdown .lang-option { color: #e0e0e0 !important; }
-    </style>
 
     <style>
         /* Bottom buttons container */
@@ -803,7 +755,7 @@
             padding: 4px 0;
             transition: color 0.2s;
         }
-        .bottom-button2 .btn:hover { color: #E8611D; }
+        .bottom-button2 .btn:hover { color: #00B4D8; }
 
         .bottom-button2 .btn i {
             font-size: 1.25rem;
@@ -828,7 +780,7 @@
         body.dark-mode, body.dark-mode * { color: #E7E7EA !important; }
         body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
         body.dark-mode h4, body.dark-mode h5, body.dark-mode h6 { color: #fff !important; }
-        body.dark-mode a { color: #E8611D !important; }
+        body.dark-mode a { color: #00B4D8 !important; }
         body.dark-mode a:hover { color: #f0783d !important; }
         body.dark-mode hr { border-color: #3A3A40 !important; opacity: .5; }
 
@@ -844,8 +796,8 @@
         /* ── Text utilities ── */
         body.dark-mode .text-dark { color: #E7E7EA !important; }
         body.dark-mode .text-muted { color: #8A8A93 !important; }
-        body.dark-mode .text-primary { color: #E8611D !important; }
-        body.dark-mode .text-success { color: #1D9E63 !important; }
+        body.dark-mode .text-primary { color: #00B4D8 !important; }
+        body.dark-mode .text-success { color: #00B4D8 !important; }
         body.dark-mode .text-danger { color: #C33636 !important; }
         body.dark-mode .text-warning { color: #F2B705 !important; }
         body.dark-mode .text-info { color: #2B6CB0 !important; }
@@ -868,7 +820,7 @@
         body.dark-mode .form-control::placeholder { color: #8A8A93 !important; }
         body.dark-mode .form-select { background-color: #1a1a1e !important; color: #E7E7EA !important; border-color: #3A3A40 !important; }
         body.dark-mode .form-check-input { background-color: #1a1a1e !important; border-color: #3A3A40 !important; }
-        body.dark-mode .form-check-input:checked { background-color: #E8611D !important; border-color: #E8611D !important; }
+        body.dark-mode .form-check-input:checked { background-color: #00B4D8 !important; border-color: #00B4D8 !important; }
         body.dark-mode .input-group-text { background-color: #222228 !important; color: #E7E7EA !important; border-color: #3A3A40 !important; }
         body.dark-mode .form-label { color: #E7E7EA !important; }
         body.dark-mode .form-text { color: #8A8A93 !important; }
@@ -892,60 +844,60 @@
 
         /* ── Breadcrumbs ── */
         body.dark-mode .breadcrumb { background-color: #1a1a1e !important; }
-        body.dark-mode .breadcrumb-item a { color: #E8611D !important; }
+        body.dark-mode .breadcrumb-item a { color: #00B4D8 !important; }
         body.dark-mode .breadcrumb-item.active { color: #8A8A93 !important; }
         body.dark-mode .breadcrumb-item + .breadcrumb-item::before { color: #8A8A93 !important; }
 
         /* ── Alerts ── */
-        body.dark-mode .alert-success { background-color: rgba(15,122,78,.15) !important; color: #1D9E63 !important; border-color: rgba(15,122,78,.3) !important; }
+        body.dark-mode .alert-success { background-color: rgba(0,150,199,.15) !important; color: #00B4D8 !important; border-color: rgba(0,150,199,.3) !important; }
         body.dark-mode .alert-danger { background-color: rgba(195,54,54,.15) !important; color: #e06060 !important; border-color: rgba(195,54,54,.3) !important; }
         body.dark-mode .alert-warning { background-color: rgba(242,183,5,.15) !important; color: #F2B705 !important; border-color: rgba(242,183,5,.3) !important; }
         body.dark-mode .alert-info { background-color: rgba(43,108,176,.15) !important; color: #5a9fd4 !important; border-color: rgba(43,108,176,.3) !important; }
-        body.dark-mode .alert-primary { background-color: rgba(232,97,29,.15) !important; color: #E8611D !important; border-color: rgba(232,97,29,.3) !important; }
+        body.dark-mode .alert-primary { background-color: rgba(0,180,216,.15) !important; color: #00B4D8 !important; border-color: rgba(0,180,216,.3) !important; }
 
         /* ── Pagination ── */
         body.dark-mode .page-link { background-color: #1a1a1e !important; color: #E7E7EA !important; border-color: #3A3A40 !important; }
         body.dark-mode .page-link:hover { background-color: #222228 !important; color: #fff !important; }
-        body.dark-mode .page-item.active .page-link { background-color: #E8611D !important; border-color: #E8611D !important; color: #fff !important; }
+        body.dark-mode .page-item.active .page-link { background-color: #00B4D8 !important; border-color: #00B4D8 !important; color: #fff !important; }
         body.dark-mode .page-item.disabled .page-link { background-color: #131316 !important; color: #8A8A93 !important; border-color: #3A3A40 !important; }
 
         /* ── List groups ── */
         body.dark-mode .list-group-item { background-color: #1a1a1e !important; color: #E7E7EA !important; border-color: #3A3A40 !important; }
-        body.dark-mode .list-group-item.active { background-color: #E8611D !important; border-color: #E8611D !important; color: #fff !important; }
+        body.dark-mode .list-group-item.active { background-color: #00B4D8 !important; border-color: #00B4D8 !important; color: #fff !important; }
 
         /* ── Nav tabs / pills ── */
         body.dark-mode .nav-tabs { border-bottom-color: #3A3A40 !important; }
         body.dark-mode .nav-tabs .nav-link { color: #8A8A93 !important; }
         body.dark-mode .nav-tabs .nav-link.active { background-color: #1a1a1e !important; color: #E7E7EA !important; border-color: #3A3A40 #3A3A40 #1a1a1e !important; }
         body.dark-mode .nav-pills .nav-link { color: #E7E7EA !important; }
-        body.dark-mode .nav-pills .nav-link.active { background-color: #E8611D !important; color: #fff !important; }
+        body.dark-mode .nav-pills .nav-link.active { background-color: #00B4D8 !important; color: #fff !important; }
 
         /* ── Accordion ── */
         body.dark-mode .accordion-item { background-color: #1a1a1e !important; border-color: #3A3A40 !important; }
         body.dark-mode .accordion-button { background-color: #1a1a1e !important; color: #E7E7EA !important; }
-        body.dark-mode .accordion-button:not(.collapsed) { background-color: #222228 !important; color: #E8611D !important; }
+        body.dark-mode .accordion-button:not(.collapsed) { background-color: #222228 !important; color: #00B4D8 !important; }
         body.dark-mode .accordion-body { background-color: #1a1a1e !important; }
 
         /* ── Buttons ── */
-        body.dark-mode .btn-primary { color: #fff !important; background-color: #E8611D !important; border-color: #E8611D !important; }
-        body.dark-mode .btn-success { color: #fff !important; background-color: #0F7A4E !important; border-color: #0F7A4E !important; }
+        body.dark-mode .btn-primary { color: #fff !important; background-color: #00B4D8 !important; border-color: #00B4D8 !important; }
+        body.dark-mode .btn-success { color: #fff !important; background-color: #0096C7 !important; border-color: #0096C7 !important; }
         body.dark-mode .btn-danger { color: #fff !important; background-color: #C33636 !important; border-color: #C33636 !important; }
         body.dark-mode .btn-warning { color: #0E0E11 !important; background-color: #F2B705 !important; border-color: #F2B705 !important; }
         body.dark-mode .btn-secondary { color: #fff !important; background-color: #8A8A93 !important; border-color: #8A8A93 !important; }
         body.dark-mode .btn-info { color: #fff !important; background-color: #2B6CB0 !important; border-color: #2B6CB0 !important; }
         body.dark-mode .btn-outline-light { color: #E7E7EA !important; border-color: #E7E7EA !important; }
-        body.dark-mode .btn-outline-primary { color: #E8611D !important; border-color: #E8611D !important; background: transparent !important; }
+        body.dark-mode .btn-outline-primary { color: #00B4D8 !important; border-color: #00B4D8 !important; background: transparent !important; }
         body.dark-mode .btn-outline-secondary { color: #8A8A93 !important; border-color: #8A8A93 !important; background: transparent !important; }
         body.dark-mode .btn-outline-danger { color: #C33636 !important; border-color: #C33636 !important; background: transparent !important; }
-        body.dark-mode .btn-outline-success { color: #1D9E63 !important; border-color: #1D9E63 !important; background: transparent !important; }
+        body.dark-mode .btn-outline-success { color: #00B4D8 !important; border-color: #00B4D8 !important; background: transparent !important; }
         body.dark-mode .btn-light { background-color: #222228 !important; color: #E7E7EA !important; border-color: #3A3A40 !important; }
 
         /* ── Badges ── */
         body.dark-mode .badge { color: #fff !important; }
-        body.dark-mode .badge.bg-success { background-color: #1D9E63 !important; }
+        body.dark-mode .badge.bg-success { background-color: #00B4D8 !important; }
         body.dark-mode .badge.bg-danger { background-color: #C33636 !important; }
         body.dark-mode .badge.bg-warning { background-color: #F2B705 !important; color: #0E0E11 !important; }
-        body.dark-mode .badge.bg-primary { background-color: #E8611D !important; }
+        body.dark-mode .badge.bg-primary { background-color: #00B4D8 !important; }
         body.dark-mode .badge.bg-info { background-color: #2B6CB0 !important; }
         body.dark-mode .badge.bg-secondary { background-color: #3A3A40 !important; }
         body.dark-mode .badge.bg-light { background-color: #222228 !important; color: #E7E7EA !important; }
@@ -960,8 +912,8 @@
         /* ── Bottom mobile nav ── */
         body.dark-mode .bottom-button2 { background: rgba(14,14,17,.95) !important; border-top-color: #3A3A40 !important; }
         body.dark-mode .bottom-button2 .btn { color: #8A8A93 !important; }
-        body.dark-mode .bottom-button2 .btn.active-page { color: #E8611D !important; }
-        body.dark-mode .bottom-button2 .btn.active-page i { color: #E8611D !important; }
+        body.dark-mode .bottom-button2 .btn.active-page { color: #00B4D8 !important; }
+        body.dark-mode .bottom-button2 .btn.active-page i { color: #00B4D8 !important; }
 
         /* ── Misc ── */
         body.dark-mode .shadow, body.dark-mode .shadow-sm, body.dark-mode .shadow-lg { box-shadow: 0 0.5rem 1rem rgba(0,0,0,.4) !important; }
@@ -1088,26 +1040,6 @@
         });
     </script>
 
-<!-- Language Menu (outside navbar to avoid stacking context clipping) -->
-<div id="langMenu" class="lang-menu-dropdown">
-    <div style="font-weight:700;font-size:0.8rem;color:#888;padding:4px 12px;">Select Language</div>
-    <a class="lang-option" href="#" data-lang="en" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;text-decoration:none;color:#333;">
-        <span style="font-size:1.2rem;">🇬🇧</span> English</a>
-    <a class="lang-option" href="#" data-lang="bem" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;text-decoration:none;color:#333;">
-        <span style="font-size:1.2rem;">🇿🇲</span> Bemba</a>
-    <a class="lang-option" href="#" data-lang="nya" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;text-decoration:none;color:#333;">
-        <span style="font-size:1.2rem;">🇿🇲</span> Nyanja</a>
-    <a class="lang-option" href="#" data-lang="toi" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;text-decoration:none;color:#333;">
-        <span style="font-size:1.2rem;">🇿🇲</span> Tonga</a>
-    <a class="lang-option" href="#" data-lang="loz" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;text-decoration:none;color:#333;">
-        <span style="font-size:1.2rem;">🇿🇲</span> Lozi</a>
-    <a class="lang-option" href="#" data-lang="kqn" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;text-decoration:none;color:#333;">
-        <span style="font-size:1.2rem;">🇿🇲</span> Kaonde</a>
-    <a class="lang-option" href="#" data-lang="lun" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;text-decoration:none;color:#333;">
-        <span style="font-size:1.2rem;">🇿🇲</span> Lunda</a>
-    <a class="lang-option" href="#" data-lang="lue" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;text-decoration:none;color:#333;">
-        <span style="font-size:1.2rem;">🇿🇲</span> Luvale</a>
-</div>
 
 </div>
 </body>

@@ -9,11 +9,6 @@
 
     <style>
         body { background: #F6F6F4; }
-        .about-hero {
-            background: #F6F6F4; padding: 24px 0 16px;
-        }
-        .about-hero h1 { font-weight: 700; font-size: 1.5rem; color: #0E0E11; margin: 0; }
-        .about-hero p.lead { color: #8A8A93 !important; font-size: 0.88rem; margin: 4px 0 0; }
         .feature-card {
             border: none; border-radius: 16px; padding: 28px 24px;
             background: #fff; text-align: center;
@@ -48,30 +43,21 @@
             width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
             display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
         }
+        .faq-card {
+            border: none; border-radius: 14px; padding: 20px 24px;
+            background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.05);
+            transition: transform .2s;
+        }
+        .faq-card:hover { transform: translateY(-3px); }
         @media (max-width: 576px) {
-            .about-hero { padding: 28px 0 20px; }
-            .about-hero h1 { font-size: 1.6rem; }
         }
     </style>
 </head>
 <body>
 
-<div th:replace="fragments/navbar :: topbar"></div>
+<div th:replace="~{fragments/navbar :: topbar}"></div>
 
-<!-- Hero -->
-<section class="about-hero">
-    <div class="container">
-        <div class="d-flex align-items-center gap-3">
-            <div class="d-inline-flex align-items-center justify-content-center" style="width:44px; height:44px; border-radius:12px; background:rgba(242,183,5,.12); flex-shrink:0;">
-            <i class="bi bi-info-circle" style="font-size:1.2rem; color:#E8611D;"></i>
-            </div>
-            <div>
-                <h1>About Black Space Store</h1>
-                <p class="lead mb-0">Connecting buyers with trusted local sellers</p>
-            </div>
-        </div>
-    </div>
-</section>
+<div th:replace="~{fragments/pagebanner :: banner(pageName='About', pageSubtitle='Connecting buyers with trusted local sellers', pageIcon='bi-info-circle')}"></div>
 
 
 
@@ -79,7 +65,7 @@
 <div class="container mt-3">
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb bg-white p-2 px-3 rounded-3 shadow-sm small mb-0">
-            <li class="breadcrumb-item"><a th:href="@{/}" style="color:#E8611D; text-decoration:none;"><i class="bi bi-house-door-fill"></i></a></li>
+            <li class="breadcrumb-item"><a th:href="@{/}" style="color:#00B4D8; text-decoration:none;"><i class="bi bi-house-door-fill"></i></a></li>
             <li class="breadcrumb-item active">About</li>
         </ol>
     </nav>
@@ -90,7 +76,7 @@
     <div class="container">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
-                <span class="badge mb-2" style="background:rgba(232,97,29,.1); color:#E8611D; font-size:0.75rem; padding:6px 12px; border-radius:20px;">Our Story</span>
+                <span class="badge mb-2" style="background:rgba(0,180,216,.1); color:#00B4D8; font-size:0.75rem; padding:6px 12px; border-radius:20px;">Our Story</span>
                 <h2 class="section-title">Who We Are</h2>
                 <p class="text-muted" style="line-height:1.8;">
                     Black Space Store is an online marketplace designed to connect customers with local stores and service providers. Our platform makes it easy to discover, compare, and connect with sellers near you.
@@ -101,8 +87,8 @@
             </div>
             <div class="col-lg-6">
                 <div class="row g-3">
-                    <div class="col-6"><div class="stat-block"><div class="stat-num" style="color:#E8611D;">100+</div><div class="stat-label">Local Stores</div></div></div>
-                    <div class="col-6"><div class="stat-block"><div class="stat-num" style="color:#0F7A4E;">500+</div><div class="stat-label">Products Listed</div></div></div>
+                    <div class="col-6"><div class="stat-block"><div class="stat-num" style="color:#00B4D8;">100+</div><div class="stat-label">Local Stores</div></div></div>
+                    <div class="col-6"><div class="stat-block"><div class="stat-num" style="color:#0096C7;">500+</div><div class="stat-label">Products Listed</div></div></div>
                     <div class="col-6"><div class="stat-block"><div class="stat-num" style="color:#3B82F6;">1K+</div><div class="stat-label">Happy Customers</div></div></div>
                     <div class="col-6"><div class="stat-block"><div class="stat-num" style="color:#A855F7;">24/7</div><div class="stat-label">Support</div></div></div>
                 </div>
@@ -114,13 +100,13 @@
 <!-- Mission / Vision / Values -->
 <section class="py-5" style="background:#fff;">
     <div class="container text-center">
-        <span class="badge mb-2" style="background:rgba(15,122,78,.1); color:#0F7A4E; font-size:0.75rem; padding:6px 12px; border-radius:20px;">What Drives Us</span>
+        <span class="badge mb-2" style="background:rgba(0,150,199,.1); color:#0096C7; font-size:0.75rem; padding:6px 12px; border-radius:20px;">What Drives Us</span>
         <h2 class="section-title">Mission, Vision &amp; Values</h2>
         <p class="section-subtitle">The principles that guide everything we do</p>
         <div class="row g-4">
             <div class="col-md-4">
                 <div class="feature-card h-100">
-                    <div class="feature-icon mx-auto" style="background:rgba(232,97,29,.1);"><i class="bi bi-bullseye" style="color:#E8611D;"></i></div>
+                    <div class="feature-icon mx-auto" style="background:rgba(0,180,216,.1);"><i class="bi bi-bullseye" style="color:#00B4D8;"></i></div>
                     <h5 class="fw-bold mb-2" style="font-size:1rem;">Our Mission</h5>
                     <p class="text-muted small mb-0">To support local businesses by providing a simple, reliable, and accessible online marketplace.</p>
                 </div>
@@ -152,14 +138,14 @@
         <div class="row g-4">
             <div class="col-6 col-md-3">
                 <div class="value-card h-100 text-center">
-                    <div class="feature-icon mx-auto" style="background:rgba(232,97,29,.1);"><i class="bi bi-shop" style="color:#E8611D;"></i></div>
+                    <div class="feature-icon mx-auto" style="background:rgba(0,180,216,.1);"><i class="bi bi-shop" style="color:#00B4D8;"></i></div>
                     <h6 class="fw-bold mb-1" style="font-size:0.9rem;">Local Stores</h6>
                     <p class="text-muted mb-0" style="font-size:0.8rem;">Discover verified sellers near you.</p>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="value-card h-100 text-center">
-                    <div class="feature-icon mx-auto" style="background:rgba(15,122,78,.1);"><i class="bi bi-shield-check" style="color:#0F7A4E;"></i></div>
+                    <div class="feature-icon mx-auto" style="background:rgba(0,150,199,.1);"><i class="bi bi-shield-check" style="color:#0096C7;"></i></div>
                     <h6 class="fw-bold mb-1" style="font-size:0.9rem;">Trusted Platform</h6>
                     <p class="text-muted mb-0" style="font-size:0.8rem;">Secure and transparent marketplace.</p>
                 </div>
@@ -185,20 +171,20 @@
 <!-- AI-Powered Shopping -->
 <section class="py-5" style="background:#fff;">
     <div class="container text-center">
-        <span class="badge mb-2" style="background:rgba(232,97,29,.1); color:#E8611D; font-size:0.75rem; padding:6px 12px; border-radius:20px;">New Feature</span>
+        <span class="badge mb-2" style="background:rgba(0,180,216,.1); color:#00B4D8; font-size:0.75rem; padding:6px 12px; border-radius:20px;">New Feature</span>
         <h2 class="section-title">AI-Powered Shopping Assistant</h2>
         <p class="section-subtitle">Find products faster with our smart assistant — search your way</p>
         <div class="row g-4">
             <div class="col-md-4">
                 <div class="feature-card h-100">
-                    <div class="feature-icon mx-auto" style="background:rgba(232,97,29,.1);"><i class="bi bi-chat-dots" style="color:#E8611D;"></i></div>
+                    <div class="feature-icon mx-auto" style="background:rgba(0,180,216,.1);"><i class="bi bi-chat-dots" style="color:#00B4D8;"></i></div>
                     <h5 class="fw-bold mb-2" style="font-size:1rem;">Text Search</h5>
                     <p class="text-muted small mb-0">Type what you're looking for and our AI instantly finds matching products from all stores.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="feature-card h-100">
-                    <div class="feature-icon mx-auto" style="background:rgba(15,122,78,.1);"><i class="bi bi-mic" style="color:#0F7A4E;"></i></div>
+                    <div class="feature-icon mx-auto" style="background:rgba(0,150,199,.1);"><i class="bi bi-mic" style="color:#0096C7;"></i></div>
                     <h5 class="fw-bold mb-2" style="font-size:1rem;">Voice Search</h5>
                     <p class="text-muted small mb-0">Just speak and our assistant will listen, understand, and search products for you hands-free.</p>
                 </div>
@@ -211,7 +197,101 @@
                 </div>
             </div>
         </div>
-        <p class="text-muted mt-4 small">Click the <i class="bi bi-robot" style="color:#E8611D;"></i> button in the bottom-right corner of any page to start chatting.</p>
+        <p class="text-muted mt-4 small">Click the <i class="bi bi-robot" style="color:#00B4D8;"></i> button in the bottom-right corner of any page to start chatting.</p>
+    </div>
+</section>
+
+<!-- Getting Started Steps -->
+<section class="py-5">
+    <div class="container text-center">
+        <span class="badge mb-2" style="background:rgba(0,180,216,.1); color:#00B4D8; font-size:0.75rem; padding:6px 12px; border-radius:20px;">Getting Started</span>
+        <h2 class="section-title">How to Get Started</h2>
+        <p class="section-subtitle">Follow these simple steps to start selling on Black Space Store</p>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card h-100 position-relative">
+                    <div class="position-absolute" style="top:16px; right:16px; width:28px; height:28px; border-radius:8px; background:#00B4D8; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; color:#fff;">1</div>
+                    <div class="feature-icon mx-auto" style="background:rgba(0,180,216,.1);"><i class="bi bi-person-plus" style="color:#00B4D8;"></i></div>
+                    <h5 class="fw-bold mb-2" style="font-size:1rem;">Register</h5>
+                    <p class="text-muted small mb-0">Sign up for a free account. Provide your basic details to create your profile and access your seller dashboard.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card h-100 position-relative">
+                    <div class="position-absolute" style="top:16px; right:16px; width:28px; height:28px; border-radius:8px; background:#0096C7; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; color:#fff;">2</div>
+                    <div class="feature-icon mx-auto" style="background:rgba(0,150,199,.1);"><i class="bi bi-shop" style="color:#0096C7;"></i></div>
+                    <h5 class="fw-bold mb-2" style="font-size:1rem;">Create Your Store</h5>
+                    <p class="text-muted small mb-0">Set up your store with a name, logo, and banner. Then subscribe to a plan to activate your store.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card h-100 position-relative">
+                    <div class="position-absolute" style="top:16px; right:16px; width:28px; height:28px; border-radius:8px; background:#F2B705; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; color:#fff;">3</div>
+                    <div class="feature-icon mx-auto" style="background:rgba(242,183,5,.1);"><i class="bi bi-box-seam" style="color:#F2B705;"></i></div>
+                    <h5 class="fw-bold mb-2" style="font-size:1rem;">Upload Products</h5>
+                    <p class="text-muted small mb-0">Start uploading your products with images, pricing, and descriptions. Your products go live instantly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-5" style="background:#fff;">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span class="badge mb-2" style="background:rgba(168,85,247,.1); color:#A855F7; font-size:0.75rem; padding:6px 12px; border-radius:20px;">FAQ</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Quick answers to common questions</p>
+        </div>
+        <div class="row g-3 justify-content-center">
+            <div class="col-lg-8">
+                <div class="faq-card mb-3">
+                    <div class="d-flex align-items-start gap-3">
+                        <div style="width:32px; height:32px; border-radius:8px; background:rgba(0,180,216,.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <i class="bi bi-question-lg" style="color:#00B4D8;"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1" style="font-size:0.9rem;">How do I create a store?</h6>
+                            <p class="text-muted small mb-0">After registering, go to your Dashboard and click "Create Store". Fill in your store name, upload a logo and banner, then submit.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card mb-3">
+                    <div class="d-flex align-items-start gap-3">
+                        <div style="width:32px; height:32px; border-radius:8px; background:rgba(0,150,199,.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <i class="bi bi-question-lg" style="color:#0096C7;"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1" style="font-size:0.9rem;">How do I subscribe to a plan?</h6>
+                            <p class="text-muted small mb-0">Navigate to the Subscription page from your dashboard. Choose a plan that fits your needs and complete the payment to activate your store.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card mb-3">
+                    <div class="d-flex align-items-start gap-3">
+                        <div style="width:32px; height:32px; border-radius:8px; background:rgba(59,130,246,.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <i class="bi bi-question-lg" style="color:#3B82F6;"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1" style="font-size:0.9rem;">How many products can I upload?</h6>
+                            <p class="text-muted small mb-0">The number of products depends on your subscription plan. Upgrade your plan to increase your product limit.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="d-flex align-items-start gap-3">
+                        <div style="width:32px; height:32px; border-radius:8px; background:rgba(242,183,5,.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <i class="bi bi-question-lg" style="color:#F2B705;"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1" style="font-size:0.9rem;">Is it free to register?</h6>
+                            <p class="text-muted small mb-0">Yes! Registration is completely free. You only pay when you choose a subscription plan to start listing products.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -220,8 +300,8 @@
     <div class="container">
         <div class="text-center mb-4">
             <span class="badge mb-2" style="background:rgba(6,182,212,.1); color:#06B6D4; font-size:0.75rem; padding:6px 12px; border-radius:20px;">Get in Touch</span>
-            <h2 class="section-title">Contact Us</h2>
-            <p class="section-subtitle">Have questions or need support? Reach out anytime.</p>
+            <h2 class="section-title">Need Help? Contact Us</h2>
+            <p class="section-subtitle">Have questions or need support? Our team is here for you.</p>
         </div>
         <div class="row g-3 justify-content-center">
             <div class="col-md-5">
@@ -246,6 +326,6 @@
     </div>
 </section>
 
-<div th:replace="fragments/footer :: footer"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 </html>

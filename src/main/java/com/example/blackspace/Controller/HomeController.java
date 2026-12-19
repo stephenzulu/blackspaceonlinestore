@@ -73,6 +73,13 @@ public class HomeController {
         model.addAttribute("latestStores", latestStores);
         model.addAttribute("topProducts", topProductsByLikes);
 
+        // Random 4 non-admin users for community section
+        List<User> allUsers = new java.util.ArrayList<>(userService.getAllUsers().stream()
+                .filter(u -> !"ADMIN".equalsIgnoreCase(u.getRole()))
+                .toList());
+        java.util.Collections.shuffle(allUsers);
+        model.addAttribute("communityUsers", allUsers.stream().limit(4).toList());
+
         String username = (String) session.getAttribute("LOGGED_IN_USERNAME");
 
         // Get the user with username "boo1"

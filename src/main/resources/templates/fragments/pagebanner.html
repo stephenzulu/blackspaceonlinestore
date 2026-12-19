@@ -1,0 +1,149 @@
+<!-- AI-Generated Page Banner Fragment -->
+<!-- Usage: <div th:replace="~{fragments/pagebanner :: banner(pageName='Stores', pageSubtitle='Browse and discover trusted local sellers', pageIcon='bi-shop')}"></div> -->
+<div th:fragment="banner(pageName, pageSubtitle, pageIcon)">
+<style>
+    .ai-page-banner {
+        height: 200px; position: relative; overflow: hidden; background: #0E0E11;
+    }
+    .ai-page-banner canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ai-page-banner::after {
+        content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+        background: linear-gradient(transparent, #F6F6F4); z-index: 1;
+    }
+    .ai-page-banner .banner-content {
+        position: relative; z-index: 2; height: 100%;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 0 16px;
+    }
+    .ai-page-banner .banner-content h1 {
+        font-weight: 800; font-size: 2rem; color: #fff !important; margin-bottom: 6px;
+        text-shadow: 0 2px 16px rgba(0,0,0,.4);
+    }
+    .ai-page-banner .banner-content p {
+        color: rgba(255,255,255,.65); font-size: 0.95rem; margin: 0;
+        text-shadow: 0 1px 8px rgba(0,0,0,.3);
+    }
+    .ai-page-banner .banner-icon {
+        width: 48px; height: 48px; border-radius: 14px;
+        background: rgba(255,255,255,.1); backdrop-filter: blur(4px);
+        border: 1px solid rgba(255,255,255,.08);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.3rem; color: #fff; margin-bottom: 10px;
+    }
+    @media (max-width: 576px) {
+        .ai-page-banner { height: 160px; }
+        .ai-page-banner .banner-content h1 { font-size: 1.5rem; }
+        .ai-page-banner .banner-content p { font-size: 0.82rem; }
+    }
+</style>
+
+<div class="ai-page-banner">
+    <canvas th:id="'bannerCanvas_' + ${pageName}"></canvas>
+    <div class="container banner-content">
+        <div class="banner-icon"><i th:class="'bi ' + ${pageIcon}"></i></div>
+        <h1 th:text="${pageName}">Page</h1>
+        <p th:text="${pageSubtitle}">Subtitle</p>
+    </div>
+</div>
+
+<script th:inline="javascript">
+(function() {
+    var pageName = /*[[${pageName}]]*/ 'Page';
+    var canvasId = 'bannerCanvas_' + pageName;
+    var canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var container = canvas.parentElement;
+
+    function hashCode(s) {
+        var h = 0;
+        for (var i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; }
+        return Math.abs(h);
+    }
+    function sr(s) { var x = Math.sin(s++) * 10000; return x - Math.floor(x); }
+
+    function draw() {
+        var w = container.offsetWidth, h = container.offsetHeight;
+        var dpr = window.devicePixelRatio || 1;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+        ctx.scale(dpr, dpr);
+
+        var seed = hashCode(pageName);
+        var hue1 = seed % 360;
+        var hue2 = (hue1 + 35 + (seed % 25)) % 360;
+        var hue3 = (hue1 + 170 + (seed % 50)) % 360;
+
+        // Dark gradient base unique to page
+        var grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, 'hsl(' + hue1 + ', 25%, 7%)');
+        grad.addColorStop(0.35, 'hsl(' + hue2 + ', 20%, 11%)');
+        grad.addColorStop(0.65, 'hsl(' + hue3 + ', 18%, 9%)');
+        grad.addColorStop(1, 'hsl(' + hue1 + ', 25%, 6%)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Glowing orbs
+        var orbColors = [hue1, hue2, hue3, (hue1 + 90) % 360, (hue2 + 120) % 360];
+        for (var i = 0; i < 5; i++) {
+            var ox = sr(seed + i * 11) * w;
+            var oy = sr(seed + i * 17 + 3) * h;
+            var radius = 70 + sr(seed + i * 23 + 7) * 150;
+            var og = ctx.createRadialGradient(ox, oy, 0, ox, oy, radius);
+            og.addColorStop(0, 'hsla(' + orbColors[i] + ', 65%, 50%, 0.14)');
+            og.addColorStop(0.5, 'hsla(' + orbColors[i] + ', 55%, 40%, 0.05)');
+            og.addColorStop(1, 'transparent');
+            ctx.fillStyle = og;
+            ctx.fillRect(0, 0, w, h);
+        }
+
+        // Geometric shapes unique to page name
+        ctx.globalAlpha = 0.05;
+        var shapeCount = 6 + (seed % 6);
+        for (var j = 0; j < shapeCount; j++) {
+            var sx = sr(seed + j * 29) * w;
+            var sy = sr(seed + j * 37 + 5) * h;
+            var size = 25 + sr(seed + j * 41 + 11) * 70;
+            ctx.strokeStyle = 'hsl(' + ((hue1 + j * 40) % 360) + ', 50%, 60%)';
+            ctx.lineWidth = 1 + sr(seed + j * 43) * 1.5;
+            ctx.beginPath();
+            var type = j % 3;
+            if (type === 0) {
+                ctx.arc(sx, sy, size / 2, 0, Math.PI * 2);
+            } else if (type === 1) {
+                ctx.moveTo(sx, sy - size / 2); ctx.lineTo(sx + size / 2, sy);
+                ctx.lineTo(sx, sy + size / 2); ctx.lineTo(sx - size / 2, sy); ctx.closePath();
+            } else {
+                for (var k = 0; k < 6; k++) {
+                    var a = (Math.PI / 3) * k - Math.PI / 6;
+                    var hx = sx + (size / 2) * Math.cos(a), hy = sy + (size / 2) * Math.sin(a);
+                    if (k === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+                }
+                ctx.closePath();
+            }
+            ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // Dot grid
+        ctx.globalAlpha = 0.025; ctx.fillStyle = '#fff';
+        var sp = 28 + (seed % 15);
+        for (var dx = 0; dx < w; dx += sp) { for (var dy = 0; dy < h; dy += sp) {
+            ctx.beginPath(); ctx.arc(dx, dy, 0.8, 0, Math.PI * 2); ctx.fill();
+        }}
+        ctx.globalAlpha = 1;
+
+        // Page name watermark
+        ctx.globalAlpha = 0.03;
+        ctx.font = 'bold ' + Math.min(w * 0.1, 100) + 'px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#fff';
+        ctx.fillText(pageName.toUpperCase(), w / 2, h / 2);
+        ctx.globalAlpha = 1;
+    }
+
+    draw();
+    window.addEventListener('resize', draw);
+})();
+</script>
+</div>

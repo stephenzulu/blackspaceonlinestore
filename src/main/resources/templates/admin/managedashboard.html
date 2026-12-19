@@ -15,7 +15,7 @@
         html, body { height: 100%; overflow: hidden; background: #F6F6F4; }
         .sidebar { width: 250px; height: 100vh; position: sticky; top: 0; flex-shrink: 0; overflow-y: auto; }
         .sidebar .nav-link { color: #333; font-weight: 500; }
-        .sidebar .nav-link.active, .sidebar .nav-link:hover { background-color: #FBEDE6; color: #E8611D; }
+        .sidebar .nav-link.active, .sidebar .nav-link:hover { background-color: #FBEDE6; color: #00B4D8; }
         @media (max-width: 991px) { .sidebar { display: none; } }
         .main-content { flex: 1; overflow-y: auto; height: 100vh; }
 
@@ -56,7 +56,7 @@
         body.dark-mode { background: #0E0E11; }
         body.dark-mode .sidebar { background-color: #3A3A40; border-right-color: #0E0E11; }
         body.dark-mode .sidebar .nav-link { color: #e0e0e0; }
-        body.dark-mode .sidebar .nav-link.active, body.dark-mode .sidebar .nav-link:hover { background-color: #0E0E11; color: #E8611D; }
+        body.dark-mode .sidebar .nav-link.active, body.dark-mode .sidebar .nav-link:hover { background-color: #0E0E11; color: #00B4D8; }
         body.dark-mode .chart-card, body.dark-mode .card { background: #1a1a1e; color: #e0e0e0; }
         body.dark-mode .table { color: #e0e0e0; }
     </style>
@@ -77,8 +77,8 @@
 <div class="d-flex">
 
     <!-- Include Sidebars -->
-    <div th:replace="fragments/sidebar :: desktopSidebar(${user})"></div>
-    <div th:replace="fragments/sidebar :: mobileSidebar"></div>
+    <div th:replace="~{fragments/sidebar :: desktopSidebar(${user})}"></div>
+    <div th:replace="~{fragments/sidebar :: mobileSidebar}"></div>
 
     <!-- Main Content -->
     <main class="main-content p-3 p-md-4">
@@ -402,7 +402,7 @@
                         datasets: [{
                             label: 'Products',
                             data: values,
-                            backgroundColor: 'rgba(232,97,29,.7)',
+                            backgroundColor: 'rgba(0,180,216,.7)',
                             borderRadius: 6
                         }]
                     },

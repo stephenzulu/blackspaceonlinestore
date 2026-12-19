@@ -36,7 +36,7 @@
             border-radius: 10px; border: 1px solid #E7E7EA; font-size: 0.9rem;
         }
         .form-control:focus, .form-select:focus {
-            border-color: #E8611D; box-shadow: 0 0 0 3px rgba(232,97,29,.1);
+            border-color: #00B4D8; box-shadow: 0 0 0 3px rgba(0,180,216,.1);
         }
         textarea.form-control { min-height: 160px; }
 
@@ -51,10 +51,10 @@
 
         /* Send button */
         .btn-send {
-            background: #E8611D; color: #fff; border: none; border-radius: 10px;
+            background: #00B4D8; color: #fff; border: none; border-radius: 10px;
             padding: 10px 28px; font-weight: 600; font-size: 0.9rem; transition: background 0.2s;
         }
-        .btn-send:hover { background: #B8480F; color: #fff; }
+        .btn-send:hover { background: #0096C7; color: #fff; }
 
         /* Info box */
         .info-box {
@@ -78,8 +78,8 @@
 </nav>
 
 <div class="d-flex">
-    <div th:replace="fragments/sidebar :: desktopSidebar(${user})"></div>
-    <div th:replace="fragments/sidebar :: mobileSidebar"></div>
+    <div th:replace="~{fragments/sidebar :: desktopSidebar(${user})}"></div>
+    <div th:replace="~{fragments/sidebar :: mobileSidebar}"></div>
 
     <main class="main-content p-3 p-md-4">
         <div class="container-fluid">
@@ -111,14 +111,14 @@
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="email-stat">
-                        <div class="stat-icon" style="color:#0F7A4E;"><i class="bi bi-person-check-fill"></i></div>
+                        <div class="stat-icon" style="color:#0096C7;"><i class="bi bi-person-check-fill"></i></div>
                         <div class="stat-value" th:text="${#lists.size(allUsers.?[enabled == true])}">0</div>
                         <div class="stat-label">Active Users</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="email-stat">
-                        <div class="stat-icon" style="color:#E8611D;"><i class="bi bi-shop"></i></div>
+                        <div class="stat-icon" style="color:#00B4D8;"><i class="bi bi-shop"></i></div>
                         <div class="stat-value" th:text="${#lists.size(allUsers.?[role == 'SELLER'])}">0</div>
                         <div class="stat-label">Sellers</div>
                     </div>
@@ -150,7 +150,7 @@
                 <form th:action="@{/admin/email/send-single}" method="post">
                     <div class="row g-3">
                         <div class="col-12">
-                            <label class="form-label"><i class="bi bi-person me-1" style="color:#E8611D;"></i>Recipient</label>
+                            <label class="form-label"><i class="bi bi-person me-1" style="color:#00B4D8;"></i>Recipient</label>
                             <select name="email" class="form-select" required>
                                 <option value="">-- Select a user --</option>
                                 <option th:each="u : ${allUsers}" th:value="${u.email}"
@@ -162,7 +162,7 @@
                             <input type="text" name="subject" class="form-control" placeholder="Enter email subject" required>
                         </div>
                         <div class="col-12">
-                            <label class="form-label"><i class="bi bi-body-text me-1" style="color:#0F7A4E;"></i>Message</label>
+                            <label class="form-label"><i class="bi bi-body-text me-1" style="color:#0096C7;"></i>Message</label>
                             <textarea name="message" class="form-control" placeholder="Type your message here..." required></textarea>
                         </div>
                         <div class="col-12">
@@ -205,12 +205,12 @@
                             <input type="text" name="subject" class="form-control" placeholder="Enter email subject" required>
                         </div>
                         <div class="col-12">
-                            <label class="form-label"><i class="bi bi-body-text me-1" style="color:#0F7A4E;"></i>Message</label>
+                            <label class="form-label"><i class="bi bi-body-text me-1" style="color:#0096C7;"></i>Message</label>
                             <textarea name="message" class="form-control" placeholder="Type your message here. Each recipient will be greeted by their first name." required></textarea>
                         </div>
                         <div class="col-12">
                             <div class="info-box">
-                                <i class="bi bi-exclamation-triangle" style="color:#E8611D;"></i>
+                                <i class="bi bi-exclamation-triangle" style="color:#00B4D8;"></i>
                                 <small>This will send an email to <strong>all</strong> users matching the selected filter. Each email will be personalized with the recipient's first name. Please review before sending.</small>
                             </div>
                         </div>
@@ -259,7 +259,7 @@
                                     <span th:if="${emailLog.type == 'BULK'}" style="background:rgba(165,85,247,.1);color:#A855F7;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">Bulk</span>
                                 </td>
                                 <td style="padding:12px 16px;">
-                                    <span th:if="${emailLog.status == 'SENT'}" style="background:rgba(15,122,78,.1);color:#0F7A4E;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">Sent</span>
+                                    <span th:if="${emailLog.status == 'SENT'}" style="background:rgba(0,150,199,.1);color:#0096C7;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">Sent</span>
                                     <span th:if="${emailLog.status == 'FAILED'}" style="background:rgba(195,54,54,.1);color:#C33636;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">Failed</span>
                                 </td>
                                 <td style="padding:12px 16px; font-size:0.82rem; color:#8A8A93;" th:text="${#temporals.format(emailLog.sentAt, 'dd MMM yyyy, HH:mm')}">01 Jan 2026</td>
@@ -332,7 +332,7 @@
             icon: 'warning',
             showCancelButton: true,
             confirmButtonText: '<i class="bi bi-send-fill me-1"></i> Yes, Send',
-            confirmButtonColor: '#E8611D',
+            confirmButtonColor: '#00B4D8',
             cancelButtonColor: '#8A8A93',
             customClass: { popup: 'rounded-4' }
         }).then(function(r) {

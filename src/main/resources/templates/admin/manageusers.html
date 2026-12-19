@@ -30,8 +30,8 @@
     </div>
 </nav>
 <div class="d-flex">
-    <div th:replace="fragments/sidebar :: desktopSidebar(${user})"></div>
-    <div th:replace="fragments/sidebar :: mobileSidebar"></div>
+    <div th:replace="~{fragments/sidebar :: desktopSidebar(${user})}"></div>
+    <div th:replace="~{fragments/sidebar :: mobileSidebar}"></div>
 
     <main class="main-content p-3 p-md-4">
         <div class="container-fluid">
@@ -141,7 +141,7 @@
                 <div class="modal-header px-4 py-3" style="background:linear-gradient(135deg,#0E0E11,#3A3A40); border-bottom:none;">
                     <div>
                         <h5 class="modal-title fw-bold mb-0" style="color:#fff; font-size:1.1rem;">
-                            <i class="bi bi-person-plus me-2" style="color:#E8611D;"></i>Add User
+                            <i class="bi bi-person-plus me-2" style="color:#00B4D8;"></i>Add User
                         </h5>
                         <p class="mb-0" style="color:rgba(255,255,255,.5); font-size:0.78rem;">Create a new user account</p>
                     </div>
@@ -195,7 +195,7 @@
                 <div class="modal-header px-4 py-3" style="background:linear-gradient(135deg,#0E0E11,#3A3A40); border-bottom:none;">
                     <div>
                         <h5 class="modal-title fw-bold mb-0" style="color:#fff; font-size:1.1rem;">
-                            <i class="bi bi-pencil-square me-2" style="color:#E8611D;"></i>Edit User
+                            <i class="bi bi-pencil-square me-2" style="color:#00B4D8;"></i>Edit User
                         </h5>
                         <p class="mb-0" style="color:rgba(255,255,255,.5); font-size:0.78rem;">Update user account details</p>
                     </div>
@@ -307,7 +307,7 @@
             text: "Unblock " + btn.dataset.name + "?",
             icon: "question",
             showCancelButton: true,
-            confirmButtonColor: "#0F7A4E",
+            confirmButtonColor: "#0096C7",
             confirmButtonText: "Yes, unblock"
         }).then(result => {
             if (result.isConfirmed) {
@@ -340,7 +340,7 @@
             icon: 'question',
             showCancelButton: true,
             confirmButtonText: '<i class="bi bi-send me-1"></i> Send Reset Link',
-            confirmButtonColor: '#E8611D',
+            confirmButtonColor: '#00B4D8',
             cancelButtonColor: '#8A8A93',
             customClass: { popup: 'rounded-4' }
         }).then(function(result) {

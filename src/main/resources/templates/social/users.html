@@ -2,91 +2,166 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Community | BlackSpace</title>
+    <title>Community | Black Space Store</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         body { background: #F6F6F4; }
-        .page-hero {
-            background: linear-gradient(135deg, #0E0E11, #3A3A40);
-            padding: 48px 0 40px; color: #fff; margin-bottom: 32px;
+
+        .community-hero {
+            padding: 0; color: #fff; position: relative; overflow: hidden;
+            height: 280px;
         }
-        .page-hero h1 { font-weight: 700; color: #fff !important; }
-        .page-hero p { color: rgba(255,255,255,.6); font-size: 1rem; }
+        .community-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .community-hero::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 100px;
+            background: linear-gradient(transparent, #F6F6F4); z-index: 1;
+        }
+        .community-hero .hero-content {
+            position: relative; z-index: 2; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .community-hero h1 { font-weight: 800; font-size: 2.2rem; color: #fff !important; margin-bottom: 8px; text-shadow: 0 2px 16px rgba(0,0,0,.4); }
+        .community-hero p { color: rgba(255,255,255,.7); font-size: 1rem; max-width: 480px; margin: 0 auto; text-shadow: 0 1px 8px rgba(0,0,0,.3); }
+        .hero-stat {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.06);
+            border-radius: 20px; padding: 6px 14px; font-size: 0.8rem; color: rgba(255,255,255,.7);
+            backdrop-filter: blur(4px);
+        }
+        .hero-stat i { color: #00B4D8; }
+
+        .search-wrap {
+            position: relative; max-width: 480px; margin: -24px auto 0; z-index: 2;
+        }
+        .search-wrap input {
+            width: 100%; border: none; border-radius: 14px; padding: 14px 20px 14px 46px;
+            font-size: 0.92rem; background: #fff;
+            box-shadow: 0 8px 32px rgba(0,0,0,.12); outline: none; transition: box-shadow 0.2s;
+        }
+        .search-wrap input:focus { box-shadow: 0 8px 32px rgba(0,180,216,.18); }
+        .search-wrap i {
+            position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+            color: #8A8A93; font-size: 1.1rem;
+        }
 
         .user-card {
-            border: none; border-radius: 14px; background: #fff;
-            box-shadow: 0 2px 12px rgba(0,0,0,.05);
-            transition: transform 0.2s, box-shadow 0.2s;
-            overflow: hidden; text-align: center; padding: 24px 16px;
+            border: none; border-radius: 16px; background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,.04);
+            transition: transform 0.25s, box-shadow 0.25s;
+            overflow: hidden; text-align: center; padding: 0;
         }
-        .user-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+        .user-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,.1); }
 
+        .card-cover {
+            height: 60px; position: relative;
+            background: linear-gradient(135deg, #0E0E11, #1a1a2e, #2d1b3d);
+        }
+        .card-avatar-wrap {
+            margin-top: -32px; position: relative; z-index: 1;
+        }
         .user-avatar {
-            width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
-            border: 3px solid #E8611D; margin: 0 auto 12px;
+            width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+            border: 3px solid #fff; box-shadow: 0 2px 12px rgba(0,0,0,.12);
         }
         .user-avatar-placeholder {
-            width: 72px; height: 72px; border-radius: 50%;
-            background: linear-gradient(135deg, #E8611D, #F2B705);
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 12px; font-size: 1.8rem; color: #fff;
+            width: 64px; height: 64px; border-radius: 50%;
+            background: linear-gradient(135deg, #00B4D8, #90E0EF);
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: #fff;
+            border: 3px solid #fff; box-shadow: 0 2px 12px rgba(0,0,0,.12);
         }
-        .user-card h6 { font-weight: 600; margin-bottom: 2px; color: #0E0E11; }
-        .user-card .username { font-size: 0.82rem; color: #8A8A93; }
-        .user-card .location { font-size: 0.78rem; color: #8A8A93; margin-top: 4px; }
-
-        .search-box {
-            border: 1px solid #E7E7EA; border-radius: 10px; padding: 10px 16px;
-            font-size: 15px; background: #fff; width: 100%; max-width: 400px;
-        }
-        .search-box:focus { outline: none; border-color: #E8611D; box-shadow: 0 0 0 3px rgba(232,97,29,.12); }
+        .card-body-inner { padding: 8px 16px 20px; }
+        .user-card h6 { font-weight: 600; margin-bottom: 1px; color: #0E0E11; font-size: 0.88rem; }
+        .user-card .username { font-size: 0.78rem; color: #8A8A93; }
+        .user-card .location { font-size: 0.72rem; color: #8A8A93; margin-top: 4px; }
 
         .btn-view-profile {
-            background: linear-gradient(135deg, #0E0E11, #3A3A40); color: #fff;
-            border: none; border-radius: 8px; font-size: 0.82rem; padding: 6px 16px;
-            transition: all 0.2s;
+            background: #0E0E11; color: #fff;
+            border: none; border-radius: 8px; font-size: 0.78rem; padding: 6px 16px;
+            transition: all 0.2s; font-weight: 500;
         }
-        .btn-view-profile:hover { background: #E8611D; color: #fff; }
+        .btn-view-profile:hover { background: #00B4D8; color: #fff; }
 
         @media (max-width: 576px) {
-            .page-hero { padding: 32px 0 28px; }
-            .page-hero h1 { font-size: 1.6rem; }
+            .community-hero { height: 200px; }
+            .community-hero h1 { font-size: 1.5rem; }
             body { padding-bottom: 80px; }
+            .search-wrap { margin-top: -20px; margin-left: 16px; margin-right: 16px; }
         }
     </style>
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: topbar}"></div>
 
-<div class="page-hero">
-    <div class="container text-center">
-        <h1><i class="bi bi-people me-2"></i>Community</h1>
-        <p>Discover people on BlackSpace</p>
+<!-- Hero Banner -->
+<div class="community-hero">
+    <canvas id="communityBanner"></canvas>
+    <div class="container text-center hero-content">
+        <span class="badge mb-3" style="background:rgba(0,180,216,.2); color:#00B4D8; font-size:0.75rem; padding:6px 14px; border-radius:20px;">
+            <i class="bi bi-globe me-1"></i> Network
+        </span>
+        <h1>Community</h1>
+        <p class="mb-3">Connect with sellers, discover products, and grow your network on Black Space</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <span class="hero-stat"><i class="bi bi-people-fill"></i> <span th:text="${totalUsers}">0</span> Members</span>
+            <span class="hero-stat"><i class="bi bi-shop"></i> Local Sellers</span>
+            <span class="hero-stat"><i class="bi bi-shield-check"></i> Verified</span>
+        </div>
     </div>
 </div>
 
-<div class="container mb-5">
-    <div class="d-flex justify-content-center mb-4">
-        <input type="text" class="search-box" id="userSearch" placeholder="Search users by name or username...">
+<!-- Not logged in: login prompt -->
+<div th:unless="${isLoggedIn}" class="container mt-4 mb-5">
+    <div class="text-center py-5">
+        <div style="background:#fff; border:1px solid #E7E7EA; border-radius:16px; padding:48px 24px; max-width:460px; margin:0 auto; box-shadow:0 2px 12px rgba(0,0,0,.04);">
+            <i class="bi bi-lock" style="font-size:3rem; color:#00B4D8;"></i>
+            <h4 class="mt-3 fw-bold" style="color:#0E0E11;">Login to View Community</h4>
+            <p style="color:#8A8A93; font-size:0.9rem;">Sign in to discover members, connect with sellers, and grow your network</p>
+            <a th:href="@{/login}" class="btn px-4 mt-2" style="background:#00B4D8; color:#fff; border:none; border-radius:10px; font-weight:600; font-size:0.92rem;">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Login to Continue
+            </a>
+            <p class="mt-3 mb-0" style="font-size:0.82rem; color:#8A8A93;">
+                Don't have an account? <a th:href="@{/register}" style="color:#00B4D8; font-weight:600;">Register</a>
+            </p>
+        </div>
     </div>
+</div>
 
+<!-- Logged in: show search and users -->
+<div th:if="${isLoggedIn}">
+<!-- Search -->
+<div class="container">
+    <div class="search-wrap">
+        <i class="bi bi-search"></i>
+        <input type="text" id="userSearch" placeholder="Search by name, username, or location...">
+    </div>
+</div>
+
+<!-- Users Grid -->
+<div class="container mt-4 mb-5">
     <div class="row g-3" id="usersGrid">
         <div th:each="u : ${users}" class="col-6 col-md-4 col-lg-3 user-item">
             <div class="user-card">
-                <img th:if="${u.profilePicture != null}" th:src="@{'/uploads/profiles/' + ${u.profilePicture}}"
-                     class="user-avatar" alt="Profile">
-                <div th:unless="${u.profilePicture != null}" class="user-avatar-placeholder">
-                    <i class="bi bi-person-fill"></i>
+                <div class="card-cover"></div>
+                <div class="card-avatar-wrap">
+                    <img th:if="${u.profilePicture != null}" th:src="@{'/uploads/profiles/' + ${u.profilePicture}}"
+                         class="user-avatar" alt="Profile">
+                    <div th:unless="${u.profilePicture != null}" class="user-avatar-placeholder">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
                 </div>
-                <h6 th:text="${u.firstName != null ? u.firstName : ''} + ' ' + ${u.lastName != null ? u.lastName : ''}">Name</h6>
-                <div class="username" th:text="'@' + ${u.username}">@username</div>
-                <div class="location" th:if="${u.town != null or u.country != null}">
-                    <i class="bi bi-geo-alt"></i>
-                    <span th:text="${u.town != null ? u.town : ''} + ${u.town != null and u.country != null ? ', ' : ''} + ${u.country != null ? u.country : ''}"></span>
+                <div class="card-body-inner">
+                    <h6 class="text-truncate" th:text="${u.firstName != null ? u.firstName : ''} + ' ' + ${u.lastName != null ? u.lastName : ''}">Name</h6>
+                    <div class="location" th:if="${u.town != null or u.country != null}">
+                        <i class="bi bi-geo-alt"></i>
+                        <span th:text="${u.town != null ? u.town : ''} + ${u.town != null and u.country != null ? ', ' : ''} + ${u.country != null ? u.country : ''}"></span>
+                    </div>
+                    <a th:href="@{'/community/' + ${@profileUrlBean.encode(u.username)}}" class="btn btn-view-profile mt-3">
+                        <i class="bi bi-person me-1"></i>View Profile
+                    </a>
                 </div>
-                <a th:href="@{'/users/' + ${u.username}}" class="btn btn-view-profile mt-3">View Profile</a>
             </div>
         </div>
     </div>
@@ -95,19 +170,158 @@
         <i class="bi bi-people" style="font-size:3rem; color:#8A8A93;"></i>
         <p class="text-muted mt-2">No users found yet.</p>
     </div>
+
+    <!-- Pagination -->
+    <div th:if="${totalPages > 1}" class="d-flex justify-content-center align-items-center gap-2 mt-4">
+        <a th:if="${currentPage > 0}"
+           th:href="@{/community(page=${currentPage - 1})}"
+           class="btn btn-sm" style="background:#0E0E11; color:#fff; border-radius:8px; font-size:0.82rem;">
+            <i class="bi bi-chevron-left"></i> Prev
+        </a>
+        <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+            <a th:href="@{/community(page=${i})}"
+               class="btn btn-sm"
+               th:style="${i == currentPage} ? 'background:#00B4D8; color:#fff; border-radius:8px; font-size:0.82rem; font-weight:600;' : 'background:#fff; color:#3A3A40; border:1px solid #E7E7EA; border-radius:8px; font-size:0.82rem;'"
+               th:text="${i + 1}">1</a>
+        </span>
+        <a th:if="${currentPage < totalPages - 1}"
+           th:href="@{/community(page=${currentPage + 1})}"
+           class="btn btn-sm" style="background:#0E0E11; color:#fff; border-radius:8px; font-size:0.82rem;">
+            Next <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
 </div>
+</div><!-- end isLoggedIn -->
 
 <div th:replace="~{fragments/footer :: footer}"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    document.getElementById('userSearch').addEventListener('input', function() {
-        const query = this.value.toLowerCase();
+    var searchEl = document.getElementById('userSearch');
+    if (searchEl) searchEl.addEventListener('input', function() {
+        var query = this.value.toLowerCase();
         document.querySelectorAll('.user-item').forEach(function(item) {
-            const text = item.textContent.toLowerCase();
+            var text = item.textContent.toLowerCase();
             item.style.display = text.includes(query) ? '' : 'none';
         });
     });
+
+    // AI-generated community banner
+    (function() {
+        var canvas = document.getElementById('communityBanner');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        var container = canvas.parentElement;
+
+        function seededRandom(s) {
+            var x = Math.sin(s) * 10000;
+            return x - Math.floor(x);
+        }
+
+        function draw() {
+            var w = container.offsetWidth;
+            var h = container.offsetHeight;
+            var dpr = window.devicePixelRatio || 1;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            canvas.style.width = w + 'px';
+            canvas.style.height = h + 'px';
+            ctx.scale(dpr, dpr);
+
+            // Dark gradient base
+            var grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, '#0E0E11');
+            grad.addColorStop(0.3, '#1a1a2e');
+            grad.addColorStop(0.6, '#16213e');
+            grad.addColorStop(1, '#0E0E11');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Animated-looking orbs (seed changes slightly with time for variety on reload)
+            var timeSeed = Math.floor(Date.now() / 60000); // changes every minute
+            var colors = ['232,97,29', '242,183,5', '15,122,78', '59,130,246', '168,85,247'];
+            for (var i = 0; i < 7; i++) {
+                var r1 = seededRandom(timeSeed + i * 17);
+                var r2 = seededRandom(timeSeed + i * 31 + 5);
+                var r3 = seededRandom(timeSeed + i * 43 + 11);
+                var ox = r1 * w;
+                var oy = r2 * h;
+                var radius = 80 + r3 * 180;
+                var c = colors[i % colors.length];
+                var orbGrad = ctx.createRadialGradient(ox, oy, 0, ox, oy, radius);
+                orbGrad.addColorStop(0, 'rgba(' + c + ', 0.2)');
+                orbGrad.addColorStop(0.5, 'rgba(' + c + ', 0.06)');
+                orbGrad.addColorStop(1, 'transparent');
+                ctx.fillStyle = orbGrad;
+                ctx.fillRect(0, 0, w, h);
+            }
+
+            // Network connection lines (representing community connections)
+            var nodeCount = 20 + Math.floor(seededRandom(timeSeed + 99) * 15);
+            var nodes = [];
+            for (var n = 0; n < nodeCount; n++) {
+                nodes.push({
+                    x: seededRandom(timeSeed + n * 7) * w,
+                    y: seededRandom(timeSeed + n * 13 + 3) * h,
+                    r: 2 + seededRandom(timeSeed + n * 19 + 7) * 3
+                });
+            }
+
+            // Draw connections
+            ctx.globalAlpha = 0.06;
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 1;
+            for (var a = 0; a < nodes.length; a++) {
+                for (var b = a + 1; b < nodes.length; b++) {
+                    var dx = nodes[a].x - nodes[b].x;
+                    var dy = nodes[a].y - nodes[b].y;
+                    var dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 180) {
+                        ctx.globalAlpha = 0.04 * (1 - dist / 180);
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[a].x, nodes[a].y);
+                        ctx.lineTo(nodes[b].x, nodes[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Draw nodes
+            for (var nd = 0; nd < nodes.length; nd++) {
+                var nc = colors[nd % colors.length];
+                ctx.globalAlpha = 0.3;
+                ctx.fillStyle = 'rgba(' + nc + ', 0.8)';
+                ctx.beginPath();
+                ctx.arc(nodes[nd].x, nodes[nd].y, nodes[nd].r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // Dot grid
+            ctx.globalAlpha = 0.025;
+            ctx.fillStyle = '#fff';
+            for (var gx = 0; gx < w; gx += 35) {
+                for (var gy = 0; gy < h; gy += 35) {
+                    ctx.beginPath();
+                    ctx.arc(gx, gy, 0.8, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            ctx.globalAlpha = 1;
+
+            // "COMMUNITY" watermark
+            ctx.globalAlpha = 0.025;
+            ctx.font = 'bold ' + Math.min(w * 0.12, 120) + 'px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#fff';
+            ctx.fillText('COMMUNITY', w / 2, h / 2);
+            ctx.globalAlpha = 1;
+        }
+
+        draw();
+        window.addEventListener('resize', draw);
+    })();
 </script>
 </body>
 </html>

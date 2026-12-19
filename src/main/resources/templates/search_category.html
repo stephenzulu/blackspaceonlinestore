@@ -39,7 +39,7 @@
             border: 1px solid #E7E7EA; border-radius: 10px; font-size: 0.88rem;
         }
         .search-bar .form-control:focus {
-            border-color: #E8611D; box-shadow: 0 0 0 3px rgba(232,97,29,.1);
+            border-color: #00B4D8; box-shadow: 0 0 0 3px rgba(0,180,216,.1);
         }
 
         .product-card {
@@ -59,7 +59,7 @@
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             color: #3A3A40;
         }
-        .product-card .product-price { font-weight: 700; color: #E8611D; font-size: 0.9rem; }
+        .product-card .product-price { font-weight: 700; color: #00B4D8; font-size: 0.9rem; }
 
         .result-count {
             display: inline-flex; align-items: center; gap: 6px;
@@ -76,7 +76,7 @@
 </head>
 <body>
 
-<div th:replace="fragments/navbar :: topbar"></div>
+<div th:replace="~{fragments/navbar :: topbar}"></div>
 
 <!-- Hero with category image -->
 <section class="page-hero">
@@ -96,8 +96,8 @@
 <div class="container mt-3">
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb bg-white p-2 px-3 rounded-3 shadow-sm small mb-0">
-            <li class="breadcrumb-item"><a th:href="@{/}" style="color:#E8611D; text-decoration:none;"><i class="bi bi-house-door-fill"></i></a></li>
-            <li class="breadcrumb-item"><a th:href="@{/categories}" style="color:#E8611D; text-decoration:none;">Categories</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/}" style="color:#00B4D8; text-decoration:none;"><i class="bi bi-house-door-fill"></i></a></li>
+            <li class="breadcrumb-item"><a th:href="@{/categories}" style="color:#00B4D8; text-decoration:none;">Categories</a></li>
             <li class="breadcrumb-item active" th:text="${categoryName}">Category</li>
         </ol>
     </nav>
@@ -114,7 +114,7 @@
         <!-- Result count -->
         <div class="text-center mb-4">
             <span class="result-count">
-                <i class="bi bi-box-seam" style="color:#E8611D;"></i>
+                <i class="bi bi-box-seam" style="color:#00B4D8;"></i>
                 <span id="resultCount" th:text="${#lists.size(products)} + ' products found'">0 products found</span>
             </span>
         </div>
@@ -122,7 +122,7 @@
         <!-- Products Grid -->
         <div class="row g-3" id="productsWrapper">
             <div th:each="product : ${products}" class="col-6 col-sm-4 col-md-3 product-item">
-                <a th:href="@{'/product/' + ${product.id}}" class="text-decoration-none">
+                <a th:href="@{'/product/' + ${@profileUrlBean.encode('' + product.id)}}" class="text-decoration-none">
                     <div class="product-card h-100">
                         <img loading="lazy" th:src="@{'/uploads/products/images/' + ${#strings.arraySplit(product.imageurls, ',')[0]}}"
                              class="product-img" alt="Product">
@@ -160,7 +160,7 @@
     </div>
 </section>
 
-<div th:replace="fragments/footer :: footer"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>

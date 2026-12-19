@@ -25,7 +25,7 @@
         .product-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
         .product-card .card:hover .product-img-wrapper img { transform: scale(1.05); }
         .product-badge { font-size: 0.7rem; letter-spacing: 0.5px; }
-        .product-price { font-size: 1rem; font-weight: 700; color: #E8611D; }
+        .product-price { font-size: 1rem; font-weight: 700; color: #00B4D8; }
         .product-name { font-size: 0.9rem; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .product-desc { font-size: 0.78rem; color: #8A8A93; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .action-btn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; padding: 0; }
@@ -51,9 +51,9 @@
 
 
     <!-- Include Desktop Sidebar -->
-    <div th:replace="fragments/userbar :: desktopSidebar(${user})"></div>
+    <div th:replace="~{fragments/userbar :: desktopSidebar(${user})}"></div>
     <!-- Include Mobile Sidebar -->
-    <div th:replace="fragments/userbar :: mobileSidebar"></div>
+    <div th:replace="~{fragments/userbar :: mobileSidebar}"></div>
 
     <main class="main-content p-3 p-md-4">
         <div class="container-fluid">
@@ -210,7 +210,7 @@
             <div class="modal-header px-4 py-3" style="background:linear-gradient(135deg,#0E0E11,#3A3A40); border-bottom:none;">
                 <div>
                     <h5 class="modal-title fw-bold mb-0" id="amendModalLabel" style="color:#fff; font-size:1.1rem;">
-                        <i class="bi bi-pencil-square me-2" style="color:#E8611D;"></i>Edit Product
+                        <i class="bi bi-pencil-square me-2" style="color:#00B4D8;"></i>Edit Product
                     </h5>
                     <p class="mb-0" style="color:rgba(255,255,255,.5); font-size:0.78rem;">Update your product details and media</p>
                 </div>
@@ -319,7 +319,7 @@
                     <!-- Progress & Actions -->
                     <div id="editProductProgress" class="mb-3" style="display:none;">
                         <div class="progress" style="height:6px; border-radius:3px;">
-                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%; background:#E8611D;"></div>
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%; background:#00B4D8;"></div>
                         </div>
                         <small class="text-muted" style="font-size:0.78rem;">Uploading and saving product...</small>
                     </div>
@@ -345,7 +345,7 @@
             <div class="modal-header px-4 py-3" style="background:linear-gradient(135deg,#0E0E11,#3A3A40); border-bottom:none;">
                 <div>
                     <h5 class="modal-title fw-bold mb-0" id="addProductModalLabel" style="color:#fff; font-size:1.1rem;">
-                        <i class="bi bi-plus-circle me-2" style="color:#E8611D;"></i>Add New Product
+                        <i class="bi bi-plus-circle me-2" style="color:#00B4D8;"></i>Add New Product
                     </h5>
                     <p class="mb-0" style="color:rgba(255,255,255,.5); font-size:0.78rem;">Fill in the details to create a new listing</p>
                 </div>
@@ -436,7 +436,7 @@
                     <!-- Progress & Actions -->
                     <div id="addProductProgress" class="mb-3" style="display:none;">
                         <div class="progress" style="height:6px; border-radius:3px;">
-                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%; background:#E8611D;"></div>
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%; background:#00B4D8;"></div>
                         </div>
                         <small class="text-muted" style="font-size:0.78rem;">Uploading and saving product...</small>
                     </div>
@@ -960,11 +960,11 @@ if (addForm) handleFormProgress(addForm, 'addProductProgress', 'addProductBtn');
             html: '<p style="font-size:0.92rem; color:#3A3A40; line-height:1.6;">Before you can add products, you need to <strong>create a store</strong> and <strong>subscribe to a plan</strong>.</p>' +
                   '<div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">' +
                     '<div style="display:flex; align-items:center; gap:12px; padding:12px; background:#F6F6F4; border-radius:10px;">' +
-                      '<div style="width:36px; height:36px; border-radius:8px; background:rgba(232,97,29,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-shop" style="color:#E8611D; font-size:1.1rem;"></i></div>' +
+                      '<div style="width:36px; height:36px; border-radius:8px; background:rgba(0,180,216,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-shop" style="color:#00B4D8; font-size:1.1rem;"></i></div>' +
                       '<div style="text-align:left;"><strong style="font-size:0.85rem;">Step 1:</strong> <span style="font-size:0.85rem; color:#3A3A40;">Create your store</span></div>' +
                     '</div>' +
                     '<div style="display:flex; align-items:center; gap:12px; padding:12px; background:#F6F6F4; border-radius:10px;">' +
-                      '<div style="width:36px; height:36px; border-radius:8px; background:rgba(15,122,78,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-credit-card" style="color:#0F7A4E; font-size:1.1rem;"></i></div>' +
+                      '<div style="width:36px; height:36px; border-radius:8px; background:rgba(0,150,199,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-credit-card" style="color:#0096C7; font-size:1.1rem;"></i></div>' +
                       '<div style="text-align:left;"><strong style="font-size:0.85rem;">Step 2:</strong> <span style="font-size:0.85rem; color:#3A3A40;">Subscribe to a plan</span></div>' +
                     '</div>' +
                     '<div style="display:flex; align-items:center; gap:12px; padding:12px; background:#F6F6F4; border-radius:10px;">' +
@@ -973,7 +973,7 @@ if (addForm) handleFormProgress(addForm, 'addProductProgress', 'addProductBtn');
                     '</div>' +
                   '</div>',
             confirmButtonText: '<i class="bi bi-arrow-left me-1"></i> Go to Dashboard',
-            confirmButtonColor: '#E8611D',
+            confirmButtonColor: '#00B4D8',
             showCancelButton: true,
             cancelButtonText: 'Later',
             cancelButtonColor: '#8A8A93',
@@ -989,11 +989,11 @@ if (addForm) handleFormProgress(addForm, 'addProductProgress', 'addProductBtn');
             title: 'Subscription Required',
             html: '<p style="font-size:0.92rem; color:#3A3A40; line-height:1.6;">Your store has been created, but you need an <strong>active subscription</strong> before you can add products.</p>' +
                   '<div style="display:flex; align-items:center; gap:12px; padding:14px; background:#F6F6F4; border-radius:10px; margin-top:12px;">' +
-                    '<div style="width:36px; height:36px; border-radius:8px; background:rgba(15,122,78,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-credit-card" style="color:#0F7A4E; font-size:1.1rem;"></i></div>' +
+                    '<div style="width:36px; height:36px; border-radius:8px; background:rgba(0,150,199,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-credit-card" style="color:#0096C7; font-size:1.1rem;"></i></div>' +
                     '<div style="text-align:left;"><span style="font-size:0.85rem; color:#3A3A40;">Choose a plan to unlock product listings and start selling.</span></div>' +
                   '</div>',
             confirmButtonText: '<i class="bi bi-credit-card me-1"></i> View Plans',
-            confirmButtonColor: '#0F7A4E',
+            confirmButtonColor: '#0096C7',
             showCancelButton: true,
             cancelButtonText: 'Later',
             cancelButtonColor: '#8A8A93',

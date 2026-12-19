@@ -8,7 +8,7 @@
 </head>
 <body>
 <!-- NAVBAR -->
-<div th:replace="fragments/navbar :: topbar"></div>
+<div th:replace="~{fragments/navbar :: topbar}"></div>
 
 <!-- HERO SECTION -->
 <section class="about-hero">
@@ -43,7 +43,7 @@
 
     <div class="row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 mt-3">
         <div class="col" th:each="product : ${products}">
-            <a th:href="@{'/product/' + ${product.id}}" class="text-decoration-none text-dark">
+            <a th:href="@{'/product/' + ${@profileUrlBean.encode('' + product.id)}}" class="text-decoration-none text-dark">
                 <div class="card h-100 shadow-sm overflow-hidden product-card">
 
                     <img loading="lazy" th:src="@{'/uploads/products/images/' + ${product.imageurl}}"
@@ -94,9 +94,9 @@
 
 /* Button emphasis on hover */
 .product-card:hover .btn {
-    background-color: #E8611D;
+    background-color: #00B4D8;
     color: #fff;
-    border-color: #E8611D;
+    border-color: #00B4D8;
 }
 
 </style>
@@ -115,12 +115,12 @@
 
     .icon-box i {
         font-size: 2rem;
-        color: #E8611D;
+        color: #00B4D8;
     }
 </style>
 
 <!-- FOOTER -->
-<div th:replace="fragments/footer :: footer"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 
 </body>

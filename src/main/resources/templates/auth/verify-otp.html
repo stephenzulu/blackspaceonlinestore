@@ -23,7 +23,7 @@
         }
         .otp-icon {
             width: 64px; height: 64px; border-radius: 16px;
-            background: rgba(232,97,29,.1); display: inline-flex;
+            background: rgba(0,180,216,.1); display: inline-flex;
             align-items: center; justify-content: center; margin-bottom: 16px;
         }
         .otp-inputs { display: flex; justify-content: center; gap: 8px; margin: 24px 0; }
@@ -35,11 +35,11 @@
             outline: none;
         }
         .otp-inputs input:focus {
-            border-color: #E8611D; box-shadow: 0 0 0 3px rgba(232,97,29,.12);
+            border-color: #00B4D8; box-shadow: 0 0 0 3px rgba(0,180,216,.12);
         }
-        .otp-inputs input.filled { border-color: #0F7A4E; background: rgba(15,122,78,.04); }
+        .otp-inputs input.filled { border-color: #0096C7; background: rgba(0,150,199,.04); }
         .btn-verify {
-            background: linear-gradient(135deg, #E8611D, #B8480F);
+            background: linear-gradient(135deg, #00B4D8, #0096C7);
             color: #fff; border: none; border-radius: 10px;
             padding: 12px; font-weight: 600; letter-spacing: 0.5px;
             transition: opacity .2s, transform .2s;
@@ -50,8 +50,8 @@
             color: #8A8A93; font-size: 0.85rem; text-decoration: none;
             transition: color .2s;
         }
-        .resend-link:hover { color: #E8611D; }
-        .timer { color: #E8611D; font-weight: 600; font-size: 0.85rem; }
+        .resend-link:hover { color: #00B4D8; }
+        .timer { color: #00B4D8; font-weight: 600; font-size: 0.85rem; }
 
         @media (max-width: 480px) {
             .otp-card { margin: 16px; padding: 24px 20px; }
@@ -65,7 +65,7 @@
     <a th:href="@{/login}" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close"></a>
 
     <div class="otp-icon">
-        <i class="bi bi-shield-lock" style="font-size:1.8rem; color:#E8611D;"></i>
+        <i class="bi bi-shield-lock" style="font-size:1.8rem; color:#00B4D8;"></i>
     </div>
 
     <h4 class="fw-bold mb-1">Verify Your Identity</h4>

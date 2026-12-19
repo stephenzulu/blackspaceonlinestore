@@ -14,12 +14,22 @@ import com.example.blackspace.Service.Reel.ReelService;
 import com.example.blackspace.Service.Store.StoreService;
 import com.example.blackspace.Service.Subscription.SubscriptionService;
 import com.example.blackspace.Service.User.UserService;
+import com.example.blackspace.Config.FileUploadUtil;
 import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -56,11 +66,9 @@ public class DashboardController {
 
 
 
-    // Display profile by username
     @GetMapping("/help")
-    public String help( Model model) {
-        return "help"; // managedashboard.html
-
+    public String help() {
+        return "redirect:/about";
     }
         // Display profile by username
     @GetMapping("/admin/dashboard")
@@ -214,7 +222,54 @@ public class DashboardController {
         return "users/dashboard";
     }
 
+    @PostMapping("/account/profile/update")
+    public String updateProfile(@RequestParam(value = "profileImage", required = false) MultipartFile profileImage,
+                                @RequestParam(value = "bio", required = false) String bio,
+                                @RequestParam(value = "town", required = false) String town,
+                                @RequestParam(value = "country", required = false) String country,
+                                HttpSession session, RedirectAttributes redirectAttributes) {
 
+        String username = (String) session.getAttribute("LOGGED_IN_USERNAME");
+        User user = userService.findByUsername(username);
+        if (user == null) {
+            redirectAttributes.addFlashAttribute("error", "User not found.");
+            return "redirect:/account/dashboard";
+        }
+
+        // Handle profile picture upload
+        if (profileImage != null && !profileImage.isEmpty()) {
+            try {
+                FileUploadUtil.validateImage(profileImage);
+                String originalFilename = profileImage.getOriginalFilename();
+                String extension = "";
+                if (originalFilename != null && originalFilename.contains(".")) {
+                    extension = originalFilename.substring(originalFilename.lastIndexOf("."));
+                }
+                String filename = FileUploadUtil.sanitizeFilename(originalFilename, extension);
+
+                Path uploadDir = Paths.get("uploads/profiles");
+                Files.createDirectories(uploadDir);
+                Path filePath = uploadDir.resolve(filename);
+                profileImage.transferTo(filePath.toFile());
+
+                user.setProfilePicture(filename);
+            } catch (IllegalArgumentException e) {
+                redirectAttributes.addFlashAttribute("error", e.getMessage());
+                return "redirect:/account/dashboard";
+            } catch (IOException e) {
+                redirectAttributes.addFlashAttribute("error", "Failed to upload image.");
+                return "redirect:/account/dashboard";
+            }
+        }
+
+        if (bio != null) user.setBio(bio.length() > 500 ? bio.substring(0, 500) : bio);
+        if (town != null) user.setTown(town.length() > 100 ? town.substring(0, 100) : town);
+        if (country != null) user.setCountry(country.length() > 100 ? country.substring(0, 100) : country);
+
+        userService.saveUser(user);
+        redirectAttributes.addFlashAttribute("success", "Profile updated successfully!");
+        return "redirect:/account/dashboard";
+    }
 
 }
 

@@ -14,8 +14,8 @@
     transition: border-color .2s, box-shadow .2s;
 }
 .bs-search-bar:focus-within {
-    border-color: #E8611D;
-    box-shadow: 0 4px 20px rgba(232,97,29,.12);
+    border-color: #00B4D8;
+    box-shadow: 0 4px 20px rgba(0,180,216,.12);
 }
 .bs-search-bar input {
     flex: 1; border: none; outline: none; background: none;
@@ -38,7 +38,7 @@
 .bs-search-hint {
     text-align: center; margin-top: 10px; font-size: 0.78rem; color: #8A8A93;
 }
-.bs-search-hint i { color: #E8611D; }
+.bs-search-hint i { color: #00B4D8; }
 
 /* Suggestions dropdown */
 .bs-suggestions {
@@ -59,7 +59,7 @@
     margin-right: 12px; flex-shrink: 0; background: #F6F6F4;
 }
 .bs-suggestions .s-name { font-weight: 500; font-size: 0.88rem; }
-.bs-suggestions .s-price { font-size: 0.8rem; color: #E8611D; font-weight: 600; }
+.bs-suggestions .s-price { font-size: 0.8rem; color: #00B4D8; font-weight: 600; }
 .bs-suggestions .s-empty {
     padding: 16px; text-align: center; color: #B0B0B8; font-size: 0.88rem;
 }
@@ -96,7 +96,7 @@ body.dark-mode .bs-search-hint { color: #666; }
             <div id="bsSuggestions" class="bs-suggestions"></div>
             <p class="bs-search-hint">
                 <i class="bi bi-robot me-1"></i> Try our AI assistant — click the
-                <i class="bi bi-robot" style="color:#E8611D;"></i> button for voice &amp; image search
+                <i class="bi bi-robot" style="color:#00B4D8;"></i> button for voice &amp; image search
             </p>
         </div>
     </div>
@@ -157,7 +157,7 @@ body.dark-mode .bs-search-hint { color: #666; }
     box-shadow: 0 2px 12px rgba(0,0,0,.05);
     transition: border-color .2s, box-shadow .2s;
 }
-.bs-search-bar:focus-within { border-color: #1D9E63; box-shadow: 0 4px 20px rgba(29,158,99,.12); }
+.bs-search-bar:focus-within { border-color: #00B4D8; box-shadow: 0 4px 20px rgba(0,180,216,.12); }
 .bs-search-bar input {
     flex: 1; border: none; outline: none; background: none;
     font-size: 0.95rem; padding: 10px 0; color: #3A3A40; min-width: 0;
@@ -175,7 +175,7 @@ body.dark-mode .bs-search-hint { color: #666; }
     transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14,14,17,.25);
 }
 .bs-search-hint { text-align: center; margin-top: 10px; font-size: 0.78rem; color: #8A8A93; }
-.bs-search-hint i { color: #1D9E63; }
+.bs-search-hint i { color: #00B4D8; }
 .bs-suggestions {
     position: absolute; top: calc(100% + 4px); left: 0; right: 0;
     background: #fff; border: 1px solid #E7E7EA; border-radius: 14px;
@@ -225,7 +225,7 @@ body.dark-mode .bs-suggestions a:hover { background: #333; }
             <p class="bs-search-hint">
                 <i class="bi bi-shop me-1"></i> Discover trusted local stores
                 <span th:if="${q != null and !q.isEmpty()}">
-                    &mdash; <a th:href="@{/stores}" style="color:#1D9E63; text-decoration:none;">Clear search</a>
+                    &mdash; <a th:href="@{/stores}" style="color:#00B4D8; text-decoration:none;">Clear search</a>
                 </span>
             </p>
         </div>

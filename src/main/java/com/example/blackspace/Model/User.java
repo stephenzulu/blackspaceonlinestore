@@ -83,6 +83,7 @@ public class User {
     @Column(name = "profilePicture")
     private String profilePicture;
 
+    @Size(max = 500, message = "Bio must be less than 500 characters")
     @Column(name = "bio", columnDefinition = "TEXT")
     private String bio;
 

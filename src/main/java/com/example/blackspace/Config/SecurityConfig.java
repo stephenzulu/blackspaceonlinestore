@@ -62,11 +62,12 @@ public class SecurityConfig {
                                 "/api/pesapal/pay/**",
                                 "/callback/**",
                                 "/jobs/**",
-                                "/users/**"
+                                "/users/**",
+                                "/community/**"
                         ).permitAll()
 
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/account/**").hasAnyRole("SELLER")
+                        .requestMatchers("/account/**").hasAnyRole("SELLER", "ADMIN")
 
                         .anyRequest().authenticated()
                 )

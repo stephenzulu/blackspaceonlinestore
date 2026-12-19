@@ -67,7 +67,7 @@
         .hero-section .hero-stats .stat-number {
             font-size: 1.8rem;
             font-weight: 700;
-            color: #E8611D;
+            color: #00B4D8;
         }
 
         .hero-section .hero-stats .stat-label {
@@ -92,7 +92,7 @@
 
         .search-bar .btn-search {
             border-radius: 0 50px 50px 0;
-            background-color: #E8611D;
+            background-color: #00B4D8;
             color: #fff;
             padding: 0.75rem 1.5rem;
             border: none;
@@ -127,7 +127,7 @@
         }
 
         .job-card .company-name {
-            color: #E8611D;
+            color: #00B4D8;
             font-weight: 600;
             font-size: 0.95rem;
         }
@@ -156,7 +156,7 @@
 
         .badge-job-type {
             background-color: rgba(232, 97, 29, 0.1);
-            color: #E8611D;
+            color: #00B4D8;
             font-weight: 600;
             font-size: 0.8rem;
             padding: 0.35em 0.75em;
@@ -174,7 +174,7 @@
         }
 
         .btn-view-details:hover {
-            background-color: #E8611D;
+            background-color: #00B4D8;
             color: #fff;
         }
 
@@ -206,12 +206,12 @@
 <body>
 
 <!-- Navbar -->
-<div th:replace="fragments/navbar :: topbar"></div>
+<div th:replace="~{fragments/navbar :: topbar}"></div>
 
 <!-- Hero Section -->
 <section class="hero-section">
     <div class="container text-center">
-        <i class="bi bi-briefcase-fill" style="font-size:2.5rem; color:#E8611D; margin-bottom:0.5rem; display:block;"></i>
+        <i class="bi bi-briefcase-fill" style="font-size:2.5rem; color:#00B4D8; margin-bottom:0.5rem; display:block;"></i>
         <h1>Career Opportunities</h1>
         <p class="hero-subtitle mb-4">Discover your next career move. Browse open positions and find the role that fits you.</p>
 
@@ -265,13 +265,13 @@
     <div class="card shadow-sm" style="border:none;border-radius:16px;overflow:hidden;">
         <div class="card-body p-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3" style="background:#fff;">
             <div>
-                <h5 class="mb-1" style="font-size:1rem;font-weight:600;color:#0E0E11;"><i class="bi bi-bell me-2" style="color:#E8611D;"></i>Job Alerts</h5>
+                <h5 class="mb-1" style="font-size:1rem;font-weight:600;color:#0E0E11;"><i class="bi bi-bell me-2" style="color:#00B4D8;"></i>Job Alerts</h5>
                 <p class="mb-0" style="font-size:0.85rem;color:#8A8A93;">Get notified when new jobs are posted. You can unsubscribe anytime.</p>
             </div>
             <form th:action="@{/jobs/subscribe}" method="post" class="d-flex gap-2" style="min-width:320px;">
                 <input type="email" name="email" class="form-control" placeholder="Enter your email" required
                        style="border-radius:10px;border:1px solid #E7E7EA;background:#F6F6F4;color:#3A3A40;font-size:0.9rem;">
-                <button type="submit" class="btn" style="background:#E8611D;color:#fff;border-radius:10px;white-space:nowrap;font-size:0.9rem;font-weight:600;padding:8px 20px;">
+                <button type="submit" class="btn" style="background:#00B4D8;color:#fff;border-radius:10px;white-space:nowrap;font-size:0.9rem;font-weight:600;padding:8px 20px;">
                     Subscribe
                 </button>
             </form>
@@ -337,7 +337,7 @@
 </div>
 
 <!-- Footer -->
-<div th:replace="fragments/footer :: footer"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

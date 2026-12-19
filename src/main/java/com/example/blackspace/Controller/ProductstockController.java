@@ -1,6 +1,7 @@
 package com.example.blackspace.Controller;
 
 
+import com.example.blackspace.Config.ProfileUrlUtil;
 import com.example.blackspace.MemberStoreSubscription.StoreSubscriptionEmailService;
 import com.example.blackspace.Model.Category;
 import com.example.blackspace.Model.Payment;
@@ -588,8 +589,13 @@ public String users(Model model, Principal principal,HttpSession session) {
 
     // VIEW SINGLE PRODUCT
     // =========================
-    @GetMapping("/product/{id}")
-    public String viewProduct(@PathVariable Long id, Model model, HttpSession session, HttpServletRequest request) {
+    @GetMapping("/product/{encodedId}")
+    public String viewProduct(@PathVariable String encodedId, Model model, HttpSession session, HttpServletRequest request) {
+
+        String decoded = ProfileUrlUtil.decode(encodedId);
+        Long id;
+        try { id = Long.valueOf(decoded); }
+        catch (NumberFormatException e) { return "redirect:/"; }
 
         Productstock product = productstockService.findById(id);
         if (product == null) {
@@ -645,11 +651,12 @@ public String users(Model model, Principal principal,HttpSession session) {
 
 
 
-    @PostMapping("/product/{id}/rate")
+    @PostMapping("/product/{encodedId}/rate")
     @ResponseBody
     public ResponseEntity<?> rateProduct(
-            @PathVariable Long id,
+            @PathVariable String encodedId,
             @RequestParam int stars) {
+        Long id = Long.valueOf(ProfileUrlUtil.decode(encodedId));
 
         if (stars < 1 || stars > 5) {
             return ResponseEntity.badRequest().body("Invalid rating");
@@ -723,9 +730,10 @@ public String users(Model model, Principal principal,HttpSession session) {
 
 
 
-    @PostMapping("/product/{id}/like")
+    @PostMapping("/product/{encodedId}/like")
     @ResponseBody
-    public Map<String, Integer> likeProduct(@PathVariable Long id, HttpSession session) {
+    public Map<String, Integer> likeProduct(@PathVariable String encodedId, HttpSession session) {
+        Long id = Long.valueOf(ProfileUrlUtil.decode(encodedId));
 
         Productstock product = productstockService.findById(id);
         if (product == null) {
@@ -759,9 +767,10 @@ public String users(Model model, Principal principal,HttpSession session) {
     }
 
 
-    @PostMapping("/product/{id}/dislike")
+    @PostMapping("/product/{encodedId}/dislike")
     @ResponseBody
-    public Map<String, Integer> dislikeProduct(@PathVariable Long id, HttpSession session) {
+    public Map<String, Integer> dislikeProduct(@PathVariable String encodedId, HttpSession session) {
+        Long id = Long.valueOf(ProfileUrlUtil.decode(encodedId));
 
         Productstock product = productstockService.findById(id);
         if (product == null) {

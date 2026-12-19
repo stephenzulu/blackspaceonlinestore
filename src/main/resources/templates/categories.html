@@ -10,11 +10,6 @@
 
     <style>
         body { background: #F6F6F4; }
-        .page-hero {
-            background: #F6F6F4; padding: 24px 0 16px;
-        }
-        .page-hero h1 { font-weight: 700; font-size: 1.5rem; color: #0E0E11; margin: 0; }
-        .page-hero p.lead { color: #8A8A93 !important; font-size: 0.88rem; margin: 4px 0 0; }
         .section-title { font-weight: 700; font-size: 1.4rem; margin-bottom: 8px; }
         .section-subtitle { color: #8A8A93; font-size: 0.9rem; margin-bottom: 32px; }
         .cat-card {
@@ -34,36 +29,21 @@
             text-align: center; border-top: 1px solid #F0F0F0;
         }
         @media (max-width: 576px) {
-            .page-hero { padding: 28px 0 20px; }
-            .page-hero h1 { font-size: 1.6rem; }
             .cat-card .cat-img { height: 110px; }
         }
     </style>
 </head>
 <body>
 
-<div th:replace="fragments/navbar :: topbar"></div>
+<div th:replace="~{fragments/navbar :: topbar}"></div>
 
-<!-- Hero -->
-<section class="page-hero">
-    <div class="container">
-        <div class="d-flex align-items-center gap-3">
-            <div class="d-inline-flex align-items-center justify-content-center" style="width:44px; height:44px; border-radius:12px; background:rgba(168,85,247,.12); flex-shrink:0;">
-                <i class="bi bi-grid-3x3-gap-fill" style="font-size:1.2rem; color:#A855F7;"></i>
-            </div>
-            <div>
-                <h1>All Categories</h1>
-                <p class="lead mb-0">Browse products by category</p>
-            </div>
-        </div>
-    </div>
-</section>
+<div th:replace="~{fragments/pagebanner :: banner(pageName='Categories', pageSubtitle='Browse products by category', pageIcon='bi-grid-3x3-gap-fill')}"></div>
 
 <!-- Breadcrumb -->
 <div class="container mt-3">
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb bg-white p-2 px-3 rounded-3 shadow-sm small mb-0">
-            <li class="breadcrumb-item"><a th:href="@{/}" style="color:#E8611D; text-decoration:none;"><i class="bi bi-house-door-fill"></i></a></li>
+            <li class="breadcrumb-item"><a th:href="@{/}" style="color:#00B4D8; text-decoration:none;"><i class="bi bi-house-door-fill"></i></a></li>
             <li class="breadcrumb-item active">Categories</li>
         </ol>
     </nav>
@@ -94,6 +74,6 @@
     </div>
 </section>
 
-<div th:replace="fragments/footer :: footer"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 </html>

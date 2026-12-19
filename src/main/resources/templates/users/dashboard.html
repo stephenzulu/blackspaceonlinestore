@@ -67,7 +67,7 @@
         .info-value { font-size: 0.9rem; font-weight: 500; color: #3A3A40; margin-top: 2px; }
 
         /* Subscription */
-        .sub-active { border-left: 4px solid #0F7A4E; }
+        .sub-active { border-left: 4px solid #0096C7; }
         .sub-inactive { border-left: 4px solid #C33636; }
         .sub-badge { font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; letter-spacing: 0.3px; }
 
@@ -98,8 +98,8 @@
             background: #fff; border: 1px solid #E7E7EA; transition: all 0.2s;
             text-align: center;
         }
-        .quick-action:hover { border-color: #E8611D; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(232,97,29,.1); }
-        .quick-action i { font-size: 1.4rem; color: #E8611D; margin-bottom: 6px; }
+        .quick-action:hover { border-color: #00B4D8; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,180,216,.1); }
+        .quick-action i { font-size: 1.4rem; color: #00B4D8; margin-bottom: 6px; }
         .quick-action span { font-size: 0.78rem; font-weight: 500; color: #3A3A40; }
 
         /* Empty store */
@@ -114,7 +114,7 @@
             border: 2px dashed #E7E7EA; border-radius: 12px; background: #FAFAFA;
             padding: 16px; text-align: center; cursor: pointer; transition: border-color 0.2s;
         }
-        .upload-area:hover { border-color: #E8611D; }
+        .upload-area:hover { border-color: #00B4D8; }
 
         @media (max-width: 576px) {
             .stat-card .stat-value { font-size: 1.4rem; }
@@ -159,8 +159,8 @@
 <div class="d-flex">
 
     <!-- Include Sidebars -->
-    <div th:replace="fragments/userbar :: desktopSidebar(${user})"></div>
-    <div th:replace="fragments/userbar :: mobileSidebar"></div>
+    <div th:replace="~{fragments/userbar :: desktopSidebar(${user})}"></div>
+    <div th:replace="~{fragments/userbar :: mobileSidebar}"></div>
 
     <!-- Main Content -->
     <main class="main-content p-3 p-md-4">
@@ -191,7 +191,7 @@
             <!-- Stat Cards -->
             <div class="row g-3 mb-4">
                 <div class="col-6 col-md-4">
-                    <div class="stat-card" style="background: linear-gradient(135deg, #E8611D, #B8480F);">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #00B4D8, #0096C7);">
                         <div class="d-flex justify-content-between align-items-start">
                             <div>
                                 <div class="stat-value" th:text="${productuserChart}">0</div>
@@ -218,7 +218,7 @@
                             <div>
                                 <div class="stat-value">
                                     <span class="sub-badge"
-                                          th:style="${subscriptionActive} ? 'background:rgba(15,122,78,.2); color:#0F7A4E;' : 'background:rgba(195,54,54,.2); color:#C33636;'"
+                                          th:style="${subscriptionActive} ? 'background:rgba(0,150,199,.2); color:#0096C7;' : 'background:rgba(195,54,54,.2); color:#C33636;'"
                                           th:text="${subscriptionActive} ? 'Active' : 'Inactive'"></span>
                                 </div>
                                 <div class="stat-label">Subscription</div>
@@ -278,20 +278,20 @@
             <!-- Users List -->
             <div th:if="${!#lists.isEmpty(recentUsers)}" class="dash-card p-3 mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h6 class="mb-0" style="font-weight:600;"><i class="bi bi-people me-2" style="color:#E8611D;"></i>Community</h6>
-                    <a th:href="@{/users}" class="btn btn-sm" style="background:#0E0E11; color:#fff; border-radius:8px; font-size:0.78rem;">View All</a>
+                    <h6 class="mb-0" style="font-weight:600;"><i class="bi bi-people me-2" style="color:#00B4D8;"></i>Community</h6>
+                    <a th:href="@{/community}" class="btn btn-sm" style="background:#0E0E11; color:#fff; border-radius:8px; font-size:0.78rem;">View All</a>
                 </div>
                 <div class="row g-2">
                     <div th:each="u : ${recentUsers}" class="col-6 col-md-4 col-lg-3">
-                        <a th:href="@{'/users/' + ${u.username}}" class="text-decoration-none">
+                        <a th:href="@{'/community/' + ${@profileUrlBean.encode(u.username)}}" class="text-decoration-none">
                             <div class="text-center p-2" style="border-radius:12px; background:#FAFAFA; transition:all 0.2s;"
                                  onmouseover="this.style.background='#F0F0F0'; this.style.transform='translateY(-2px)'"
                                  onmouseout="this.style.background='#FAFAFA'; this.style.transform='none'">
                                 <img th:if="${u.profilePicture != null}" th:src="@{'/uploads/profiles/' + ${u.profilePicture}}"
-                                     class="rounded-circle" style="width:48px; height:48px; object-fit:cover; border:2px solid #E8611D;" alt="User">
+                                     class="rounded-circle" style="width:48px; height:48px; object-fit:cover; border:2px solid #00B4D8;" alt="User">
                                 <div th:unless="${u.profilePicture != null}"
                                      class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
-                                     style="width:48px; height:48px; background:linear-gradient(135deg,#E8611D,#F2B705);">
+                                     style="width:48px; height:48px; background:linear-gradient(135deg,#00B4D8,#90E0EF);">
                                     <i class="bi bi-person-fill text-white"></i>
                                 </div>
                                 <div class="mt-1 text-truncate" style="font-size:0.78rem; font-weight:600; color:#0E0E11;"
@@ -330,7 +330,7 @@
                                         <div>
                                             <h6 class="mb-0 text-white fw-bold" th:text="${store.name}">Store</h6>
                                             <span class="sub-badge mt-1 d-inline-block"
-                                                  th:style="${store.active} ? 'background:rgba(15,122,78,.25); color:#1D9E63;' : 'background:rgba(195,54,54,.25); color:#e06060;'"
+                                                  th:style="${store.active} ? 'background:rgba(0,150,199,.25); color:#00B4D8;' : 'background:rgba(195,54,54,.25); color:#e06060;'"
                                                   th:text="${store.active} ? 'Active' : 'Inactive'"></span>
                                         </div>
                                     </div>
@@ -351,7 +351,7 @@
                                             <i class="bi bi-whatsapp text-success"></i>
                                             <a th:if="${store.whatsappNumber != null}"
                                                th:href="'https://wa.me/' + ${store.whatsappNumber}"
-                                               target="_blank" th:text="${store.whatsappNumber}" style="color:#0F7A4E; text-decoration:none;"></a>
+                                               target="_blank" th:text="${store.whatsappNumber}" style="color:#0096C7; text-decoration:none;"></a>
                                             <span th:if="${store.whatsappNumber == null}" class="text-muted">N/A</span>
                                         </div>
                                     </div>
@@ -394,7 +394,7 @@
                         <div class="card-body p-3 p-md-4">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h6 class="fw-bold mb-0" style="font-size:0.95rem;">
-                                    <i class="bi bi-bar-chart-fill me-2" style="color:#E8611D;"></i>Products by Category
+                                    <i class="bi bi-bar-chart-fill me-2" style="color:#00B4D8;"></i>Products by Category
                                 </h6>
                                 <a th:href="@{/account/products}" class="text-muted" style="font-size:0.78rem; text-decoration:none;">View All <i class="bi bi-arrow-right"></i></a>
                             </div>
@@ -406,12 +406,29 @@
                 <!-- Right Column -->
                 <div class="col-lg-5">
 
+                    <!-- Flash Messages -->
+                    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="bi bi-check-circle me-1"></i> <span th:text="${success}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-circle me-1"></i> <span th:text="${error}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
                     <!-- Profile Card -->
                     <div class="dash-card mb-4" style="overflow:hidden;">
                         <div class="profile-header">
                             <div class="d-flex align-items-center gap-3">
-                                <img loading="lazy" src="/store/logo/logo.jpeg" class="profile-avatar" alt="Profile">
-                                <div>
+                                <div class="position-relative">
+                                    <img th:if="${user.profilePicture != null}" th:src="@{'/uploads/profiles/' + ${user.profilePicture}}"
+                                         class="profile-avatar" alt="Profile">
+                                    <div th:unless="${user.profilePicture != null}" class="profile-avatar d-flex align-items-center justify-content-center"
+                                         style="background:linear-gradient(135deg,#00B4D8,#90E0EF);">
+                                        <i class="bi bi-person-fill text-white" style="font-size:1.6rem;"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
                                     <h5 class="mb-1 text-white fw-bold" style="font-size:1.1rem;" th:text="${user.firstName + ' ' + user.lastName}">User</h5>
                                     <div class="d-flex align-items-center gap-2">
                                         <span style="color:rgba(255,255,255,.6); font-size:0.8rem;">
@@ -419,10 +436,15 @@
                                             <span th:text="${user.role}">SELLER</span>
                                         </span>
                                         <span class="sub-badge"
-                                              th:style="${user.enabled} ? 'background:rgba(15,122,78,.25); color:#1D9E63;' : 'background:rgba(195,54,54,.25); color:#e06060;'"
+                                              th:style="${user.enabled} ? 'background:rgba(0,150,199,.25); color:#00B4D8;' : 'background:rgba(195,54,54,.25); color:#e06060;'"
                                               th:text="${user.enabled} ? 'Active' : 'Inactive'"></span>
                                     </div>
+                                    <p th:if="${user.bio != null}" class="mb-0 mt-1" style="color:rgba(255,255,255,.7); font-size:0.78rem;" th:text="${user.bio}"></p>
                                 </div>
+                                <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#editProfileModal"
+                                        style="background:rgba(255,255,255,.15); color:#fff; border:none; border-radius:8px; font-size:0.78rem; backdrop-filter:blur(4px);">
+                                    <i class="bi bi-pencil me-1"></i>Edit
+                                </button>
                             </div>
                         </div>
                         <div class="card-body px-4 py-3">
@@ -439,8 +461,8 @@
                                 <div class="info-value" th:text="${user.phoneNumber ?: 'Not set'}"></div>
                             </div>
                             <div class="info-item">
-                                <div class="info-label"><i class="bi bi-geo-alt me-1"></i>Address</div>
-                                <div class="info-value" th:text="${user.address ?: 'Not set'}"></div>
+                                <div class="info-label"><i class="bi bi-geo-alt me-1"></i>Location</div>
+                                <div class="info-value" th:text="${(user.town != null ? user.town : '') + (user.town != null and user.country != null ? ', ' : '') + (user.country != null ? user.country : 'Not set')}"></div>
                             </div>
                         </div>
                     </div>
@@ -451,7 +473,7 @@
                         <div class="card-body p-3 p-md-4">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h6 class="fw-bold mb-0" style="font-size:0.95rem;">
-                                    <i class="bi bi-credit-card me-2" style="color:#E8611D;"></i>Subscription
+                                    <i class="bi bi-credit-card me-2" style="color:#00B4D8;"></i>Subscription
                                 </h6>
                                 <a th:href="@{/account/subscription}" class="btn btn-sm btn-outline-primary" style="border-radius:8px; font-size:0.78rem;">
                                     <span th:text="${subscriptionActive} ? 'Upgrade' : 'Subscribe'">Manage</span>
@@ -512,7 +534,7 @@
                             <div class="modal-header px-4 py-3" style="background:linear-gradient(135deg,#0E0E11,#3A3A40); border-bottom:none;">
                                 <div>
                                     <h5 class="modal-title fw-bold mb-0" style="color:#fff; font-size:1.1rem;">
-                                        <i class="bi bi-pencil me-2" style="color:#E8611D;"></i>Edit Store
+                                        <i class="bi bi-pencil me-2" style="color:#00B4D8;"></i>Edit Store
                                     </h5>
                                     <p class="mb-0" style="color:rgba(255,255,255,.5); font-size:0.78rem;">Update your store details and media</p>
                                 </div>
@@ -599,7 +621,7 @@
                                 <!-- Progress & Actions -->
                                 <div id="updateStoreProgress" class="mt-3" style="display:none;">
                                     <div class="progress" style="height:6px; border-radius:3px;">
-                                        <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%; background:#E8611D;"></div>
+                                        <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%; background:#00B4D8;"></div>
                                     </div>
                                     <small class="text-muted" style="font-size:0.78rem;">Uploading and updating store...</small>
                                 </div>
@@ -622,7 +644,7 @@
                         <div class="modal-header px-4 py-3" style="background:linear-gradient(135deg,#0E0E11,#3A3A40); border-bottom:none;">
                             <div>
                                 <h5 class="modal-title fw-bold mb-0" style="color:#fff; font-size:1.1rem;">
-                                    <i class="bi bi-plus-circle me-2" style="color:#E8611D;"></i>Create Store
+                                    <i class="bi bi-plus-circle me-2" style="color:#00B4D8;"></i>Create Store
                                 </h5>
                                 <p class="mb-0" style="color:rgba(255,255,255,.5); font-size:0.78rem;">Set up your store to start selling</p>
                             </div>
@@ -670,7 +692,7 @@
                                         </h6>
                                         <div class="row g-3">
                                             <div class="col-md-6">
-                                                <label class="form-label fw-medium" style="font-size:0.85rem;">Store Logo <span style="color:#E8611D;">*</span></label>
+                                                <label class="form-label fw-medium" style="font-size:0.85rem;">Store Logo <span style="color:#00B4D8;">*</span></label>
                                                 <div class="upload-area" onclick="this.querySelector('input').click()">
                                                     <i class="bi bi-image" style="font-size:1.3rem; color:#8A8A93;"></i>
                                                     <p class="mb-0 mt-1" style="font-size:0.78rem; color:#8A8A93;">Click to upload logo</p>
@@ -679,7 +701,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
-                                                <label class="form-label fw-medium" style="font-size:0.85rem;">Store Banner <span style="color:#E8611D;">*</span></label>
+                                                <label class="form-label fw-medium" style="font-size:0.85rem;">Store Banner <span style="color:#00B4D8;">*</span></label>
                                                 <div class="upload-area" onclick="this.querySelector('input').click()">
                                                     <i class="bi bi-card-image" style="font-size:1.3rem; color:#8A8A93;"></i>
                                                     <p class="mb-0 mt-1" style="font-size:0.78rem; color:#8A8A93;">Click to upload banner</p>
@@ -694,7 +716,7 @@
                                 <!-- Progress & Actions -->
                                 <div id="createStoreProgress" class="mt-3" style="display:none;">
                                     <div class="progress" style="height:6px; border-radius:3px;">
-                                        <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%; background:#0F7A4E;"></div>
+                                        <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%; background:#0096C7;"></div>
                                     </div>
                                     <small class="text-muted" style="font-size:0.78rem;">Uploading and saving store...</small>
                                 </div>
@@ -724,7 +746,7 @@
                         datasets: [{
                             label: 'Products',
                             data: values,
-                            backgroundColor: 'rgba(232,97,29,.75)',
+                            backgroundColor: 'rgba(0,180,216,.75)',
                             borderRadius: 8,
                             borderSkipped: false,
                             barThickness: 32,
@@ -800,11 +822,11 @@ if (updateForm) handleFormProgress(updateForm, 'updateStoreProgress', 'updateSto
             html: '<p style="font-size:0.92rem; color:#3A3A40; line-height:1.6;">Before you can add products, you need to <strong>create a store</strong> and <strong>subscribe to a plan</strong>.</p>' +
                   '<div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">' +
                     '<div style="display:flex; align-items:center; gap:12px; padding:12px; background:#F6F6F4; border-radius:10px;">' +
-                      '<div style="width:36px; height:36px; border-radius:8px; background:rgba(232,97,29,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-shop" style="color:#E8611D; font-size:1.1rem;"></i></div>' +
+                      '<div style="width:36px; height:36px; border-radius:8px; background:rgba(0,180,216,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-shop" style="color:#00B4D8; font-size:1.1rem;"></i></div>' +
                       '<div style="text-align:left;"><strong style="font-size:0.85rem;">Step 1:</strong> <span style="font-size:0.85rem; color:#3A3A40;">Create your store</span></div>' +
                     '</div>' +
                     '<div style="display:flex; align-items:center; gap:12px; padding:12px; background:#F6F6F4; border-radius:10px;">' +
-                      '<div style="width:36px; height:36px; border-radius:8px; background:rgba(15,122,78,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-credit-card" style="color:#0F7A4E; font-size:1.1rem;"></i></div>' +
+                      '<div style="width:36px; height:36px; border-radius:8px; background:rgba(0,150,199,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-credit-card" style="color:#0096C7; font-size:1.1rem;"></i></div>' +
                       '<div style="text-align:left;"><strong style="font-size:0.85rem;">Step 2:</strong> <span style="font-size:0.85rem; color:#3A3A40;">Subscribe to a plan</span></div>' +
                     '</div>' +
                     '<div style="display:flex; align-items:center; gap:12px; padding:12px; background:#F6F6F4; border-radius:10px;">' +
@@ -813,7 +835,7 @@ if (updateForm) handleFormProgress(updateForm, 'updateStoreProgress', 'updateSto
                     '</div>' +
                   '</div>',
             confirmButtonText: '<i class="bi bi-plus-circle me-1"></i> Create Store',
-            confirmButtonColor: '#E8611D',
+            confirmButtonColor: '#00B4D8',
             showCancelButton: true,
             cancelButtonText: 'Later',
             cancelButtonColor: '#8A8A93',
@@ -830,11 +852,11 @@ if (updateForm) handleFormProgress(updateForm, 'updateStoreProgress', 'updateSto
             title: 'Subscription Required',
             html: '<p style="font-size:0.92rem; color:#3A3A40; line-height:1.6;">Your store has been created, but you need an <strong>active subscription</strong> before you can add products.</p>' +
                   '<div style="display:flex; align-items:center; gap:12px; padding:14px; background:#F6F6F4; border-radius:10px; margin-top:12px;">' +
-                    '<div style="width:36px; height:36px; border-radius:8px; background:rgba(15,122,78,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-credit-card" style="color:#0F7A4E; font-size:1.1rem;"></i></div>' +
+                    '<div style="width:36px; height:36px; border-radius:8px; background:rgba(0,150,199,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-credit-card" style="color:#0096C7; font-size:1.1rem;"></i></div>' +
                     '<div style="text-align:left;"><span style="font-size:0.85rem; color:#3A3A40;">Choose a plan to unlock product listings and start selling.</span></div>' +
                   '</div>',
             confirmButtonText: '<i class="bi bi-credit-card me-1"></i> View Plans',
-            confirmButtonColor: '#0F7A4E',
+            confirmButtonColor: '#0096C7',
             showCancelButton: true,
             cancelButtonText: 'Later',
             cancelButtonColor: '#8A8A93',
@@ -847,6 +869,72 @@ if (updateForm) handleFormProgress(updateForm, 'updateStoreProgress', 'updateSto
     }
 })();
 </script>
+
+<!-- Edit Profile Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0" style="border-radius:16px; overflow:hidden;">
+            <div class="modal-header" style="background:linear-gradient(135deg,#0E0E11,#3A3A40); border-bottom:none;">
+                <div>
+                    <h5 class="modal-title fw-bold" style="color:#fff;">
+                        <i class="bi bi-person-circle me-2"></i>Edit Profile
+                    </h5>
+                    <p style="color:rgba(255,255,255,.5); font-size:0.78rem; margin:0;">Update your profile picture and details</p>
+                </div>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form th:action="@{/account/profile/update}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <div class="modal-body p-4" style="background:#F6F6F4;">
+                    <div class="card border-0 p-3" style="border-radius:12px;">
+                        <!-- Profile Picture -->
+                        <div class="text-center mb-3">
+                            <img th:if="${user.profilePicture != null}" th:src="@{'/uploads/profiles/' + ${user.profilePicture}}"
+                                 class="rounded-circle mb-2" style="width:80px; height:80px; object-fit:cover; border:3px solid #00B4D8;" alt="Current">
+                            <div th:unless="${user.profilePicture != null}"
+                                 class="rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center"
+                                 style="width:80px; height:80px; background:linear-gradient(135deg,#00B4D8,#90E0EF);">
+                                <i class="bi bi-person-fill text-white" style="font-size:2rem;"></i>
+                            </div>
+                            <div>
+                                <label for="profileImageInput" class="btn btn-sm" style="background:#0E0E11; color:#fff; border-radius:8px; font-size:0.78rem; cursor:pointer;">
+                                    <i class="bi bi-camera me-1"></i>Change Photo
+                                </label>
+                                <input type="file" id="profileImageInput" name="profileImage" accept="image/*" class="d-none"
+                                       onchange="document.getElementById('profileFileName').textContent = this.files[0]?.name || ''">
+                                <div id="profileFileName" class="text-muted mt-1" style="font-size:0.72rem;"></div>
+                            </div>
+                        </div>
+                        <!-- Bio -->
+                        <div class="mb-3">
+                            <label class="form-label" style="font-size:0.85rem;">Bio</label>
+                            <textarea name="bio" class="form-control" rows="2" placeholder="Tell people about yourself"
+                                      th:text="${user.bio}" style="border-radius:8px; font-size:0.85rem;"></textarea>
+                        </div>
+                        <!-- Town -->
+                        <div class="mb-3">
+                            <label class="form-label" style="font-size:0.85rem;">Town / City</label>
+                            <input type="text" name="town" class="form-control" th:value="${user.town}" placeholder="e.g. Lusaka"
+                                   style="border-radius:8px; font-size:0.85rem;">
+                        </div>
+                        <!-- Country -->
+                        <div class="mb-0">
+                            <label class="form-label" style="font-size:0.85rem;">Country</label>
+                            <input type="text" name="country" class="form-control" th:value="${user.country}" placeholder="e.g. Zambia"
+                                   style="border-radius:8px; font-size:0.85rem;">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 px-4 py-3" style="background:#F6F6F4;">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" style="border-radius:8px;">Cancel</button>
+                    <button type="submit" class="btn" style="background:#0E0E11; color:#fff; border-radius:8px;">
+                        <i class="bi bi-check-lg me-1"></i>Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>

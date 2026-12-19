@@ -34,8 +34,8 @@
             100% { background-position: 200% 0; }
         }
         @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 20px rgba(232,97,29,.15); }
-            50% { box-shadow: 0 0 35px rgba(232,97,29,.25); }
+            0%, 100% { box-shadow: 0 0 20px rgba(0,180,216,.15); }
+            50% { box-shadow: 0 0 35px rgba(0,180,216,.25); }
         }
 
         /* ── Left Panel (desktop) ── */
@@ -60,7 +60,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(ellipse at 20% 80%, rgba(232,97,29,.18) 0%, transparent 50%),
+            background: radial-gradient(ellipse at 20% 80%, rgba(0,180,216,.18) 0%, transparent 50%),
                         radial-gradient(ellipse at 80% 20%, rgba(59,130,246,.08) 0%, transparent 50%);
             pointer-events: none;
         }
@@ -108,24 +108,24 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: rgba(232,97,29,.15);
-            border: 2px solid rgba(232,97,29,.3);
+            background: rgba(0,180,216,.15);
+            border: 2px solid rgba(0,180,216,.3);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
             font-size: 1rem;
-            color: #E8611D;
+            color: #00B4D8;
             flex-shrink: 0;
             position: relative;
             z-index: 1;
             transition: background 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
         }
         .step-item:hover .step-num {
-            background: rgba(232,97,29,.25);
-            border-color: #E8611D;
+            background: rgba(0,180,216,.25);
+            border-color: #00B4D8;
             transform: scale(1.08);
-            box-shadow: 0 0 16px rgba(232,97,29,.2);
+            box-shadow: 0 0 16px rgba(0,180,216,.2);
         }
         .step-text {
             font-size: 0.88rem;
@@ -201,11 +201,11 @@
             transition: background 0.3s, transform 0.3s;
         }
         .progress-dot.active {
-            background: #E8611D;
+            background: #00B4D8;
             transform: scale(1.2);
         }
         .progress-dot.completed {
-            background: #0F7A4E;
+            background: #0096C7;
         }
         .progress-dot-label {
             font-size: 0.65rem;
@@ -226,7 +226,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 2px;
-            color: #E8611D;
+            color: #00B4D8;
             margin-bottom: 14px;
             margin-top: 10px;
             display: flex;
@@ -250,8 +250,8 @@
             background: #FAFAFA;
         }
         .form-control:focus, .form-select:focus {
-            border-color: #E8611D;
-            box-shadow: 0 0 0 4px rgba(232,97,29,.08);
+            border-color: #00B4D8;
+            box-shadow: 0 0 0 4px rgba(0,180,216,.08);
             background: #fff;
             transform: translateY(-1px);
         }
@@ -279,7 +279,7 @@
 
         /* ── Button ── */
         .btn-register {
-            background: linear-gradient(135deg, #E8611D, #C94B0F);
+            background: linear-gradient(135deg, #00B4D8, #C94B0F);
             color: #fff;
             border: none;
             border-radius: 14px;
@@ -301,7 +301,7 @@
         }
         .btn-register:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 8px 28px rgba(232,97,29,.4);
+            box-shadow: 0 8px 28px rgba(0,180,216,.4);
             color: #fff;
         }
         .btn-register:active:not(:disabled) {
@@ -333,8 +333,8 @@
 
         /* ── Disclaimer box ── */
         .disclaimer-box {
-            background: rgba(232,97,29,.03);
-            border: 1.5px solid rgba(232,97,29,.12);
+            background: rgba(0,180,216,.03);
+            border: 1.5px solid rgba(0,180,216,.12);
             border-radius: 14px;
             padding: 16px 18px;
             margin-top: 20px;
@@ -348,8 +348,8 @@
             transition: background 0.2s, border-color 0.2s;
         }
         .disclaimer-box .btn-disclaimer:hover {
-            background: rgba(232,97,29,.06);
-            border-color: rgba(232,97,29,.3);
+            background: rgba(0,180,216,.06);
+            border-color: rgba(0,180,216,.3);
         }
 
         /* ── Alerts ── */
@@ -600,7 +600,7 @@
             <!-- Disclaimer -->
             <div class="disclaimer-box">
                 <div class="d-flex align-items-start gap-2 mb-2">
-                    <i class="bi bi-shield-exclamation" style="color:#E8611D; font-size:1.1rem; margin-top:2px; flex-shrink:0;"></i>
+                    <i class="bi bi-shield-exclamation" style="color:#00B4D8; font-size:1.1rem; margin-top:2px; flex-shrink:0;"></i>
                     <div>
                         <p class="mb-2" style="font-size:0.82rem; color:#3A3A40; line-height:1.55;">
                             Black Space Store is a listing platform only. We are <strong>not responsible or liable</strong> for any transactions between buyers and sellers.
@@ -625,8 +625,8 @@
 
         <div class="text-center mt-3">
             <small style="color: #8A8A93;">Already have an account?
-                <a href="/login" class="fw-semibold text-decoration-none" style="color:#B8480F; transition: color 0.2s;"
-                   onmouseover="this.style.color='#E8611D'" onmouseout="this.style.color='#B8480F'">Login here</a>
+                <a href="/login" class="fw-semibold text-decoration-none" style="color:#0096C7; transition: color 0.2s;"
+                   onmouseover="this.style.color='#00B4D8'" onmouseout="this.style.color='#0096C7'">Login here</a>
             </small>
         </div>
     </div>
@@ -638,7 +638,7 @@
         <div class="spinner-border text-primary mb-3" style="width:3rem; height:3rem;" role="status"></div>
         <p id="loaderText" class="mb-1 fw-semibold" style="color:#0E0E11;">Creating your account...</p>
         <div style="width:200px; height:4px; background:#E7E7EA; border-radius:4px; overflow:hidden; margin:10px auto 0;">
-            <div id="progressBar" style="width:0%; height:100%; background:linear-gradient(90deg,#E8611D,#E8611D); border-radius:4px; transition:width 0.3s;"></div>
+            <div id="progressBar" style="width:0%; height:100%; background:linear-gradient(90deg,#00B4D8,#00B4D8); border-radius:4px; transition:width 0.3s;"></div>
         </div>
     </div>
 </div>
@@ -687,11 +687,11 @@
 
         viewBtn.addEventListener('click', function() {
             Swal.fire({
-                title: '<i class="bi bi-shield-exclamation me-2" style="color:#E8611D;"></i>Disclaimer & Terms',
+                title: '<i class="bi bi-shield-exclamation me-2" style="color:#00B4D8;"></i>Disclaimer & Terms',
                 html:
                     '<div style="text-align:left; font-size:0.88rem; color:#3A3A40; line-height:1.7;">' +
-                        '<div style="background:rgba(232,97,29,.08); border-radius:10px; padding:14px; margin-bottom:14px;">' +
-                            '<strong style="color:#E8611D;"><i class="bi bi-info-circle me-1"></i> Platform Purpose</strong>' +
+                        '<div style="background:rgba(0,180,216,.08); border-radius:10px; padding:14px; margin-bottom:14px;">' +
+                            '<strong style="color:#00B4D8;"><i class="bi bi-info-circle me-1"></i> Platform Purpose</strong>' +
                             '<p style="margin:6px 0 0;">Black Space Store is an online platform that allows users to post, showcase, and advertise their products and services. We act solely as a listing platform and do not participate in, facilitate, or guarantee any transactions between buyers and sellers.</p>' +
                         '</div>' +
                         '<div style="background:rgba(195,54,54,.06); border-radius:10px; padding:14px; margin-bottom:14px;">' +
@@ -706,14 +706,14 @@
                                 '<li>Any misuse, fraud, or false information may result in immediate account suspension.</li>' +
                             '</ul>' +
                         '</div>' +
-                        '<div style="background:rgba(15,122,78,.06); border-radius:10px; padding:14px;">' +
-                            '<strong style="color:#0F7A4E;"><i class="bi bi-credit-card me-1"></i> Subscription Payments</strong>' +
+                        '<div style="background:rgba(0,150,199,.06); border-radius:10px; padding:14px;">' +
+                            '<strong style="color:#0096C7;"><i class="bi bi-credit-card me-1"></i> Subscription Payments</strong>' +
                             '<p style="margin:6px 0 0;">By registering, you consent to make online payments for subscription plans that enable you to list products on the platform. Subscription fees are non-refundable.</p>' +
                         '</div>' +
                     '</div>',
                 icon: 'warning',
                 confirmButtonText: 'I Understand',
-                confirmButtonColor: '#E8611D',
+                confirmButtonColor: '#00B4D8',
                 width: '600px',
                 customClass: { popup: 'rounded-4' }
             });
