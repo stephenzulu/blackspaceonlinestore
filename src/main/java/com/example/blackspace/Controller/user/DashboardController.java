@@ -6,9 +6,11 @@ import com.example.blackspace.Model.Products.Productstock;
 import com.example.blackspace.Model.Stores.Store;
 import com.example.blackspace.Model.Subscription;
 import com.example.blackspace.Model.User;
+import com.example.blackspace.Service.FriendRequest.FriendRequestService;
 import com.example.blackspace.Service.PageVisit.PageVisitService;
 import com.example.blackspace.Service.Payment.PaymentService;
 import com.example.blackspace.Service.Productstock.ProductstockService;
+import com.example.blackspace.Service.Reel.ReelService;
 import com.example.blackspace.Service.Store.StoreService;
 import com.example.blackspace.Service.Subscription.SubscriptionService;
 import com.example.blackspace.Service.User.UserService;
@@ -34,16 +36,21 @@ public class DashboardController {
     private final PaymentService paymentService;
     private final PageVisitService pageVisitService;
     private final SubscriptionService subscriptionService;
+    private final ReelService reelService;
+    private final FriendRequestService friendRequestService;
 
     public DashboardController(StoreService storeService, UserService userService,
                                ProductstockService productstockService, PaymentService paymentService,
-                               PageVisitService pageVisitService, SubscriptionService subscriptionService) {
+                               PageVisitService pageVisitService, SubscriptionService subscriptionService,
+                               ReelService reelService, FriendRequestService friendRequestService) {
         this.storeService = storeService;
         this.userService = userService;
         this.productstockService = productstockService;
         this.paymentService = paymentService;
         this.pageVisitService = pageVisitService;
         this.subscriptionService = subscriptionService;
+        this.reelService = reelService;
+        this.friendRequestService = friendRequestService;
     }
 
 
@@ -196,6 +203,13 @@ public class DashboardController {
         model.addAttribute("productLimitReached", productLimitReached);
         model.addAttribute("usedProducts", usedProducts);
         model.addAttribute("maxProducts", maxProducts);
+
+        // Social module data
+        List<User> recentUsers = userService.getAllUsers();
+        model.addAttribute("recentUsers", recentUsers);
+        model.addAttribute("reelCount", reelService.countByUsername(username));
+        model.addAttribute("friendCount", friendRequestService.countFriends(username));
+        model.addAttribute("pendingRequests", friendRequestService.countPendingRequests(username));
 
         return "users/dashboard";
     }

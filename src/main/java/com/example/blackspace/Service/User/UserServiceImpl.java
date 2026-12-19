@@ -74,5 +74,11 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByUsername(username)
                 .orElse(null); // returns null if user not found
     }
+
+    @Override
+    public List<User> getRecentUsers(int limit) {
+        return userRepository.findAllByOrderByCreatedAtDesc()
+                .stream().limit(limit).toList();
+    }
 }
 

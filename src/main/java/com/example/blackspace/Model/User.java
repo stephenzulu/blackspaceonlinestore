@@ -80,6 +80,12 @@ public class User {
     @Column(name = "docidimage")
     private String docidimage;
 
+    @Column(name = "profilePicture")
+    private String profilePicture;
+
+    @Column(name = "bio", columnDefinition = "TEXT")
+    private String bio;
+
 
     @Column(name = "otp_secret")
     private String otpSecret;
@@ -118,6 +124,22 @@ public class User {
 
     public void setDocidimage(String docidimage) {
         this.docidimage = docidimage;
+    }
+
+    public String getProfilePicture() {
+        return profilePicture;
+    }
+
+    public void setProfilePicture(String profilePicture) {
+        this.profilePicture = profilePicture;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
     }
 
     public String getTown() {

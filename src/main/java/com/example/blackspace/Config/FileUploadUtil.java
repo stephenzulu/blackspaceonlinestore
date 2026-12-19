@@ -15,6 +15,10 @@ public final class FileUploadUtil {
             "audio/mpeg", "audio/wav", "audio/ogg", "audio/mp4", "audio/webm"
     );
 
+    private static final Set<String> ALLOWED_VIDEO_TYPES = Set.of(
+            "video/mp4", "video/webm", "video/ogg", "video/quicktime"
+    );
+
     private FileUploadUtil() {}
 
     public static void validateImage(MultipartFile file) {
@@ -32,6 +36,15 @@ public final class FileUploadUtil {
         if (contentType == null || !ALLOWED_AUDIO_TYPES.contains(contentType)) {
             throw new IllegalArgumentException("Invalid audio type: " + contentType
                     + ". Allowed: " + ALLOWED_AUDIO_TYPES);
+        }
+    }
+
+    public static void validateVideo(MultipartFile file) {
+        if (file == null || file.isEmpty()) return;
+        String contentType = file.getContentType();
+        if (contentType == null || !ALLOWED_VIDEO_TYPES.contains(contentType)) {
+            throw new IllegalArgumentException("Invalid video type: " + contentType
+                    + ". Allowed: " + ALLOWED_VIDEO_TYPES);
         }
     }
 

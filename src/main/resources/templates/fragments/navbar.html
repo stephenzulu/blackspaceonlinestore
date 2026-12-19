@@ -147,6 +147,11 @@
                             <i class="bi bi-question-circle me-1"></i> Help
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link view-details-btn" th:href="@{/users}">
+                            <i class="bi bi-people me-1"></i> Users
+                        </a>
+                    </li>
                 </ul>
 
             </div>
@@ -421,6 +426,10 @@
             <i class="bi bi-question-circle mb-1" style="color:#06B6D4;"></i>
             Help
         </a>
+        <a th:href="@{/users}" class="btn flex-fill d-flex flex-column align-items-center justify-content-center view-details-btn">
+            <i class="bi bi-people mb-1" style="color:#EC4899;"></i>
+            Users
+        </a>
     </div>
 
     <script>
@@ -449,7 +458,7 @@
         const translations = {
             en: {
                 home: 'Home', stores: 'Stores', categories: 'Categories', products: 'Products',
-                about: 'About', help: 'Help', login: 'Login', logout: 'Logout', account: 'Account',
+                about: 'About', help: 'Help', users: 'Users', login: 'Login', logout: 'Logout', account: 'Account',
                 admin: 'Admin', search: 'Search products, stores...', trending: 'Trending',
                 latest_stores: 'Latest Stores', why_sell: 'Why Sell With Black Space',
                 create_account: 'Create Account', any_product: 'Any Product or Service',
@@ -464,7 +473,7 @@
             },
             bem: {
                 home: 'Kuciila', stores: 'Amasitolo', categories: 'Amashifi', products: 'Ifipe',
-                about: 'Pa Ifwe', help: 'Ubwafwilisho', login: 'Injila', logout: 'Fuma', account: 'Akaunti',
+                about: 'Pa Ifwe', help: 'Ubwafwilisho', users: 'Abantu', login: 'Injila', logout: 'Fuma', account: 'Akaunti',
                 admin: 'Umukalamba', search: 'Fwaya ifipe, amasitolo...', trending: 'Ifishishimisha',
                 latest_stores: 'Amasitolo Ayapya', why_sell: 'Cinshi Mukashitisha ku Black Space',
                 create_account: 'Pangeni Akaunti', any_product: 'Icipe Conse Nangu Amenso',
@@ -479,7 +488,7 @@
             },
             nya: {
                 home: 'Kunyumba', stores: 'Masitolo', categories: 'Magulu', products: 'Katundu',
-                about: 'Za Ife', help: 'Thandizo', login: 'Lowani', logout: 'Tulukani', account: 'Akaunti',
+                about: 'Za Ife', help: 'Thandizo', users: 'Anthu', login: 'Lowani', logout: 'Tulukani', account: 'Akaunti',
                 admin: 'Woyang\'anira', search: 'Funani katundu, masitolo...', trending: 'Zokondedwa',
                 latest_stores: 'Masitolo Atsopano', why_sell: 'Chifukwa Chogulitsira ku Black Space',
                 create_account: 'Pangani Akaunti', any_product: 'Katundu Aliyense Kapena Ntchito',
@@ -494,7 +503,7 @@
             },
             toi: {
                 home: 'Ku Ng\'anda', stores: 'Zitoolo', categories: 'Zibunga', products: 'Zintu',
-                about: 'Atala Andiswe', help: 'Lugwasyo', login: 'Injila', logout: 'Zwa', account: 'Akaunti',
+                about: 'Atala Andiswe', help: 'Lugwasyo', users: 'Bantu', login: 'Injila', logout: 'Zwa', account: 'Akaunti',
                 admin: 'Sikuliida', search: 'Yanduula zintu, zitoolo...', trending: 'Ziyandika',
                 latest_stores: 'Zitoolo Zipya', why_sell: 'Nkaambo Nzi Kuzuzikizya ku Black Space',
                 create_account: 'Panga Akaunti', any_product: 'Cintu Cili Coonse',
@@ -509,7 +518,7 @@
             },
             loz: {
                 home: 'Kwa Ndu', stores: 'Masitoло', categories: 'Likalulo', products: 'Lika',
-                about: 'Ka Luna', help: 'Tuso', login: 'Kena', logout: 'Zwa', account: 'Akaunti',
+                about: 'Ka Luna', help: 'Tuso', users: 'Batu', login: 'Kena', logout: 'Zwa', account: 'Akaunti',
                 admin: 'Muzamaisі', search: 'Bata lika, masitolo...', trending: 'Zeratwa',
                 latest_stores: 'Masitolo Amanca', why_sell: 'Ki Kabakalani Kulekisa ku Black Space',
                 create_account: 'Panga Akaunti', any_product: 'Nto Ifi Kamba',
@@ -524,7 +533,7 @@
             },
             kqn: {
                 home: 'Kunyumba', stores: 'Bitulo', categories: 'Bishiiko', products: 'Bintu',
-                about: 'Bya Betu', help: 'Bwikwashi', login: 'Injila', logout: 'Puma', account: 'Akaunti',
+                about: 'Bya Betu', help: 'Bwikwashi', users: 'Bantu', login: 'Injila', logout: 'Puma', account: 'Akaunti',
                 admin: 'Mfumu', search: 'Keba bintu, bitulo...', trending: 'Bikondwa',
                 latest_stores: 'Bitulo Bipya', why_sell: 'Kinshi Kushitisha ku Black Space',
                 create_account: 'Panga Akaunti', any_product: 'Kintu Kyonse',
@@ -539,7 +548,7 @@
             },
             lun: {
                 home: 'Kushiku', stores: 'Atullu', categories: 'Ahela', products: 'Yuma',
-                about: 'Hatu', help: 'Kwasha', login: 'Injila', logout: 'Humuka', account: 'Akaunti',
+                about: 'Hatu', help: 'Kwasha', users: 'Antu', login: 'Injila', logout: 'Humuka', account: 'Akaunti',
                 admin: 'Mwanta', search: 'Tonda yuma, atullu...', trending: 'Yakondama',
                 latest_stores: 'Atullu Apya', why_sell: 'Mwaku Nshi Kutunda ku Black Space',
                 create_account: 'Panga Akaunti', any_product: 'Chuma Chonse',
@@ -554,7 +563,7 @@
             },
             lue: {
                 home: 'Kushimba', stores: 'Vitulo', categories: 'Vishiko', products: 'Vintu',
-                about: 'Vyetu', help: 'Kwasha', login: 'Injila', logout: 'Humuka', account: 'Akaunti',
+                about: 'Vyetu', help: 'Kwasha', users: 'Vantu', login: 'Injila', logout: 'Humuka', account: 'Akaunti',
                 admin: 'Mwane', search: 'Sakula vintu, vitulo...', trending: 'Vikondwa',
                 latest_stores: 'Vitulo Vipya', why_sell: 'Mwaku Nshi Kushitisha ku Black Space',
                 create_account: 'Panga Akaunti', any_product: 'Chintu Chose',
@@ -605,7 +614,7 @@
             // Navbar links
             const navMap = {
                 'Home': 'home', 'Stores': 'stores', 'Categories': 'categories',
-                'Products': 'products', 'About': 'about', 'Help': 'help',
+                'Products': 'products', 'About': 'about', 'Help': 'help', 'Users': 'users',
                 'Login': 'login', 'Logout': 'logout', 'Account': 'account', 'Admin': 'admin'
             };
             document.querySelectorAll('a, button, span').forEach(el => {
